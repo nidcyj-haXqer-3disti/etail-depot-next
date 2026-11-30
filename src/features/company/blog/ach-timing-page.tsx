@@ -41,7 +41,7 @@ export function AchTimingPage() {
         <li><strong>Check the result.</strong> Look for a rejection, return or confirmed settlement. An instruction rejected before submission needs investigation, not more time in the network.</li>
         <li><strong>Check funding separately.</strong> If settlement is confirmed, find the associated payout status and expected bank receipt. Ask whether a schedule, review or account condition affects its release.</li>
       </ol>
-      <p>A missing merchant payout is not a reason to debit the customer again. Etail’s <Link href="/services/payouts" prefetch={false}>payout page</Link> explains how included payments and account adjustments connect to a bank deposit. Timing depends on the merchant’s account terms.</p>
+      <p>A missing merchant payout is not a reason to debit the customer again. Trolleys’ <Link href="/services/payouts" prefetch={false}>payout page</Link> explains how included payments and account adjustments connect to a bank deposit. Timing depends on the merchant’s account terms.</p>
       <p>A pending bank deposit can also mean the bank has received notice of money due on a future date. Ask the bank to explain that specific status before assuming the payment is overdue.</p>
     </section>
     <section id="next-milestone" aria-labelledby="next-milestone-title">

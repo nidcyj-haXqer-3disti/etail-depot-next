@@ -17,7 +17,7 @@ export function FailedAttemptCostsPage() {
 
     <section id="a-price-for-which-event" aria-labelledby="a-price-for-which-event-title">
       <h2 id="a-price-for-which-event-title">Price the event you actually generate</h2>
-    <p>The quote should distinguish successful captures from any separately billed gateway requests or checks. Payment count from the store’s order list may be too low to reproduce a gateway bill because one order can generate several events.</p>
+    <p>The quote should distinguish successful captures from any separately billed gateway requests or checks. Payment count from the store’s order list may be too low to reproduce a gateway bill because one order can generate several events. Authorize.net says it does not charge its transaction fee for a payment marked Communication Error. A count of unsuccessful attempts is therefore not enough to establish the number of billable events.</p>
     <p>Trolleys’ standard processing fee does not apply to an authorization, decline or cancellation before capture. Separately agreed event fees retain their own charging rules. That is why the <Link href="/company/legal/fees#calculation" prefetch={false}>calculation terms</Link> matter more than a loose promise about what “a transaction” costs.</p>
     <p>An avoidable attempt can leave more than a fee: another support inquiry, an uncertain order or a duplicate charge to resolve. If the extra volume comes from retries or abuse, a cheaper event price will not repair the checkout. If the attempts are legitimate, their agreed price still deserves scrutiny.</p>
     </section>

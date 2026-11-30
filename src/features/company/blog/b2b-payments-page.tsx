@@ -4,11 +4,11 @@ import { b2bPaymentsArticle } from "./b2b-payments-content";
 import s from "./blog.module.css";
 
 const methods = [
-  ["ACH credit", "The payer instructs its bank or provider to send funds.", "Verify the recipient’s bank details, submission cutoff, expected availability and invoice references."],
-  ["ACH debit", "The collecting business initiates a payment under the payer’s authorization.", "Agree on authorization, collection dates, account requirements and handling of returns."],
-  ["Bank wire", "The payer instructs its bank or provider to transfer funds.", "Confirm destination, currency, fees, cutoff and how the recipient will confirm receipt."],
-  ["Card", "The buyer pays through a card process the seller accepts.", "Compare the seller’s processing terms with the buyer’s card terms, including any borrowing costs."],
-  ["Check", "The payer issues a check for the recipient to deposit.", "Allow for delivery and deposit, track the check and agree how to handle a missing payment."],
+  ["ACH credit", "Routine supplier bills where the buyer wants to control when payment is sent.", "Verify the recipient’s bank details, submission cutoff, expected availability and invoice references."],
+  ["ACH debit", "Regular bills that the customer authorizes the supplier to collect.", "Agree on authorization, collection dates, account requirements and handling of returns."],
+  ["Bank wire", "Urgent or large payments when the bank’s wire service fits the transaction.", "Confirm destination, currency, fees, cutoff and how the recipient will confirm receipt."],
+  ["Card", "Purchases that fit the buyer’s card approval and expense process, where the seller accepts cards.", "Compare the seller’s processing terms with the buyer’s card terms, including any borrowing costs."],
+  ["Check", "Suppliers whose agreed payment process calls for a check.", "Allow for delivery and deposit, track the check and agree how to handle a missing payment."],
 ] as const;
 
 export function B2bPaymentsPage() {
@@ -23,10 +23,10 @@ export function B2bPaymentsPage() {
       <h2 id="compare-title">Compare the methods you can use</h2>
       <table className={s.comparison}>
         <caption>Five methods for paying another business</caption>
-        <thead><tr><th scope="col">Method</th><th scope="col">Who starts it</th><th scope="col">What to check</th></tr></thead>
-        <tbody>{methods.map(([method, initiation, checks]) => <tr key={method}>
+        <thead><tr><th scope="col">Method</th><th scope="col">When it may fit</th><th scope="col">What to check</th></tr></thead>
+        <tbody>{methods.map(([method, fit, checks]) => <tr key={method}>
           <th scope="row">{method}</th>
-          <td><span className={s.comparisonLabel} aria-hidden="true">Who starts it</span>{initiation}</td>
+          <td><span className={s.comparisonLabel} aria-hidden="true">When it may fit</span>{fit}</td>
           <td><span className={s.comparisonLabel} aria-hidden="true">What to check</span>{checks}</td>
         </tr>)}</tbody>
       </table>

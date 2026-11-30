@@ -14,7 +14,7 @@ export function InvoiceReceiptPage() {
       <p>Those are useful functions. A bank transfer received elsewhere still needs to be reflected in the bill. An agreed reduction needs to stop the business chasing money no longer owed. But a payment and a reduction in the amount owed are different explanations for the same remaining balance.</p>
       <p>Before sending proof to the customer, look at the entries behind the status. If payment arrived elsewhere, connect its confirmation to the invoice. If a credit cleared the balance, show the credit and the reason for it. Do not describe a reduction as money received.</p>
       <p>For a payment receipt, make the amount, currency, date and relevant invoice or order reference easy to find. Identify the payment method using the safe details supplied by the provider, rather than copying full card or bank credentials. Keep the receipt tied to the confirmed transaction.</p>
-      <p>Confirmation also has a timing boundary. Stripe sends payment receipts after success, including waiting for confirmation on methods that take longer. An order acknowledgment or a message saying payment is being processed should not be presented as a completed payment receipt.</p>
+      <p>Confirmation also has a timing boundary. Stripe creates receipts for successful payments, but automatic email delivery depends on the payment and account settings. For methods with delayed confirmation, it waits for success before sending the payment receipt. An order acknowledgment or a message saying payment is being processed should not be presented as a completed payment receipt.</p>
     </section>
 
     <section id="keep-each-payment-visible" aria-labelledby="keep-each-payment-visible-title">

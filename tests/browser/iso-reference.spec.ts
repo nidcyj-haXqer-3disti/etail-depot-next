@@ -211,3 +211,129 @@ test("reference entries and definitions remain complete without JavaScript", asy
     await expect(page.locator(".sr-table tbody tr:visible")).toHaveCount(97);
   } finally { await context.close(); }
 });
+
+
+test("reading notes preserve source identity and follow a meaningful comparison without JavaScript", async ({ browser, baseURL, viewport }) => {
+  const context = await browser.newContext({ baseURL, viewport, javaScriptEnabled: false });
+  try {
+    const page = await context.newPage();
+    await page.goto("/resources/guides/iso-20022/accepted-reason/nstp");
+    await expect(page.locator("#definition")).toContainText("had to be processed manually");
+    await expect(page.locator("#reading-notes")).toContainText("Reading notes by Etail Depot");
+    await expect(page.locator("#reading-notes")).toContainText("not present them as stages");
+    const comparison = page.locator('#reading-notes a[href$="/smpg"]');
+    await comparison.focus();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#definition")).toContainText("does not comply with the market practice rule");
+    await expect(page.locator("#reference-source")).toContainText("MarketPracticeRuleDiscrepency");
+    await page.goto("/resources/guides/iso-20022/authority-identification/cacs");
+    await expect(page.locator("#reading-notes")).toContainText("30 March 2023");
+    await expect(page.locator('#reading-notes a[href*="gazette.gc.ca"]')).toBeVisible();
+    await expect(page.locator("#reference-source")).toContainText("Registered");
+    await expect(page.locator("#definition")).not.toContainText("dissolved");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  } finally { await context.close(); }
+});
+
+test("balance orientation retains the complete published table and accessible reading order", async ({ page }) => {
+  await page.goto("/resources/guides/iso-20022/balance-type");
+  await expect(page.locator("#reading-notes")).toContainText("reporting point");
+  await expect(page.locator("#registered-codes tbody tr")).toHaveCount(10);
+  await page.locator('#reading-notes a[href$="/fwav"]').click();
+  await expect(page.locator("#reading-notes")).toContainText("specified forward date");
+  await expect(page.locator("#definition")).toContainText("date specified");
+  const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+  expect(result.violations.map(v => v.id)).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+
+test("billing comparisons remain usable without JavaScript and distinguish cancellation from completion", async ({ browser, baseURL, viewport }) => {
+  const context = await browser.newContext({ baseURL, viewport, javaScriptEnabled: false });
+  try {
+    const page = await context.newPage();
+    await page.goto("/resources/guides/iso-20022/billing-compensation-type/sccp");
+    await expect(page.locator("#reading-notes")).toContainText("excludes tax");
+    const comparison = page.locator('#reading-notes a[href$="/ctnd"]');
+    await comparison.focus();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#definition")).toContainText("after all adjustments and deductions");
+    await expect(page.locator("#reading-notes")).toContainText("including both service charges and taxes");
+    await page.goto("/resources/guides/iso-20022/cancellation-reason/ac02");
+    await expect(page.locator("#definition")).toContainText("Debtor account number invalid or missing.");
+    await expect(page.locator("#reading-notes")).toContainText("does not confirm");
+    await page.locator('#reading-notes a[href$="/ac03"]').click();
+    await expect(page.locator("#definition")).toContainText("Wrong account number");
+  } finally { await context.close(); }
+});
+
+test("historical benchmark context stays readable with the published record", async ({ page }) => {
+  await page.goto("/resources/guides/iso-20022/benchmark-curve-name/etio");
+  await expect(page.locator("#reading-notes")).toContainText("30 December 2024");
+  await expect(page.locator('#reading-notes a[href^="https://www.jbatibor.or.jp/"]').first()).toBeVisible();
+  await expect(page.locator("#definition")).not.toContainText("ceased");
+  await expect(page.locator("#reference-source")).toContainText("Registered");
+  const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+  expect(result.violations.map(v => v.id)).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+
+test("cancellation handling and system acronym comparisons work without JavaScript", async ({ browser, baseURL, viewport }) => {
+  const context = await browser.newContext({ baseURL, viewport, javaScriptEnabled: false });
+  try {
+    const page = await context.newPage();
+    await page.goto("/resources/guides/iso-20022/cancellation-reason/nfna");
+    await expect(page.locator("#reading-notes")).toContainText("requires agreement between the banks and the market infrastructure");
+    const comparison = page.locator('#reading-notes a[href$="/syad"]');
+    await comparison.focus();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#definition")).toContainText("System Member to Settlement System Administrator");
+    await expect(page.locator("#reading-notes")).toContainText("does not prove");
+    await page.goto("/resources/guides/iso-20022/cash-clearing-system/tch");
+    await expect(page.locator("#reading-notes")).toContainText("GermanyRTGSPlus");
+    await page.locator('#reading-notes a[href$="/rtp"]').click();
+    await expect(page.locator("#reference-source")).toContainText("GermanyRTGSPlus");
+    await expect(page.locator("#definition")).toContainText("DE (Germany)");
+  } finally { await context.close(); }
+});
+
+test("clearing identifier context preserves searchable source records and readable ambiguity", async ({ page }) => {
+  await page.goto("/resources/guides/iso-20022/clearing-system-identification");
+  await expect(page.locator("#reading-notes")).toContainText("nine digit routing number");
+  const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+  expect(result.violations.map(v => v.id)).toEqual([]);
+  await page.getByRole("searchbox", { name: "Filter this code set" }).fill("Antigua");
+  await expect(page.locator("#code-ai")).toBeVisible();
+  await page.locator("#code-ai a").click();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("AI clearing system ID");
+  await expect(page.locator("#definition")).toContainText("Antigua and Bermuda");
+  await expect(page.locator("#reference-source")).toContainText("AntiguaandBermudaClearingSystemID");
+  await expect(page.locator("#reading-notes")).toContainText("confirm the intended clearing scheme");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("participant, settlement account and branch comparisons retain distinct source records without JavaScript", async ({ browser, baseURL, viewport }) => {
+  const context = await browser.newContext({ baseURL, viewport, javaScriptEnabled: false });
+  try {
+    const page = await context.newPage();
+    const base = "/resources/guides/iso-20022/clearing-system-identification/";
+    for (const [from, to, sourceDefinition, targetDefinition] of [
+      ["muppa", "mupac", "MACSS participant identification code used in Mauritus.", "MACSS settlement account used in Mauritius."],
+      ["nzrsa", "nzncc", "RTGS settlement account used in New Zealand.", "Bank Branch code used in New Zealand."],
+    ]) {
+      await page.goto(base + from);
+      await expect(page.locator("#definition p")).toHaveText(sourceDefinition);
+      await expect(page.getByRole("complementary")).toContainText("ExternalClearingSystemIdentification1Code");
+      const comparison = page.locator(`#reading-notes a[href="${base + to}"]`);
+      await comparison.focus();
+      await page.keyboard.press("Enter");
+      await expect(page).toHaveURL(new URL(page.url()).origin + base + to);
+      await expect(page.locator("#definition p")).toHaveText(targetDefinition);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", origin + base + to);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      await page.goBack();
+      await expect(page.locator("#definition p")).toHaveText(sourceDefinition);
+    }
+  } finally { await context.close(); }
+});

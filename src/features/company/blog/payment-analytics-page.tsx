@@ -31,7 +31,7 @@ export function PaymentAnalyticsPage() {
       <h2 id="orders-and-retries-title">Keep retries separate from orders</h2>
       <p>A customer may correct a card detail and try again. That creates another attempt for the same purchase. Counting all attempts answers a different question from counting the purchase’s eventual outcome.</p>
       <p>Stripe distinguishes a raw view, which includes retries, from a deduplicated view that groups related attempts. A provider’s grouping rules may not exactly match your store’s order IDs, so check the definition before comparing it with your own order count.</p>
-      <p>Keep both views when available. Fewer unsuccessful attempts can mean a smoother checkout even when the number of paid orders stays the same. More attempts alone do not demonstrate more sales.</p>
+      <p>For example, suppose 100 orders each generate one authorization attempt. Ninety are approved, and five of the ten declined orders succeed on a second attempt. That gives 95 approvals from 105 attempts, about 90.5%, while 95% of orders eventually gained approval. Both figures describe the same activity; neither confirms capture. Keep both views when available so retries are not counted as new orders.</p>
       <p>Use the store’s order reference and the gateway’s transaction references to investigate the connection. Keep repeated notifications separate from genuinely new attempts, and leave unresolved outcomes visible until you can verify them.</p>
     </section>
     <section id="compare-fairly" aria-labelledby="compare-fairly-title">

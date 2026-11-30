@@ -27,6 +27,10 @@ export const exitFeeCalculationArticle: BlogArticle = {
   ],
   "sources": [
     {
+      "label": "Maryland Office of Financial Regulation: Merchant processing agreements and termination fees",
+      "href": "https://labor.maryland.gov/FINANCE/consumers/comphowmerchant.shtml"
+    },
+    {
       "label": "Trolleys: Ending the service",
       "href": "/company/legal/merchant-services#termination"
     },

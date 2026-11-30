@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { existsSync, readdirSync } from "node:fs";
 import { RETIRED_ARTICLE_PATHS } from "../../src/shared/site/retired-article-paths";
-import { retiredArticleRoute } from "../../src/shared/site/public-routes";
+import { publicPageRedirect, retiredArticleRoute } from "../../src/shared/site/public-routes";
 import { STANDARD_REFERENCE_PATHS } from "../../src/shared/site/standard-reference-paths";
 import { handlePublicRequest } from "../../netlify/edge-functions/public-boundary";
 import { PUBLIC_PAGES, publicPageJsonLd } from "../../src/features/metadata";
@@ -34,10 +34,11 @@ describe("article retirement without changing ISO references", () => {
     ]);
   });
 
-  it("retires each published address, alias and payload without reading or forwarding submissions", async () => {
+  it("retires obsolete article aliases and payloads without reading or forwarding submissions", async () => {
     expect(RETIRED_ARTICLE_PATHS).toHaveLength(18);
     for (const path of RETIRED_ARTICLE_PATHS) {
       for (const suffix of ["", "/", ".html", "/index.html", ".txt", ".__next._tree.txt", "/__next._tree.txt"]) {
+        if (publicPageRedirect(path + suffix)) continue;
         for (const method of ["GET", "HEAD", "POST"]) {
           const request = new Request(`http://127.0.0.1:3226${path}${suffix}?token=ignored`, { method, ...(method === "POST" ? { body: "private-input" } : {}) });
           const next = vi.fn(async () => new Response("must not be reached"));

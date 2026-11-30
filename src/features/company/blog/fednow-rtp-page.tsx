@@ -24,7 +24,7 @@ export function FednowRtpPage() {
           <td><span className={s.comparisonLabel} aria-hidden="true">RTP network</span>{rtp}</td>
         </tr>)}</tbody>
       </table>
-      <p>The networks are separate. Ask which route the bank will use to reach the recipient. Do not assume that seeing “instant payments” on both banks’ websites establishes a supported route for your particular accounts.</p>
+      <p>The networks are separate. A bank with access to both can choose the network that reaches the recipient; FedNow does not automatically pass a payment to RTP. Ask which route the bank will use for your accounts. Seeing “instant payments” on both banks’ websites does not establish that route.</p>
       <p>These services also differ from ACH and wire transfers. If you are choosing among several bank payment options, start with the payment’s deadline and the recipient’s requirements. Our <Link href="/company/blog/ach-vs-wire-transfers" prefetch={false}>ACH and wire comparison</Link> explains those alternatives.</p>
     </section>
     <section id="check-access" aria-labelledby="check-access-title">

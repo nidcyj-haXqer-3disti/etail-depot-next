@@ -4,9 +4,9 @@ import { payableEntriesArticle } from "./payable-entries-content";
 import s from "./blog.module.css";
 
 const payableEntries = [
-  ["Record the bill", "Debit repairs expense and credit accounts payable for the accepted bill amount.", "The expense and supplier liability increase. Cash has not moved."],
-  ["Record the supplier credit", "Debit accounts payable and credit repairs expense for the approved overcharge credit.", "The amount owed and the repair expense decrease. This is not a cash refund."],
-  ["Pay the remaining balance", "Debit accounts payable and credit cash for the remaining amount paid.", "This bill’s payable balance is cleared and cash decreases. The repair expense is not recorded again."],
+  ["Record the bill", "Debit repairs expense $1,200 and credit accounts payable $1,200.", "The expense and supplier liability increase. Cash has not moved."],
+  ["Record the supplier credit", "Debit accounts payable $200 and credit repairs expense $200.", "The amount owed and the repair expense decrease. This is not a cash refund."],
+  ["Pay the remaining balance", "Debit accounts payable $1,000 and credit cash $1,000.", "This bill’s payable balance is cleared and cash decreases. The repair expense is not recorded again."],
 ] as const;
 
 export function PayableEntriesPage() {
@@ -20,7 +20,7 @@ export function PayableEntriesPage() {
     </section>
     <section id="follow-the-entries" aria-labelledby="follow-the-entries-title">
       <h2 id="follow-the-entries-title">Follow the bill, credit and payment</h2>
-      <p>Assume completed maintenance qualifies as a current repair expense under the business’s accrual accounting policy. Before payment, the supplier approves a credit for part of an overcharge. The bill and credit belong to the same accounting period, with no tax, discounts or other adjustments. The remaining balance is then paid directly from cash.</p>
+      <p>Assume completed maintenance qualifies as a current repair expense under the business’s accrual accounting policy. The business records a $1,200 bill. Before payment, the supplier approves a $200 credit for an overcharge. The bill and credit belong to the same accounting period, with no tax, discounts or other adjustments. The remaining $1,000 is then paid directly from cash.</p>
       <figure className={s.accountingJournal}>
         <figcaption>One repair bill through three accounting events</figcaption>
         <ol role="list">{payableEntries.map(([event, entry, result]) => <li key={event}>
@@ -29,7 +29,7 @@ export function PayableEntriesPage() {
           <p className={s.accountingNote}>{result}</p>
         </li>)}</ol>
       </figure>
-      <p>Across this sequence, the repair expense is the accepted bill less the supplier credit. Paying the balance settles the obligation. It does not create another repair expense.</p>
+      <p>The final repair expense is $1,000: the $1,200 bill less the $200 credit. The bill’s payable balance moves from $1,200 to $1,000, then to zero when paid. Paying the balance settles the obligation. It does not create another repair expense.</p>
       <p>If you make only a partial payment, debit accounts payable and credit cash for that payment amount. The unpaid remainder stays in accounts payable. Apply both the credit and payment to the correct supplier bill so the detail agrees with the <Link href="/company/blog/accounting-ledgers" prefetch={false}>ledger balance</Link>.</p>
     </section>
     <section id="handle-exceptions" aria-labelledby="handle-exceptions-title">

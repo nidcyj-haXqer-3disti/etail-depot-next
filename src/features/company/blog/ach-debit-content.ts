@@ -7,7 +7,7 @@ export const achDebitArticle: BlogArticle = {
   description: "An ACH debit lets a business collect an authorized payment from a US bank account through the Automated Clearing House network. The customer can authorize one collection or a recurring arrangement. Submitting the debit starts processing; it does not guarantee that the business has collected the money.",
   summary: "Learn how ACH debits work, who starts the payment, what authorization covers and how to follow validation, processing and returned payments.",
   searchTitle: "What is an ACH debit?",
-  relatedPaths: ["/company/blog/payment-processing-systems", "/company/blog/transaction-details-reports"],
+  relatedPaths: ["/company/blog/ach-payments", "/company/blog/transaction-details-reports"],
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [
     { id: "debit-credit", title: "Who starts the payment?" },

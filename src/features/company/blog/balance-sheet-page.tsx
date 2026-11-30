@@ -1,3 +1,4 @@
+import { LegacyArticleAnchors } from "./legacy-article-anchors";
 import Link from "next/link";
 import { BlogArticlePage } from "./article-page";
 import { balanceSheetArticle } from "./balance-sheet-content";
@@ -22,7 +23,7 @@ export function BalanceSheetPage() {
       <p><strong>Assets = liabilities + equity.</strong> A balanced total is only the first check. Entries must also be complete, correctly valued and classified. A missing transaction or an entry in the wrong account may still leave the equation balanced.</p>
     </section>
     <section id="classifications" aria-labelledby="classifications-title">
-      <h2 id="classifications-title">Look at what makes up the totals</h2>
+      <h2 id="classifications-title"><LegacyArticleAnchors path={balanceSheetArticle.path} target="classifications" />Look at what makes up the totals</h2>
       <p>Confirm the business name, statement date and currency. A balance sheet is a snapshot at that date, not a total of sales during the month. Read the notes and accounting policies before comparing it with another statement.</p>
       <table className={s.comparison}>
         <caption>Common balance sheet lines and what to check</caption>

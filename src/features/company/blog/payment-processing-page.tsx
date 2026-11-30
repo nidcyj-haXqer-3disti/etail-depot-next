@@ -1,3 +1,4 @@
+import { LegacyArticleAnchors } from "./legacy-article-anchors";
 import Link from "next/link";
 import { BlogArticlePage } from "./article-page";
 import { paymentProcessingArticle } from "./payment-processing-content";
@@ -31,7 +32,7 @@ export function PaymentProcessingPage() {
       <p>Trolleys, an Etail Depot service, uses Cybersource for gateway checkout and supports recurring payments when enabled for the merchant account. Pay by Link also requires account activation. Choose the connection your business needs and confirm its setup and fees. The <Link href="/resources/shopify-gateway-integration" prefetch={false}>Shopify</Link> and <Link href="/resources/woocommerce-gateway-integration" prefetch={false}>WooCommerce</Link> guides explain those store connections.</p>
     </section>
     <section id="check-your-records" aria-labelledby="check-your-records-title">
-      <h2 id="check-your-records-title">Follow the payment records</h2>
+      <h2 id="check-your-records-title"><LegacyArticleAnchors path={paymentProcessingArticle.path} target="check-your-records" />Follow the payment records</h2>
       <p>Keep an order reference that connects the purchase, payment, delivery and any later refund. Match the amount, currency and transaction reference as well as the customer’s name. A customer’s screenshot does not replace checking your account record.</p>
       <p>With Trolleys, the Cybersource Business Center shows gateway transactions. The Back Office Operations Portal provides merchant account activity and funding records. For <Link href="/services/reconciliation" prefetch={false}>payment reconciliation</Link>, compare the corresponding merchant and gateway accounts using the same currency, reporting period and payment status.</p>
       <p>Then follow the payout separately. Review which payments and adjustments it includes, and match its reference and amount to the bank credit. A sales total before deductions will not necessarily equal the deposit. If something is missing, check the reporting dates and status before treating it as a failed payment.</p>

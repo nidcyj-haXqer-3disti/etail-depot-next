@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { ISO8583_PATH, REFERENCE_SOURCES, REFERENCE_SECTIONS, MESSAGE_TYPES, DATA_FIELDS, SOURCE_NOTES, referencePath, referenceEntry, referenceSection, referenceIdentity, sourceUrl, messageDigits, messageExplanation, bitmapPosition, iso8583Metadata, iso8583JsonLd } from "../../src/features/resources/references/iso-8583/reference";
+import { ISO8583_PATH, REFERENCE_SOURCES, REFERENCE_SECTIONS, MESSAGE_TYPES, DATA_FIELDS, SOURCE_NOTES, referencePath, referenceEntry, referenceSection, referenceIdentity, sourceUrl, messageDigits, messageExplanation, relatedMessages, bitmapPosition, iso8583Metadata, iso8583JsonLd } from "../../src/features/resources/references/iso-8583/reference";
 import { STANDARD_REFERENCE_PATHS } from "../../src/shared/site/standard-reference-paths";
 import { canonicalOrigin, privateRobots, publicSitemap } from "../../src/features/metadata";
 import { forbiddenStatic } from "../../tools/public-artifact-policy";
@@ -39,6 +39,49 @@ describe("Independent ISO 8583 implementation reference", () => {
     expect(f("55").profiles.default_ascii).toMatchObject({data_enc:"ascii",len_type:3,max_len:510});
     expect(bitmapPosition("39")).toEqual({bitmap:"Primary",position:39,byte:5,bit:7});
     expect(bitmapPosition("70")).toEqual({bitmap:"Secondary",position:6,byte:1,bit:6});
+  });
+  it("links otherwise isolated repeats to listed counterparts without changing existing comparisons", () => {
+    const expected = new Map([
+      ["0121", "0120"],
+      ["1121", "1120"],
+      ["2121", "2120"],
+      ["0221", "0220"],
+      ["1221", "1220"],
+      ["2221", "2220"],
+      ["0421", "0420"],
+      ["1421", "1420"],
+      ["2421", "2420"],
+      ["0521", "0520"],
+      ["1521", "1520"],
+      ["2521", "2520"],
+      ["0523", "0522"],
+      ["1523", "1522"],
+      ["2523", "2522"],
+      ["0721", "0720"],
+      ["1721", "1720"],
+      ["2721", "2720"],
+      ["0723", "0722"],
+      ["1723", "1722"],
+      ["2723", "2722"],
+      ["0821", "0820"],
+      ["1821", "1820"],
+      ["2821", "2820"],
+    ]);
+    expect(expected.size).toBe(24);
+    for (const entry of MESSAGE_TYPES) {
+      const related = relatedMessages(entry);
+      if (expected.has(entry.code)) {
+        expect(related.map(item => item.code)).toEqual([expected.get(entry.code)]);
+        expect(related[0]).toMatchObject({ version: entry.version, group: entry.group, function: entry.function, repeat: false });
+      } else {
+        const previous = MESSAGE_TYPES.filter(item => item.code !== entry.code && item.version === entry.version && item.group === entry.group && item.code[3] === entry.code[3]).slice(0, 4);
+        expect(related).toEqual(previous);
+      }
+      for (const item of related) {
+        expect(item.code).not.toBe(entry.code);
+        expect(STANDARD_REFERENCE_PATHS).toContain(referencePath(messages, item));
+      }
+    }
   });
   it("includes pinned provenance, licence text and explicit source limits without the old tables", () => {
     expect(REFERENCE_SOURCES).toHaveLength(2);

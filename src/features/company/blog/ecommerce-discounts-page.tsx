@@ -19,7 +19,7 @@ export function EcommerceDiscountsPage() {
       <p>Use a genuine reference price when advertising savings. The FTC’s guidance on former price comparisons warns against inventing or inflating an earlier price simply to make a discount look larger. Keep the price history behind a “was” price; also check requirements that apply where you sell.</p>
     </section>
     <section id="math" aria-labelledby="math-title">
-      <h2 id="math-title">Calculate the contribution tradeoff</h2>
+      <h2 id="math-title">Calculate what remains after the discount</h2>
       <p>Contribution is the income left after variable costs, available to cover fixed costs and profit. It is not the same as the business’s final profit. If costs stay the same, a price reduction removes that amount from contribution, so the percentage fall in contribution can be much larger than the advertised discount.</p>
       <table className={s.comparison}>
         <caption>Compare the same product or basket using your actual costs</caption>
@@ -31,6 +31,7 @@ export function EcommerceDiscountsPage() {
         </tr>)}</tbody>
       </table>
       <p>To estimate the sales volume needed to preserve total contribution, divide the original contribution per unit by the discounted contribution per unit. Multiply the original unit volume by that ratio. This comparison assumes both contributions are positive, the same product mix and no additional campaign or fixed costs.</p>
+      <p>For example, a $100 item with $70 of variable costs contributes $30. After a 10% discount, the $90 price contributes $20 if those costs are unchanged. The ratio is 30 ÷ 20 = 1.5: you need 150 discounted units to match the contribution from 100 full price units, before extra campaign costs.</p>
       <p>If discounted contribution is zero or negative, selling more at that price cannot restore a positive contribution from those sales alone. If extra advertising, returns or fulfillment overtime are required, the hurdle is higher. Recalculate rather than assuming every cost stays fixed when volume grows.</p>
       <p>Exclude taxes you collect for authorities from income retained. Count shipping subsidies and campaign costs once, using the same treatment on both sides of the comparison. Our <Link href="/company/blog/create-an-online-shop" prefetch={false}>online shop launch article</Link> covers the underlying order costs.</p>
     </section>

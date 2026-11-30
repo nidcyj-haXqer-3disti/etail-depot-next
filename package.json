@@ -21,7 +21,7 @@
     "test:a11y": "playwright test --project=accessibility",
     "test:security": "node tools/verify-security.mjs && pnpm audit --audit-level=high",
     "test:seo:production": "node tools/verify-production-seo.mjs",
-    "verify:public": "pnpm lint && pnpm test:lint-tooling && pnpm typecheck && pnpm test:unit && pnpm test:architecture && pnpm build && pnpm test:e2e && pnpm test:a11y && pnpm test:security",
+    "verify:public": "pnpm review:search && pnpm lint && pnpm test:lint-tooling && pnpm typecheck && pnpm test:unit && pnpm test:architecture && pnpm build && pnpm test:e2e && pnpm test:a11y && pnpm test:security",
     "package:netlify": "node tools/package-public-site.mjs --production-review",
     "verify:package": "node tools/verify-architecture.mjs --artifacts",
     "verify": "pnpm verify:public && pnpm test:seo:production && pnpm package:netlify && pnpm verify:package",
@@ -30,7 +30,8 @@
     "test:publication": "node tools/verify-file-publication.mjs",
     "verify:hosted": "node tools/verify-hosted-site.mjs",
     "review:guidance": "node tools/review-guidance.ts",
-    "review:guidance:ci": "node tools/guidance-review-ci.ts"
+    "review:guidance:ci": "node tools/guidance-review-ci.ts",
+    "review:search": "node tools/review-search.ts"
   },
   "dependencies": {
     "next": "16.4.5",

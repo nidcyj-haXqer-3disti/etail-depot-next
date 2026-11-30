@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { isoReadingNote } from "./iso20022-reading-notes";
 import snapshot from "./data/iso20022-data.json";
 import { canonicalOrigin, pageRobots, publicPageModified, socialImageForPage } from "@/shared/seo/metadata";
 
@@ -27,6 +28,9 @@ export function sourceName(name: string) {
   return name.replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2").replace(/([a-z\d])([A-Z])/g, "$1 $2");
 }
 export function codeHeading(code: IsoCode) {
+  if (code.collection_id === "ExternalClearingSystemIdentification1Code" && code.code === "CD") {
+    return "Democratic Republic of the Congo clearing system ID";
+  }
   if (code.collection_id === "ExternalPaymentTransactionStatus1Code") {
     if (code.code === "ACSP") return "Accepted for execution";
     if (code.code === "ACCC") return "Creditor account settlement completed";
@@ -49,10 +53,11 @@ export function sourceDate(value: string | null) {
 }
 export function isoIdentity(set?: IsoCodeSet, code?: IsoCode) {
   const path = code?.path ?? set?.path ?? ISO20022_PATH;
-  const name = code ? `${code.code}: ${codeHeading(code)}` : set ? `${set.title} codes` : "ISO 20022 external code sets";
+  const readingNote = isoReadingNote(path);
+  const name = code ? `${code.code}: ${readingNote?.displayName ?? codeHeading(code)}` : set ? `${set.title} codes` : "ISO 20022 external code sets";
   const title = code ? `${name} | ${set!.title} | ISO 20022 | Etail Depot` : `${name} | Etail Depot`;
   const description = code ? `${code.code} in ${set!.collection_id}. ${code.source_definition}${code.replaced_by ? ` Source replacement: ${code.replaced_by}.` : ""}${codeUsageRestriction(code) ? ` Source note: ${codeUsageRestriction(code)}` : ""}` : set ? `${set.codes.length} registered codes in ${set.collection_id}, with definitions, message versions and source details.` : "Browse 140 ISO 20022 external code sets and 3,314 registered codes, with published definitions, message references and source release details.";
-  return { path, name, title, description };
+  return { path, name, title: readingNote?.title ?? title, description: readingNote?.description ?? description };
 }
 export function isoMetadata(set?: IsoCodeSet, code?: IsoCode): Metadata {
   const entry = isoIdentity(set, code), url = canonicalOrigin + entry.path;

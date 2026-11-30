@@ -26,7 +26,7 @@ export function EcommerceCartPage() {
       <p>Discount combinations need their own check. Shopify distinguishes product, order and shipping discounts, with eligibility and configuration rules for combining them. A cart that accepts two coupon codes does not necessarily apply both. Test the exact promotion and explain any rejected code.</p>
     </section>
     <section id="evaluation" aria-labelledby="evaluation-title">
-      <h2 id="evaluation-title">Use a short acceptance script</h2>
+      <h2 id="evaluation-title">Try the same baskets in each cart</h2>
       <p>Run the same cases on each candidate using a test store and the payment provider’s documented test mode. Ask for a demonstration of the complete order, not just a polished product page.</p>
       <table className={s.comparison}>
         <caption>Four shopping cart checks before choosing a platform</caption>

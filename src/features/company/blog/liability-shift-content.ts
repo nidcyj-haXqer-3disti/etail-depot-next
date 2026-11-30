@@ -4,7 +4,7 @@ import type { BlogArticle } from "./content";
 export const liabilityShiftArticle: BlogArticle = {
   path: "/company/blog/fraud-liability-shift",
   title: "The limits of a protected card payment",
-  description: "Fraud liability shift can protect eligible card payments against certain fraud claims. Learn what to verify and why other disputes still need a response.",
+  description: "Fraud liability shift can protect eligible card payments against certain fraud claims. Delivery, cancellation and refund complaints still need their own evidence.",
   summary: "A successful bank check can matter in a fraud dispute. It cannot settle whether you sent the right product. Know which protection applies to the actual payment.",
   searchTitle: "Fraud liability shift: what a protected payment covers",
   relatedPaths: ["/company/blog/how-3d-secure-works", "/company/blog/goods-not-received-chargeback-evidence"],

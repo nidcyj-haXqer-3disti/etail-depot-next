@@ -66,8 +66,12 @@ export function managedContentRoute(pathname: string): boolean {
   return false;
 }
 
-/** HTML, old trailing-slash paths and framework payloads share the same retirement. */
+/** Reviewed HTML aliases redirect; obsolete article payloads and encoded aliases stay retired. */
 export function retiredArticleRoute(pathname: string): boolean {
+  // Only a reviewed, exact HTML alias leaves retirement. Encoded paths and old
+  // navigation payloads do not inherit this exception; submissions are rejected
+  // by the redirect boundary without reading or forwarding their bodies.
+  if (publicPageRedirect(pathname)) return false;
   const normalized = normalizedPreviewPath(pathname);
   if (normalized === null) return false;
   const root = /^(\/guides\/[^/.]+)(?:$|[/.])/.exec(normalized)?.[1];

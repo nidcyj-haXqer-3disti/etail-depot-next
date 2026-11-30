@@ -54,7 +54,7 @@ export function AchDebitPage() {
         <li><strong>Handle exceptions.</strong> Read a return reason before trying again. Ask whether correction, new authorization or another permitted action is required.</li>
       </ol>
       <p>Do not treat every returned debit as an invitation to retry. Use the bank or provider’s process for returns, cancellations and disputed authorizations, and check whether a separate refund is already in progress before making another adjustment.</p>
-      <p>The <Link href="/company/blog/transaction-details-reports" prefetch={false}>transaction report guide</Link> helps you connect references and status changes. For the wider flow, the <Link href="/company/blog/payment-processing-systems" prefetch={false}>card payment processing article</Link> explains why submitting a payment and receiving funds are different events.</p>
+      <p>The <Link href="/company/blog/transaction-details-reports" prefetch={false}>transaction report guide</Link> helps you connect references and status changes. For the wider bank payment flow, <Link href="/company/blog/ach-payments" prefetch={false}>how ACH payments work</Link> explains the banks’ roles and the records used to investigate a missing payment.</p>
       <p>Recurring collection removes the need for the customer to start every payment. Your team still needs to monitor failures, respect changes in permission and resolve what remains unpaid.</p>
     </section>
   </BlogArticlePage>;

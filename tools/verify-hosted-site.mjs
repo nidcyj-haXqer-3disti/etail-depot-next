@@ -5,6 +5,7 @@ import { lstatSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "n
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { formatVerificationReport, hostedChecks, runHostedVerification } from "./hosted-verification.ts";
+import { publicSourceFingerprint } from "./public-source.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -27,6 +28,7 @@ if (args.length === 1 && args[0] === "--help") {
   const identity = {
     siteId: targets.netlify.site_id,
     operatorSuppliedDeployId: args[1], // Confirm against Netlify; the CLI does not authenticate to its API.
+    localSourceFingerprint: publicSourceFingerprint(root),
     localCommit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim(),
     localSourceChanged: Boolean(execFileSync("git", ["status", "--porcelain"], { cwd: root, encoding: "utf8" }).trim()),
   };
@@ -35,6 +37,8 @@ if (args.length === 1 && args[0] === "--help") {
   process.once("SIGINT", interrupt);
   process.once("SIGTERM", interrupt);
   console.log(`Checking ${targets.netlify.canonical_origin}: ${mode}, ${hostedChecks(mode).length} GET requests, no retries.`);
+  console.log(`Policy compared with local source ${identity.localSourceFingerprint}; supplied deploy ID ${identity.operatorSuppliedDeployId} must be confirmed in Netlify.`);
+  if (identity.localSourceChanged) console.log("Local source has uncommitted changes. A search-policy mismatch may reflect an unpublished candidate; inspect its cause before calling it a live defect.");
   if (mode === "boundaries") console.log("Expected 404/410 responses will appear in Netlify traffic. They are reported separately from failed checks.");
   try {
     const report = await runHostedVerification({ mode, runId, signal: controller.signal,

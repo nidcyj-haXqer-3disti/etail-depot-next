@@ -12,7 +12,7 @@ export const paymentServiceProvidersArticle: BlogArticle = {
   sections: [
     { id: "map-the-package", title: "Separate the service into merchant tasks" },
     { id: "check-availability", title: "Check what your account can actually use" },
-    { id: "compare-inclusions", title: "Make an inclusion list for your purchase" },
+    { id: "compare-inclusions", title: "Find what is included in the price" },
     { id: "keep-your-own-responsibilities-visible", title: "Know what remains with your business" },
   ],
   sources: [

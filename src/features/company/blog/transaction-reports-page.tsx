@@ -30,7 +30,7 @@ export function TransactionReportsPage() {
     </section>
     <section id="avoid-double-counting" aria-labelledby="avoid-double-counting-title">
       <h2 id="avoid-double-counting-title">Check repeated rows before totaling</h2>
-      <p>Suppose you download two reports with overlapping dates. A captured payment and its later refund are separate events, but the refund may appear in both exports. Keep the real operations while identifying the repeated import.</p>
+      <p>Suppose a report contains a $100 capture and a later $20 refund. A second export covers an overlapping period and includes the same refund again. The underlying activity is still $100 captured and $20 refunded, leaving $80 before fees or other adjustments. Subtracting both imported copies of the refund would incorrectly reduce that amount to $60. Keep the real operations while identifying the repeated import.</p>
       <table className={s.comparison}>
         <caption>Check the identity of each entry before excluding a row</caption>
         <thead><tr><th scope="col">Imported row</th><th scope="col">What to verify</th><th scope="col">How to treat it</th></tr></thead>
@@ -54,7 +54,7 @@ export function TransactionReportsPage() {
         <li><strong>Keep the unresolved difference visible.</strong> Tie it to specific references or a question about the report definition. Do not add an assumed fee just to make the total match.</li>
       </ol>
       <p>Document each exclusion in the working copy. A useful support request includes the report names and filters, the affected account, questioned references, expected and observed amounts, and the remaining difference. Share only the records needed through the approved support channel.</p>
-      <p>Etail’s <Link href="/developers/developer-tools#support-handoff" prefetch={false}>support handoff guidance</Link> explains what information helps an investigation and what to keep out of screenshots and messages.</p>
+      <p>The Trolleys <Link href="/developers/developer-tools#support-handoff" prefetch={false}>support handoff guidance</Link> explains what information helps an investigation and what to keep out of screenshots and messages.</p>
       <p>If merchant and gateway activity reconcile but a deposit is still missing, continue with <Link href="/company/blog/payment-settlement-and-payouts" prefetch={false}>settlement and payouts</Link>. A provider’s payout record and the bank’s confirmation of receipt are different checks. Resolving the report difference does not by itself prove that money arrived.</p>
     </section>
   </BlogArticlePage>;

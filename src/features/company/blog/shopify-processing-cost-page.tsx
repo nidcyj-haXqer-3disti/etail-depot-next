@@ -11,7 +11,7 @@ export function ShopifyProcessingCostPage() {
       <h2 id="price-the-same-orders-title">Run both arrangements against the same orders</h2>
     <p>Shopify’s published rules make the additional rate dependent on the store’s plan. The calculation includes the product amount after discounts, tax and shipping. Compare the same eligible orders, rather than applying one provider’s rate to product revenue and another to the full customer payment.</p>
     <p>Refund treatment matters as well. Where Shopify Payments is available in the store’s country, Shopify says its third-party transaction fees are not returned on a refund. Its published treatment differs where Shopify Payments is unavailable. The processor’s own refund terms are another component. A return-heavy merchant needs both in the forecast.</p>
-    <p>Payment mix can change the result. Shopify provides specific exemptions, including PayPal transactions when Shopify Payments is the primary provider. Do not apply one additional rate indiscriminately to every tender type without checking the store’s actual configuration.</p>
+    <p>Payment mix can change the result. Shopify generally exempts PayPal Express transactions when Shopify Payments is active and able to accept payments. That exemption does not apply when an external provider processes the store’s credit and debit cards alongside Shopify Payments. Do not apply one additional rate indiscriminately to every tender type without checking the store’s actual configuration.</p>
     </section>
 
     <section id="cost-and-fit" aria-labelledby="cost-and-fit-title">

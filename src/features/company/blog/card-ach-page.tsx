@@ -4,14 +4,14 @@ import { cardAchArticle } from "./card-ach-content";
 import s from "./blog.module.css";
 
 const paymentComparison = [
-  ["Starting the payment", "The customer provides card or supported wallet details for the purchase.", "The customer authorizes a collection from a US bank account. Required bank account checks are separate."],
+  ["Starting the payment", "The purchase uses card details entered now, a saved card or a supported wallet, as the checkout allows.", "The customer authorizes a collection from a US bank account. Required bank account checks are separate."],
   ["The first result", "An authorization approval can reserve funds or available credit. Capture and settlement still matter.", "An accepted submission can still be processing. Account validation does not guarantee collection."],
   ["Later exceptions", "Refunds and disputes can affect the payment after the sale.", "A debit can be returned, including for insufficient funds or an authorization problem."],
 ] as const;
 
 export function CardAchPage() {
   return <BlogArticlePage article={cardAchArticle}>
-    <p>A repeat invoice and an urgent online order do not necessarily need the same payment experience. The useful question is what your business needs to know before delivering the goods or service, and what the customer is comfortable authorizing.</p>
+    <p>A repeat invoice and an urgent online order do not necessarily need the same payment experience. This comparison focuses on card payments and ACH debits collected by the merchant. An ACH credit sent by the customer has a different starting point, so confirm which bank payment arrangement you are comparing.</p>
     <section id="payment-signal" aria-labelledby="payment-signal-title">
       <h2 id="payment-signal-title">Understand what an approval tells you</h2>
       <p>An online card authorization can reserve spending capacity for later capture. Capture, settlement and the merchant’s payout are separate steps. An approval should not be described as money already deposited into the business’s bank account.</p>

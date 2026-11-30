@@ -35,6 +35,10 @@ export const woopaymentsAccountArticle: BlogArticle = {
       "href": "https://woocommerce.com/document/stripe/setup-and-configuration/connecting-to-stripe/"
     },
     {
+      "label": "Stripe: Separate accounts for independent websites and businesses",
+      "href": "https://docs.stripe.com/get-started/account/multiple-accounts"
+    },
+    {
       "label": "Trolleys: Payment methods and account setup",
       "href": "/services/payment-methods"
     }

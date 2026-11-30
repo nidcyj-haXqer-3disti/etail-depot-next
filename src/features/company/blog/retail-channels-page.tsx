@@ -51,7 +51,7 @@ export function RetailChannelsPage() {
       <h2 id="pilot-title">Test one channel extension at a time</h2>
       <p>An existing store might begin with online reorders of a small, stable product range. An online retailer might test a temporary physical selling opportunity before committing to permanent premises. Choose a limited trial that tests the uncertain assumption, such as demand for inspection or the cost of local handover.</p>
       <p>Decide what you will measure before the trial starts. Compare contribution, fulfillment errors, returns and staff time alongside sales. Record which channel brought the order and which team completed it, so pickup work does not disappear from the online channel’s cost picture.</p>
-      <p>If the added channel creates frequent stock conflicts, increasing advertising will amplify an operating problem. Fix the handoff before extending the assortment or coverage area. The goal is a buying journey the business can reliably support.</p>
+      <p>If the added channel creates frequent stock conflicts, increasing advertising will amplify an operating problem. Resolve which system reserves the stock and which team handles the order before extending the assortment or coverage area.</p>
     </section>
   </BlogArticlePage>;
 }

@@ -13,7 +13,8 @@ export const billingModelsArticle: BlogArticle = {
   sources: [
     { label: "Stripe: Recurring pricing models", href: "https://docs.stripe.com/products-prices/pricing-models" },
     { label: "Slack: Fair Billing Policy and active members", href: "https://slack.com/help/articles/218915077-Slacks-Fair-Billing-Policy" },
-    { label: "Twilio: SMS message segments and billing", href: "https://www.twilio.com/docs/glossary/what-sms-character-limit" },
+    { label: "Twilio: SMS message length and encoding", href: "https://www.twilio.com/docs/glossary/what-sms-character-limit" },
+    { label: "Twilio: SMS billing by segment", href: "https://www.twilio.com/en-us/pricing/messaging" },
     { label: "Stripe: Usage alerts and threshold notifications", href: "https://docs.stripe.com/billing/subscriptions/usage-based/alerts" },
   ],
 };

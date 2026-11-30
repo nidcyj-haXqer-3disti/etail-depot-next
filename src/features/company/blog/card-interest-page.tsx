@@ -1,3 +1,4 @@
+import { LegacyArticleAnchors } from "./legacy-article-anchors";
 import Link from "next/link";
 import { BlogArticlePage } from "./article-page";
 import { cardInterestArticle } from "./card-interest-content";
@@ -8,7 +9,7 @@ export function CardInterestPage() {
     <p>For a business owner, that distinction belongs in the purchase decision. A card can put stock on the shelf before the sales arrive. The cost of that stock may keep growing after checkout if the balance carries interest. The expected margin needs to cover the borrowing as well as the purchase.</p>
     <p>This article concerns cards that allow balances to be carried with interest. Use the actual agreement for a US business card: many federal consumer credit protections do not apply to business purpose cards in the same way. Some card products require full payment instead of offering a revolving balance.</p>
     <section id="grace-period" aria-labelledby="grace-period-title">
-      <h2 id="grace-period-title">The minimum payment and the interest bill</h2>
+      <h2 id="grace-period-title"><LegacyArticleAnchors path={cardInterestArticle.path} target="grace-period" />The minimum payment and the interest bill</h2>
       <p>The minimum amount due is the payment required under the account’s terms for that billing cycle. Meeting it on time does not necessarily satisfy the conditions for avoiding interest. If the rest of the balance carries an interest charge, it continues to cost money even though the payment was punctual.</p>
       <p>A purchase grace period can change that result. Where the account offers one and you meet its conditions, paying the required balance in full by the due date can avoid interest on eligible purchases. Grace periods are not universal, and an account that already carries a balance may have lost that benefit.</p>
       <p>That can make the next purchase more expensive than expected. Without an applicable grace period, new purchases can start accruing interest from their transaction dates. Waiting until the next payment deadline may therefore add cost even when you intend to pay that new purchase off promptly.</p>
@@ -17,7 +18,7 @@ export function CardInterestPage() {
       <p>Autopay needs the same attention. An instruction to pay the minimum may help meet the due date while leaving an interest bearing balance. Confirm the selected amount, keep enough money available for the debit and check that the payment was credited. Automation carries out a repayment choice; it does not choose the least expensive one for you.</p>
     </section>
     <section id="daily-cost" aria-labelledby="daily-cost-title">
-      <h2 id="daily-cost-title">The cost can keep running between statements</h2>
+      <h2 id="daily-cost-title"><LegacyArticleAnchors path={cardInterestArticle.path} target="daily-cost" />The cost can keep running between statements</h2>
       <p>APR means annual percentage rate. It expresses the interest rate over a year, but many issuers calculate the charge using daily balances. The bill depends on the rate that applies, the balance subject to it and how long that balance remains unpaid.</p>
       <p>A daily periodic rate is commonly derived by dividing the APR by 360 or 365, depending on the issuer. That rate is applied using the agreement’s balance calculation. Some methods add interest to the balance daily, so later interest can include earlier interest. Purchases, payments, credits and posting dates can all affect the result. Multiplying the statement’s closing balance by the annual rate will not reproduce that calculation.</p>
       <p>When interest is already accruing daily, a payment credited earlier can reduce the balance exposed to interest for more days. That is why two repayment schedules can cost different amounts even when they eventually repay the same principal. The benefit depends on the account’s method, rates and how the payment is allocated.</p>

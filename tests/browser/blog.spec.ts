@@ -1,3 +1,4 @@
+import { legacyArticleBookmarks } from "./legacy-article-bookmarks";
 import { paymentLinkArticle } from "../../src/features/company/blog/payment-link-content";
 import { createHash } from "node:crypto";
 import { expect, test } from "@playwright/test";
@@ -506,3 +507,30 @@ test.describe("Single-page Blog without JavaScript", () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   });
 });
+
+
+for (const javaScriptEnabled of [true, false]) {
+  test(`old article section bookmarks reach visible content (JavaScript ${javaScriptEnabled})`, async ({ browser, baseURL, isMobile }) => {
+    test.setTimeout(120_000);
+    const context = await browser.newContext({ baseURL, javaScriptEnabled, viewport: { width: isMobile ? 390 : 1440, height: 900 } });
+    try {
+      const page = await context.newPage();
+      const errors: string[] = [];
+      page.on("pageerror", error => errors.push(error.message));
+      for (const entry of legacyArticleBookmarks) {
+        for (const fragment of entry.fragments) {
+          const response = await page.goto(`${entry.from}#${fragment}`);
+          expect(response!.status()).toBe(200);
+          await expect(page).toHaveURL(new URL(`${entry.to}#${fragment}`, baseURL!).href);
+          const anchor = page.locator(`[id="${fragment}"]`);
+          await expect(anchor).toHaveCount(1);
+          // Empty inline aliases share their heading or paragraph's reading position.
+          const content = anchor.locator("xpath=ancestor-or-self::*[self::h1 or self::h2 or self::p or self::section][1]");
+          await expect(content).toBeInViewport();
+          await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://etaildepot.com${entry.to}`);
+        }
+      }
+      expect(errors).toEqual([]);
+    } finally { await context.close(); }
+  });
+}

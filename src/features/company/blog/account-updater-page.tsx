@@ -26,6 +26,7 @@ export function AccountUpdaterPage() {
         </dl>
       </figure>
       <p>No update is a separate outcome. It does not prove that the saved details are usable or that the next charge will succeed. Keep a secure way for the customer to update their payment method themselves.</p>
+      <p>Visa Account Updater does not supply changes to the cardholder’s name or address. A replacement card number therefore does not refresh the customer’s billing address or contact details. Keep a separate process for customers to correct that information.</p>
       <p>Coverage depends on issuer participation, eligible cards and the provider’s implementation. Cybersource lists Visa, Mastercard and American Express support, with issuer enrollment required and American Express support limited to merchants using its Token Management Service. Confirm the arrangement for your account rather than assuming every saved card is covered.</p>
     </section>
     <section id="keep-the-agreement-separate" aria-labelledby="keep-the-agreement-separate-title">

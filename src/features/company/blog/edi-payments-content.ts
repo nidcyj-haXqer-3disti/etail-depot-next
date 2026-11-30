@@ -7,7 +7,7 @@ export const ediPaymentsArticle: BlogArticle = {
   description: "EDI exchanges structured business information. ACH is a US payment network, and EFT is a broader term for electronic funds transfers. When a supplier asks for an EDI payment, confirm both how the money will move and how they will receive the details needed to match it to invoices.",
   summary: "Understand EDI, ACH and EFT, what remittance advice tells a supplier and how to match a payment to the invoices it covers.",
   searchTitle: "EDI payments: EDI vs. ACH and EFT",
-  relatedPaths: ["/company/blog/ach-debit", "/company/blog/transaction-details-reports"],
+  relatedPaths: ["/company/blog/ach-payments", "/company/blog/transaction-details-reports"],
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [
     { id: "three-terms", title: "Separate the message from the transfer" },

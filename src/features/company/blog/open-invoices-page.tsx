@@ -13,7 +13,7 @@ export function OpenInvoicesPage() {
       <p>An open invoice generally means an issued bill still awaiting payment or resolution in the billing system. It does not, by itself, mean the customer is late. Stripe uses open for a finalized invoice awaiting payment and keeps that status when payment fails or the invoice is not fully paid. A draft is a different stage.</p>
       <p>Even the label on the screen needs context. Stripe documents an open invoice that shows Pending in the invoice list while a payment is processing, but Open on its details page. Those labels describe the same invoice from different views. Neither is a reason to assume the payment failed.</p>
       <p>Check the date behind an aging column too. Xero lets businesses age receivables by invoice date or due date. An invoice that has existed for a month is not necessarily a month overdue. Use the agreed payment terms when deciding whether the customer has missed a deadline.</p>
-      <p>The UK’s Small Business Commissioner starts its advice on unpaid invoices with checking the original invoice and contract, confirming the terms and looking for errors. That is useful discipline before choosing the tone of a reminder. If payment is not yet due, a question about whether the invoice reached the right person should not read like an accusation of late payment.</p>
+      <p>Before choosing the tone of a reminder, compare the original invoice with the contract. Confirm the agreed terms and resolve any errors in the bill. If payment is not yet due, a question about whether the invoice reached the right person should not read like an accusation of late payment.</p>
     </section>
 
     <section id="find-the-payment-first" aria-labelledby="find-the-payment-first-title">

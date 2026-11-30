@@ -167,7 +167,7 @@ Keep a feature's content and artwork together. Reuse the existing Shell, design 
 - Research official provider instructions and separate verified steps from untested steps.
 - Propose an owner under `src/features/resources/integrations/` and an approved `/resources/...` address in `src/app/`.
 - Reuse the Shopify/WooCommerce guide patterns, including responsive artwork and the loading rules.
-- Review navigation, the page inventory, metadata, revisions, sitemap eligibility and affected tests. Follow source and licence review before adding reference data or third-party assets.
+- Review navigation, the page inventory, metadata, revisions, sitemap eligibility and affected tests. Run `pnpm review:search` when adding or completing a page and review its intended search status; content completion does not remove a hold automatically. Follow source and licence review before adding reference data or third-party assets.
 - Use sanitized screenshots and clearly identified fictional examples. Record any provider access needed; do not claim a checkout or refund was tested without evidence.
 - Coordinate changes to shared navigation or release counts with the maintainer. Change protected manifests only as part of the approved scope; do not adjust them merely to suppress a failure.
 

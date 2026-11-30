@@ -33,7 +33,8 @@ export function MerchantDiscountPage() {
           <td><span className={s.comparisonLabel} aria-hidden="true">How to treat it</span>{handling}</td>
         </tr>)}</tbody>
       </table>
-      <p>Etail’s <Link href="/company/legal/payouts-and-reserves#calculation" prefetch={false}>payout terms</Link> separate fees, refunds, disputes, reserve movements and prior balances in the payout calculation. Those adjustments explain why subtracting a bank deposit from gross sales does not isolate your processing cost.</p>
+      <p>For example, suppose a period has $10,000 in gross card sales, $300 in processing fees, $500 in refunded purchases and $700 moved into reserve. With no other adjustments or timing differences, the payout would be $8,500. The $1,500 gap is not all fees: the effective processing rate is $300 ÷ $10,000 × 100, or 3%.</p>
+      <p>Etail’s <Link href="/company/legal/payouts-and-reserves#calculation" prefetch={false}>payout terms</Link> separate fees, refunds, disputes, reserve movements and prior balances. Match those components before using a bank deposit to investigate the cost of processing.</p>
       <p>Identify fee credits as well as charges, and count each once. If you also want a broader cost measure that includes software subscriptions or other services, state those inclusions separately. Do not compare that broader total with another provider’s transaction fees alone.</p>
     </section>
     <section id="compare-equivalent-periods" aria-labelledby="compare-equivalent-periods-title">

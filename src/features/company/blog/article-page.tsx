@@ -1,3 +1,4 @@
+import { LegacyArticleAnchors } from "./legacy-article-anchors";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -25,7 +26,7 @@ export function BlogArticleContent({ article, children }: ArticleProps) {
       <header className={`${s.articleHeader} ${article.sections.length ? s.withContentsHeader : ""}`}>
         <Link className={s.backLink} prefetch={false} href="/company/blog"><span aria-hidden="true">←</span> All articles</Link>
         {(article.publishedAt || article.readingTime) && <p className={s.articleMeta}>{article.publishedAt && <time dateTime={article.publishedAt}>{articleDate(article.publishedAt)}</time>}{article.readingTime && <span>{article.readingTime}</span>}</p>}
-        <h1>{article.title}</h1>
+        <h1><LegacyArticleAnchors path={article.path} target="title" />{article.title}</h1>
         <div className={s.attribution}>
           <p className={s.byline}>By {article.author.url ? <a rel="author" href={article.author.url}>{article.author.name}</a> : article.author.name}</p>
           {article.updatedAt && <p className={s.updated}>Updated <time dateTime={article.updatedAt}>{articleDate(article.updatedAt)}</time></p>}
@@ -39,7 +40,7 @@ export function BlogArticleContent({ article, children }: ArticleProps) {
           {article.sections.length > 0 && <details className={s.mobileContents} data-article-mobile-contents><summary>In this article <span aria-hidden="true">⌄</span></summary><nav aria-label="In this article">{sectionLinks}</nav></details>}
           {children}
           {article.sources?.length ? <aside className={s.sources} aria-label="Sources">
-            <h2>Sources</h2>
+            <h2 id="sources">Sources</h2>
             <ul>{article.sources.map(source => <li key={source.href}><a href={source.href} rel={source.href.startsWith("https://") ? "noopener noreferrer" : undefined}>{source.label}</a></li>)}</ul>
           </aside> : null}
           <div className={s.articleEnd}><Link className={s.textLink} prefetch={false} href="/company/blog"><span aria-hidden="true">←</span> Back to the Blog</Link></div>

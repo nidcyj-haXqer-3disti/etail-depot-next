@@ -11,7 +11,7 @@ const billingChanges = [
 
 export function RecurringAchPage() {
   return <BlogArticlePage article={recurringAchArticle}>
-    <p>For subscriptions, memberships or ongoing services, the customer authorizes repeated collections from a bank account. The provider submits an <Link href="/company/blog/ach-debit" prefetch={false}>ACH debit</Link> for each billing cycle through the originating bank. A saved schedule reduces manual work, but it does not guarantee successful collection.</p>
+    <p>For subscriptions, memberships or ongoing services, the customer authorizes repeated collections from a bank account. The provider submits an <Link href="/company/blog/ach-debit" prefetch={false}>ACH debit</Link> for each billing cycle through the originating bank. A saved schedule reduces manual work, but it does not guarantee successful collection. This article covers those debit collections; a recurring ACH credit that the customer schedules and sends from their bank is a different arrangement.</p>
     <section id="agreement" aria-labelledby="agreement-title">
       <h2 id="agreement-title">Agree on the collection before scheduling it</h2>
       <p>Make the business name, service, amount or calculation method, payment timing and way to revoke permission clear. Keep the authorization with the customer’s billing record and give the customer a copy.</p>

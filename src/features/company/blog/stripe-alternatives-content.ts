@@ -18,7 +18,7 @@ export const stripeAlternativesArticle: BlogArticle = {
     { id: "before-switching", title: "Before you switch" },
   ],
   sources: [
-    { label: "Stripe: US pricing", href: "https://stripe.com/pricing" },
+    { label: "Stripe: US pricing", href: "https://stripe.com/us/pricing" },
     { label: "Stripe: Payment Links", href: "https://docs.stripe.com/payment-links" },
     { label: "Stripe: Online payment options", href: "https://docs.stripe.com/payments/online-payments" },
     { label: "Stripe: Payout timing", href: "https://docs.stripe.com/payouts" },

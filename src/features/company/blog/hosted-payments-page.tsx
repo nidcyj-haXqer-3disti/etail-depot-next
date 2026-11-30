@@ -7,9 +7,9 @@ export function HostedPaymentsPage() {
     <p>You do not always need to build a payment form to sell online. A provider can host the payment page, and your customer can reach it from a message, a website button or your store’s checkout. The important question is what happens around that page: how the customer recognizes the purchase and how your team knows it is ready to fulfill.</p>
     <section id="checkout-options" aria-labelledby="checkout-options-title">
       <h2 id="checkout-options-title">Choose how customers reach checkout</h2>
-      <p>“Hosted” describes who supplies the payment interface. It does not mean every product has the same setup. There are three common ways a customer can reach it:</p>
+      <p>A hosted payment page is a checkout page served by a payment provider. Some providers also offer embedded payment forms that appear within your website. Compare these three common options by the integration work and order information each one needs:</p>
       <ul>
-        <li><strong>A payment link.</strong> You create a payment request in a provider’s portal, then share the link or connect it to a button or QR code. This can work without building a checkout on your own website.</li>
+        <li><strong>A payment link.</strong> You create a payment request in a provider’s portal, then share the link or connect it to a button or QR code. This can work without building a checkout on your own website. Check whether the link can accept multiple payments before treating it as a request for one specific order.</li>
         <li><strong>A redirect from your store.</strong> Your store passes the purchase to a supported integration, and the customer opens a provider-hosted payment page. The order and payment still need to stay connected.</li>
         <li><strong>An embedded checkout.</strong> The provider’s supported payment interface appears within your website. Integration work is still required; a shareable payment link is not automatically an embeddable checkout.</li>
       </ul>

@@ -39,7 +39,7 @@ export function SettlementPayoutsPage() {
           <td><span className={s.comparisonLabel} aria-hidden="true">What to check</span>{check}</td>
         </tr>)}</tbody>
       </table>
-      <p>A refund for an older order can affect a later payout. That difference needs a transaction reference and an explanation; it does not mean the newer sales were underpaid. Check whether the adjustment is a deduction or a credit before calculating the net amount.</p>
+      <p>For illustration, $10,000 of eligible settled sales less $300 in fees and $500 in refunds would leave $9,200 if there were no other adjustments. These are example amounts, not quoted fees. The refunds could relate to older orders, so comparing the deposit only with this period’s new sales would leave an unexplained difference. Match each deduction or credit to its reference before treating the difference as resolved.</p>
       <p>Report labels vary. Adyen’s settlement details report, for example, identifies payout entries with a reference, batch and receiving account. Use the equivalent documented fields in your provider’s records to connect the payout with the bank credit.</p>
       <p>Check the currency too. If conversion applies, use the reported conversion and any applicable charges. A matching total alone does not establish that you have found the right transfer.</p>
     </section>

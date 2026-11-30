@@ -8,6 +8,7 @@ export function CardAuthorizationPage() {
     <section id="decision" aria-labelledby="decision-title">
       <h2 id="decision-title">Where the approval comes from</h2>
       <p>The authorization request travels through your gateway and processing arrangement, then through the card network, usually to the <strong>issuer</strong>, the financial institution that provides the customer’s card. The issuer returns an approval or decline. Networks can also respond on an issuer’s behalf when it is unavailable.</p>
+      <p>In a flow that supports <strong>partial authorization</strong>, the issuer may approve less than the amount requested. An approval for $60 against a $100 order leaves $40 unresolved. Follow the provider’s supported process for the remaining balance or cancellation; do not mark the whole order as paid. This feature depends on the processor and checkout configuration.</p>
       <p>Your gateway or payment provider can apply additional checks. An issuer approval does not override a gateway rejection or a transaction waiting for review. Read the overall payment result and any required action, rather than relying on an approval code alone.</p>
       <p>Authorization is also separate from <strong>authentication</strong>. A completed 3D Secure check helps verify the person making the payment; it does not replace the authorization decision for that purchase. Likewise, a customer’s signed permission to charge a card is not approval from the card payment system.</p>
     </section>

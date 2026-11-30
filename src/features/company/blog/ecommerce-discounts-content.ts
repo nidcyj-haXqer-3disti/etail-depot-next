@@ -3,7 +3,7 @@ import type { BlogArticle } from "./content";
 /** Archive G1503, adapted with current discount, cost and price comparison guidance. */
 export const ecommerceDiscountsArticle: BlogArticle = {
   path: "/company/blog/ecommerce-discounts",
-  title: "Ecommerce discounts: protect contribution before promoting",
+  title: "Ecommerce discounts: calculate the cost before cutting prices",
   description: "An ecommerce discount reduces the price paid, but its business value depends on the additional sales and costs it creates. Before launching a promotion, calculate the contribution per order, define eligibility and decide what result would justify the offer. More orders or a larger basket do not automatically mean more profit.",
   summary: "Calculate how ecommerce discounts affect contribution, test stacking and return rules, and measure results beyond revenue before repeating an offer.",
   searchTitle: "Ecommerce discounts: costs, margins and promotion rules",
@@ -11,7 +11,7 @@ export const ecommerceDiscountsArticle: BlogArticle = {
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [
     { id: "objective", title: "Give the discount a clear purpose" },
-    { id: "math", title: "Calculate the contribution tradeoff" },
+    { id: "math", title: "Calculate what remains after the discount" },
     { id: "rules", title: "Make the rules work in the cart" },
     { id: "evaluate", title: "Measure against a useful comparison" },
   ],

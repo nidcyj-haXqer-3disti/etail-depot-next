@@ -11,7 +11,7 @@ const abandonmentRates = [
 
 export function CheckoutAbandonmentPage() {
   return <BlogArticlePage article={checkoutAbandonmentArticle}>
-    <p>Two reports can show different abandonment rates for the same store without either calculation being wrong. They may count different stages, different shoppers or different periods. Before changing checkout, find out what each number includes.</p>
+    <p>Cart abandonment usually means a shopper added something to the cart but did not complete an order. Checkout abandonment starts later: the shopper began checkout but did not finish. The groups can overlap, and reports do not always use the same definitions. That is why two abandonment rates for the same store can both be correct.</p>
     <section id="define-stages" aria-labelledby="define-stages-title">
       <h2 id="define-stages-title">Define the stages first</h2>
       <p>A <strong>cart</strong> contains an item the shopper has selected. <strong>Checkout</strong> starts when the shopper begins placing the order. A <strong>completed order</strong> needs a consistent definition in your store and reporting setup.</p>
@@ -31,13 +31,13 @@ export function CheckoutAbandonmentPage() {
         </tr>)}</tbody>
       </table>
       <p>The unfinished journeys are 40 before checkout and 15 during checkout: 55 in total. Do not add 40% and 25%. The first percentage divides by 100 cart journeys; the second divides by 60 checkout journeys.</p>
-      <p>The general rule is to divide the number that did not reach the next stage by the number that entered the stage you are measuring, then multiply by 100. State those stages beside the result so readers know what it means.</p>
+      <p>The general rule is to divide the number that did not reach the next stage by the number that entered the stage you are measuring, then multiply by 100. State those stages beside the result so readers know what it means. If nobody entered a stage, report that there were no starts; its abandonment rate is undefined, not zero.</p>
     </section>
     <section id="validate" aria-labelledby="validate-title">
       <h2 id="validate-title">Check the counts</h2>
       <p>Choose one counting unit and use it throughout. Shopping journeys, users, sessions and orders are not interchangeable. Decide how returning shoppers are handled and how long they have to complete a purchase. Today’s cart starts and today’s orders may belong to different journeys.</p>
       <p>If your report requires each step in sequence, a missing cart event can exclude a real purchase from that sequence. A customer using an express checkout may also take a different route. Check the report’s entry rules before interpreting a missing step as someone leaving.</p>
-      <p>Run a normal test order, refresh its confirmation page and try a return visit using your provider’s approved test setup. Look for missing or repeated events. Google Analytics uses a unique transaction ID to identify duplicate purchase events for the same transaction. Ask your web team to verify that the ID is populated and is not reused for unrelated orders.</p>
+      <p>Run a normal test order, refresh its confirmation page and try a return visit using your provider’s approved test setup. Look for missing or repeated events. Google Analytics uses a unique transaction ID to identify duplicate purchase events for the same transaction. Ask your web team to verify that the ID is populated, is not reused for unrelated orders and contains no information that identifies the customer.</p>
       <p>Keep test traffic separate from customer activity. Record known gaps from consent choices, tracking restrictions or journeys that continue on another device. An analytics purchase event is a reporting signal, not independent proof that a payment completed. Use the order and gateway records to confirm the <Link href="/company/blog/payment-processing-systems" prefetch={false}>payment’s actual status</Link>.</p>
     </section>
     <section id="investigate" aria-labelledby="investigate-title">

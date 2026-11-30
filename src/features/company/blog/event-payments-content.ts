@@ -17,7 +17,7 @@ export const eventPaymentsArticle: BlogArticle = {
   ],
   sources: [
     { label: "Stripe: Planning payments before, during and after an event", href: "https://stripe.com/resources/more/event-payment-processing-how-to-make-payments-easier-to-manage-and-more-convenient-for-attendees" },
-    { label: "Eventbrite: Finding tickets and contacting the organizer", href: "https://www.eventbrite.com/help/en-us/contact-us/" },
+    { label: "Eventbrite: Find your tickets", href: "https://support.eventbrite.com/hc/en-us/articles/34821216103442-Find-your-tickets" },
     { label: "Stripe: Payment status and recovery after an interrupted checkout", href: "https://docs.stripe.com/payments/payment-intents" },
     { label: "Stripe Terminal: Offline collection and decline risk", href: "https://docs.stripe.com/terminal/features/operate-offline/collect-card-payments" },
     { label: "Eventbrite: Full and partial refunds and ticket validity", href: "https://support.eventbrite.com/hc/en-us/articles/34864864158994-Issue-a-full-or-partial-refund" },

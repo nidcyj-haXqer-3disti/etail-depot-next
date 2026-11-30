@@ -19,6 +19,7 @@ export const cardAuthorizationArticle: BlogArticle = {
   sources: [
     { label: "Cybersource: Card authorization and processing flow", href: "https://developer.cybersource.com/docs/cybs/en-us/payments/developer/cup/so/payments/payments-intro/payments-services-intro/payments-intro-processing-auth.html" },
     { label: "Visa: Request and response codes", href: "https://developer.visa.com/api-reference/request-response-codes" },
+    { label: "Cybersource: Partial authorizations", href: "https://developer.cybersource.com/docs/cybs/en-us/payments/developer/vital/sa/payments/payments-intro/payments-services-intro/payments-intro-processing-sales/payments-intro-processing-sales-dual/payments-intro-processing-sales-dual-partialauth.html" },
     { label: "Adyen: Standalone authentication", href: "https://docs.adyen.com/online-payments/3d-secure/standalone-authentication" },
     { label: "Stripe: Authorization holds and capture deadlines", href: "https://docs.stripe.com/payments/place-a-hold-on-a-payment-method" },
     { label: "Cybersource: Authorization reversals", href: "https://developer.cybersource.com/docs/cybs/en-us/payments/developer/cup/so/payments/payments-intro/payments-services-intro/payments-intro-processing-reversal.html" },

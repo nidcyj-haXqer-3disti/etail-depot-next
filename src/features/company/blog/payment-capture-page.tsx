@@ -28,7 +28,7 @@ export function PaymentCapturePage() {
     </section>
     <section id="handle-partial-orders" aria-labelledby="handle-partial-orders-title">
       <h2 id="handle-partial-orders-title">Decide what happens to partial orders</h2>
-      <p>A lower final total and several shipments are different situations. Capturing less once does not necessarily leave the rest available for later. Stripe documents one capture for most payments, with multiple captures limited to eligible card payments.</p>
+      <p>A lower final total and several shipments are different situations. If a $100 authorization becomes a $70 order, a supported $70 capture may finish the payment. If items worth $70 ship now and the remaining $30 will ship later, the same action may leave you unable to capture the rest. Stripe documents one capture for most payments, with multiple captures limited to eligible card payments. Set the shipment plan before choosing the capture amount.</p>
       <table className={s.comparison}>
         <caption>Questions to settle before an order changes</caption>
         <thead><tr><th scope="col">Order situation</th><th scope="col">Check first</th><th scope="col">Keep track of</th></tr></thead>

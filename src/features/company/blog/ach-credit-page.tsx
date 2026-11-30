@@ -48,7 +48,7 @@ export function AchCreditPage() {
       <h3>Investigate before sending a replacement</h3>
       <p>Check whether the original instruction is still scheduled, has been sent, or has been rejected or returned. Sending another payment while the first is unresolved can create a duplicate.</p>
       <p>An ACH reversal is available only for certain errors and within applicable deadlines. Nacha’s guidance identifies situations such as a duplicate, incorrect amount or unintended account. It is not a general cancellation right, and a reversal does not guarantee recovery.</p>
-      <p>Contact the bank promptly about an error or suspected fraud and follow its process. Record the confirmed outcome against the invoice before deciding what to do next.</p>
+      <p>Nacha also distinguishes a sender error from a payment deliberately sent to an account later suspected of fraud. That fraud scenario is not a permitted use of a reversal. Contact the bank immediately and ask about its recovery process. Record the confirmed outcome against the invoice before deciding whether another payment is needed.</p>
     </section>
   </BlogArticlePage>;
 }

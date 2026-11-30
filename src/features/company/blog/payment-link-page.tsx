@@ -5,6 +5,7 @@ import { paymentLinkArticle } from "./payment-link-content";
 export function PaymentLinkPage() {
   return <BlogArticlePage article={paymentLinkArticle}>
     <p>A payment link can be useful when you have agreed on a sale by email, over the phone or in person. It gives the customer a payment page to open without asking them to send card details in a message. You can share the link without building your own website checkout.</p>
+    <p>The steps below use Cybersource Business Center for Trolleys merchants. Trolleys’ published offer is for US businesses accepting payments in USD, with payment methods enabled for the account.</p>
     <section id="before-you-begin" aria-labelledby="before-you-begin-title">
       <h2 id="before-you-begin-title">Before you begin</h2>
       <p>First, ask the Trolleys team to confirm that Pay by Link is enabled for your merchant account. Account approval alone does not activate it. Cybersource requires Unified Checkout to be enabled as well. If the option is missing, <Link href="/company/contact#account-support" prefetch={false}>contact account support</Link> before continuing.</p>
@@ -15,7 +16,7 @@ export function PaymentLinkPage() {
       <h2 id="create-the-request-title">Create the request</h2>
       <p>Once access is confirmed, sign in to the Cybersource Business Center for the correct store and open <strong>Pay by Link</strong>. This is your payment gateway account, separate from the Back Office Operations Portal.</p>
       <p>Create a request with a description the customer will recognize and the agreed amount. Use a fixed price when the purchase has a set total. Check the available currency, quantity, shipping and expiry options in your account. The Business Center’s <strong>Support → Help</strong> section has instructions for its current screens.</p>
-      <p>Keep the order reference in your records and the accompanying message. Explain any delivery details that are not shown on the payment page.</p>
+      <p>A payment link is not necessarily limited to one customer or one payment. Cybersource describes Pay by Link as suitable for sharing the same link with multiple customers. Confirm its expiry and whether it remains usable after a payment before sending it for a single agreed order. Keep the order reference in your records and the accompanying message so each completed payment can be matched to the right purchase.</p>
     </section>
     <section id="check-before-sending" aria-labelledby="check-before-sending-title">
       <h2 id="check-before-sending-title">Check the payment page</h2>
@@ -27,7 +28,7 @@ export function PaymentLinkPage() {
       <p>Copy the payment link and share it by email, text or direct message. You can also connect a website button to it or display a QR code that opens the same payment page.</p>
       <p>Give the customer enough context to recognize the purchase. Your message could say:</p>
       <blockquote><p>Here is the payment link for your order. Please check the order details and agreed total before paying.</p></blockquote>
-      <p>Add your actual payment link and the agreed delivery details. Keep a copy of the message with the order. The customer enters their payment details on the provider’s payment page.</p>
+      <p>Add your actual payment link, order reference and agreed delivery details. Keep a copy of the message with the order. The customer enters their payment details on the provider’s payment page. If the order changes, correct the request and check the link again before inviting them to pay.</p>
     </section>
     <section id="confirm-the-payment" aria-labelledby="confirm-the-payment-title">
       <h2 id="confirm-the-payment-title">Confirm the payment</h2>
