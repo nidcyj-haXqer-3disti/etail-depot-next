@@ -33,7 +33,7 @@ pnpm verify:hosted --deploy <Netlify-deploy-ID>
 pnpm verify:hosted --boundaries --deploy <Netlify-deploy-ID>
 ```
 
-The default **health** run requests the registered core pages, robots.txt and sitemap.xml. It expects HTTP 200 and the site's security headers. Any unexpected status, header, timeout or response failure fails the run. These checks do not replace content, sitemap membership, assets, compression/cache, desktop/mobile or booking verification.
+The default **health** run requests the registered core pages, robots.txt and sitemap.xml. It expects HTTP 200 and the site's security headers. It also verifies each core page's canonical and indexing directives against the approved source, including intentional exclusions. The sitemap must contain exactly the source registry's eligible URLs with no duplicates, and robots.txt must retain the approved public crawl rules and sitemap destination. A stale production sitemap, preview indexing settings, or an unexpected noindex on an eligible page fails even when HTTP status is 200. Any unexpected status, header, timeout or response failure also fails the run. These checks do not establish Google indexing or rankings and do not replace the full local SEO suite, individual reference-page checks, content, assets, compression/cache, desktop/mobile or booking verification.
 
 The separate **boundary** run makes only five GET requests: two representative retired URLs expecting 410, both release manifests expecting 404, and one internal document expecting 404. Expected security, noindex and applicable no-store headers must also match. An exposed private file returning 200, a different error code or a redirect is a failure. Do not repeat the exhaustive alias/retirement matrix against production; the unit and production-SEO suites already cover it locally. Run the small hosted boundary check once per release, repeating only when investigating a failure.
 
@@ -55,3 +55,12 @@ Classify the remaining requests after matching test receipts:
 For a replacement, check the exact HTML aliases, old section bookmarks, final page status, canonical and indexing policy. Do not redirect submissions, read or forward their bodies, retain old query parameters, or send obsolete application payloads to an HTML page. Repair stale internal links at their source. Keep removed URLs out of current navigation and the sitemap. No-index destinations remain noindex until separately approved.
 
 Every release summary must state the healthy-check result, expected 404/410 counts and UTC window, unexpected failures, and remaining hosted checks. Tell the operator when deliberate boundary probes affect the aggregate metric; do not report it as a percentage of visitors experiencing failure. Preserve real 404/410 responses instead of returning 200 to improve a dashboard number.
+
+
+### Search policy and live observations
+
+`pnpm review:search` explains the current source eligibility totals and each intentional exclusion without contacting Google or Netlify. It runs within `pnpm verify:public`. Review it whenever a page is added or completed; see the [search review workflow](../tools/README.md#search-eligibility-review).
+
+Hosted reports separately count delivery or security failures and search policy mismatches. A response can have both, while the total failing responses counts it once. HTTP 200 with an incorrect indexing directive remains a failed release check; it is not an HTTP error. Missing required noindex, wrong canonicals and malformed sitemaps remain failures as well. Expected boundary probes remain a third, separate category.
+
+The receipt records the local source fingerprint and whether the checkout has uncommitted changes. The deploy ID remains operator supplied and must be confirmed in Netlify. When the local candidate has not been published, compare the live output with the deployed source before diagnosing a new regression. These reports do not establish which pages Google has indexed.

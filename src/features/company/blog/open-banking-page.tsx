@@ -11,7 +11,7 @@ export function OpenBankingPage() {
     <section id="what-the-customer-agreed-to" aria-labelledby="what-the-customer-agreed-to-title">
       <h2 id="what-the-customer-agreed-to-title">Start with what the customer agreed to</h2>
       <p>A connection may serve a budgeting app, an account verification step or a checkout. Those uses should not be treated as one broad permission to access everything and collect money whenever the business wants.</p>
-      <p>The distinction is explicit in UK guidance. The Financial Conduct Authority describes account information services and payment initiation services separately, with explicit customer consent required for each service. That is a UK framework, not a promise that every country has the same rules or bank coverage.</p>
+      <p>For automatic recurring electronic debits from a US consumer account, Regulation E requires written authorization signed or similarly authenticated by the consumer, and a copy must be provided to them. A connection that allows an app to read the account does not, by itself, establish that payment authorization.</p>
       <p>Before buying an integration, ask the provider to explain three things in ordinary language:</p>
       <ul>
         <li><strong>Information.</strong> Which account details can your business access, for what purpose and for how long?</li>
@@ -29,7 +29,7 @@ export function OpenBankingPage() {
       <p>A connection confirmation is evidence about the connection. A payment authorization is evidence about permission. Neither should be silently relabeled as money received. Keep the order attached to the actual payment reference, rather than relying on a successful return to your website.</p>
       <p>TrueLayer’s documented payment lifecycle illustrates why the wording matters. Its <em>authorized</em> state follows customer authorization and submission to the bank. Its <em>executed</em> state means the bank accepted the submission, which it explicitly distinguishes from settlement in the recipient’s account. The available final status also depends on the receiving arrangement. These are provider-specific definitions; ask how your own service proves the outcome you need.</p>
       <p>Set the order’s next action using that evidence and your agreed risk policy. An invoice may remain awaiting payment while processing continues. A dispatch team may need a hold rather than a green tick. If the result is unclear, investigate the existing payment before asking the customer to pay again.</p>
-      <p>The connection itself also needs care after setup. Plaid documents situations where consent expires or is revoked and access must be refreshed through its approved flow. Do not assume a previously connected account will remain usable indefinitely.</p>
+      <p>The connection itself also needs care after setup. Plaid documents situations where consent expires or is revoked and access must be refreshed through its approved flow. In some bank connections, that also means obtaining new tokenized account details: restoring access does not reactivate the old details. Confirm the required recovery steps before the next collection.</p>
       <p>For a product displaying account data, an unavailable refresh is not a zero balance. Show when the information was last obtained and explain when it cannot be updated. For a product collecting payments, check the payment record separately. Losing data access is not, by itself, proof that an earlier payment failed, was canceled or was refunded.</p>
     </section>
 

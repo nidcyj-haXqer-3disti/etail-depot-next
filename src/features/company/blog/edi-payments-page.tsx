@@ -1,3 +1,4 @@
+import { LegacyArticleAnchors } from "./legacy-article-anchors";
 import Link from "next/link";
 import { BlogArticlePage } from "./article-page";
 import { ediPaymentsArticle } from "./edi-payments-content";
@@ -33,8 +34,8 @@ export function EdiPaymentsPage() {
       <p>ACH payment types also differ in the remittance information they can carry. A supported ACH connection does not establish support for every EDI format or every invoice detail. Agree on how the recipient will access the information, including any advice delivered separately.</p>
     </section>
     <section id="matching" aria-labelledby="matching-title">
-      <h2 id="matching-title">Match one payment to several invoices</h2>
-      <p>Suppose a customer pays two invoices together and deducts an agreed credit from one of them. The recipient needs more than the total received. The advice should identify each invoice, the amount applied to it and the credit that explains the difference.</p>
+      <h2 id="matching-title"><LegacyArticleAnchors path={ediPaymentsArticle.path} target="matching" />Match one payment to several invoices</h2>
+      <p>Suppose a customer owes $600 on one invoice and $450 on another, with an agreed $50 credit against the second. They send one $1,000 payment. The remittance advice should show $600 applied to the first invoice and $400 to the second, with the $50 credit identified separately. Without those details, the supplier may leave the second invoice partly unpaid or apply the money to the wrong bill.</p>
       <p>Keep a shared payment reference with the transfer and its advice. When matching the records, compare the payer, currency, invoice allocations and adjustments with the actual payment result. Equal totals alone may not identify the right invoices.</p>
       <p>If the advice arrives but the payment cannot be found, investigate the transfer before marking the invoices paid. If money arrives without usable advice, hold it for matching and request the missing information. Neither situation is a reason to send a second payment without checking the first.</p>
       <p>The <Link href="/company/blog/transaction-details-reports" prefetch={false}>transaction report guide</Link> explains how references and status changes help you trace a payment. Keep those records alongside the invoice allocation, rather than replacing one with the other.</p>
@@ -51,7 +52,7 @@ export function EdiPaymentsPage() {
       <p>For merchants using Trolleys, an Etail Depot service, <Link href="/services/ach-payments" prefetch={false}>ACH availability and account terms</Link> must be confirmed for your business. If a trading partner requires EDI, ask specifically about the required format and delivery method before choosing a connection.</p>
     </section>
     <section id="records" aria-labelledby="records-title">
-      <h2 id="records-title">Keep the records useful after transmission</h2>
+      <h2 id="records-title"><LegacyArticleAnchors path={ediPaymentsArticle.path} target="records" />Keep the records useful after transmission</h2>
       <p>Structured information can reduce retyping, but it cannot correct the wrong invoice number or an unapproved deduction. Review unmatched items and retain the supporting invoices, credits, remittance advice and payment records. The IRS identifies invoices and proof of payment among the documents that support business books.</p>
       <p>EDI describes how information is organized. It does not, by itself, establish secure delivery, access permissions or successful settlement. Confirm those controls with the services handling the exchange.</p>
       <p>If you also need to understand who starts the transfer, read <Link href="/company/blog/ach-debit" prefetch={false}>what an ACH debit is</Link>. That is a separate decision from how you send the invoice details.</p>

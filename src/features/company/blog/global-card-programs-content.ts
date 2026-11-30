@@ -12,7 +12,7 @@ export const globalCardProgramsArticle: BlogArticle = {
   sections: [],
   sources: [
     { label: "Stripe: Local and international issuing arrangements", href: "https://docs.stripe.com/issuing/global" },
-    { label: "Adyen: Account holders and authorized card users", href: "https://help.adyen.com/knowledge/issuing/legal-entities/account-holder-cardholder-and-authorized-users" },
+    { label: "Adyen: Company, employee and platform issuing arrangements", href: "https://docs.adyen.com/issuing/account-structure-resources" },
     { label: "Airwallex: Currency conversion, clearing and refunds", href: "https://www.airwallex.com/docs/issuing/transactions/auto-conversion" },
     { label: "Airwallex: Card programs and regional capabilities", href: "https://www.airwallex.com/docs/issuing/supported-card-programs" },
   ],

@@ -17,6 +17,7 @@ export function OnlineShopPage() {
       <p>Choose a product you can obtain, describe and support. Record its variants, stock, cost, packaging needs and delivery destinations. Write what the customer receives, what is excluded and how returns or defects are handled. Photos and descriptions should represent the item actually supplied.</p>
       <p>Identify the business and contact details customers need. Check registration, tax and consumer obligations for the places where the business operates and sells. Those requirements depend on the circumstances; opening an account with a store platform does not resolve them automatically.</p>
       <p>For a US business, the Small Business Administration’s launch guidance covers registration, tax identification, licenses and permits. Confirm the requirements for your own location and products. Publish contact, delivery, return and privacy information that reflects how the shop will actually operate.</p>
+      <p>For covered US online merchandise orders, the FTC requires a reasonable basis for being able to ship within the advertised time. When no time is stated, the usual deadline is 30 days after receipt of a completed order. If you cannot ship on time, follow its delay notice, consent and refund requirements. Check when you can hand the parcel to the carrier separately from when you expect it to reach the customer.</p>
     </section>
     <section id="cost-order" aria-labelledby="cost-order-title">
       <h2 id="cost-order-title">Price an order you can fulfill</h2>

@@ -25,7 +25,7 @@ export function AchFailuresPage() {
           </div>)}
         </dl>
       </figure>
-      <p>The distinction between authorization problems matters. Nacha uses R10 when the customer reports that the originator is unknown or not authorized to debit the account. R11 covers an existing authorization that the payment did not follow, such as an incorrect amount or an early debit. Confirm the exact reason with your provider before deciding what to change.</p>
+      <p>The distinction between authorization problems matters. For consumer debits, Nacha uses R10 when the customer reports that the originator is unknown or not authorized to debit the account. R11 covers an existing authorization that the payment did not follow, such as an incorrect amount or an early debit. Confirm the exact reason with your provider before deciding what to change.</p>
       <p>Bank validation addresses a different risk. For consumer debits authorized online, known as WEB debits, Nacha requires account validation before first use of an account number and when the customer supplies a new one. Minimum validation does not necessarily establish ownership, and it cannot correct an unauthorized amount or collection date. The <Link href="/company/blog/ach-verification" prefetch={false}>ACH account verification article</Link> explains those separate checks.</p>
     </section>
     <section id="correct" aria-labelledby="correct-title">

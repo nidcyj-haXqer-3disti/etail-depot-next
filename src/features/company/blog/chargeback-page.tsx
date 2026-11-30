@@ -1,3 +1,4 @@
+import { LegacyArticleAnchors } from "./legacy-article-anchors";
 import Link from "next/link";
 import { BlogArticlePage } from "./article-page";
 import { chargebackArticle } from "./chargeback-content";
@@ -9,7 +10,7 @@ export function ChargebackPage() {
     <p>Those are different claims. Treating them as the same problem is where a merchant can lose time without improving the response.</p>
 
     <section id="chargeback-or-refund" aria-labelledby="chargeback-or-refund-title">
-      <h2 id="chargeback-or-refund-title">A chargeback is not a refund</h2>
+      <h2 id="chargeback-or-refund-title"><LegacyArticleAnchors path={chargebackArticle.path} target="chargeback-or-refund" />A chargeback is not a refund</h2>
       <p>A chargeback reverses all or part of a card transaction through the card issuer’s dispute process. The issuer is the bank or institution that issued the customer’s card. The reversal passes to the acquiring side of the payment relationship and can be deducted from your merchant account.</p>
       <p>A refund starts with your business returning money through its payment service. A chargeback brings an outside process into the sale, with a stated reason, response requirements and a deadline. A customer emailing you about an order is not, by itself, a formal chargeback.</p>
       <p>A notice also does not settle every question about what happened. Where a response is permitted, you may be able to challenge the claim with relevant records. Accepting a valid dispute can be the appropriate decision too. Neither a reflexive challenge nor an immediate refund should replace checking the facts.</p>
@@ -18,7 +19,7 @@ export function ChargebackPage() {
     </section>
 
     <section id="answer-the-actual-claim" aria-labelledby="answer-the-actual-claim-title">
-      <h2 id="answer-the-actual-claim-title">The receipt does not answer every claim</h2>
+      <h2 id="answer-the-actual-claim-title"><LegacyArticleAnchors path={chargebackArticle.path} target="answer-the-actual-claim" />The receipt does not answer every claim</h2>
       <p>For a claim that goods were not received, the useful question is whether they reached the customer as agreed. For a missing refund, it is whether the credit was due and what happened to it. The same receipt cannot establish both.</p>
       <p>Visa’s guidance separates those dispute conditions. Mastercard likewise tells merchants to address the reason given in the notice. Your records should make that connection easy to follow: the order being discussed, the relevant event and the document that supports your response.</p>
       <p>A delivery record may help explain a delivery dispute. A refund reference, date and amount can help locate a credit. Customer correspondence may explain an agreed change. None of those records is a universal guarantee of a successful response.</p>
@@ -36,7 +37,7 @@ export function ChargebackPage() {
     </section>
 
     <section id="learn-from-the-next-order" aria-labelledby="learn-from-the-next-order-title">
-      <h2 id="learn-from-the-next-order-title">The business lesson is in the next order</h2>
+      <h2 id="learn-from-the-next-order-title"><LegacyArticleAnchors path={chargebackArticle.path} target="learn-from-the-next-order" />The business lesson is in the next order</h2>
       <p>Chargebacks can expose genuine customer problems, misunderstandings or disputed claims your records do not support. Calling every case fraud makes it harder to see which part of the customer experience needs attention.</p>
       <p>Look for something specific. Are buyers surprised by the name on their statement? Are delivery dates changing without a message? Is support promising refunds that nobody has processed? Visa identifies clear policies, recognizable merchant names and timely updates as ways to reduce avoidable disputes.</p>
       <p>Trolleys, an Etail Depot service, helps merchants manage the account side of this work. Our <Link href="/services/disputes" prefetch={false}>dispute management service</Link> connects the claim, deadline and supporting records with the original payment. Your team supplies the facts of the sale; case outcomes follow the applicable network process.</p>

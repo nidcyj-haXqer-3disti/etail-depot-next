@@ -19,6 +19,8 @@ export const nonprofitDonationsArticle: BlogArticle = {
     { label: "PayPal: Online donation tools and charity account setup", href: "https://www.paypal.com/us/brc/article/accepting-donations-online" },
     { label: "IRS: Check eligibility for deductible contributions", href: "https://www.irs.gov/charities-non-profits/tax-exempt-organization-search" },
     { label: "IRS: Written charitable acknowledgments", href: "https://www.irs.gov/charities-non-profits/charitable-organizations/charitable-contributions-written-acknowledgments" },
+    { label: "IRS: Acknowledgment timing and separate contributions", href: "https://www.irs.gov/pub/irs-pdf/p1771.pdf" },
+    { label: "IRS: State charitable solicitation requirements", href: "https://www.irs.gov/charities-non-profits/charitable-organizations/charitable-solicitation-state-requirements" },
     { label: "IRS: Payments that include goods or services", href: "https://www.irs.gov/charities-non-profits/charitable-organizations/charitable-contributions-quid-pro-quo-contributions" },
     { label: "Stripe: Payouts, fees, refunds and transaction records", href: "https://docs.stripe.com/reports/payout-reconciliation" },
     { label: "FTC: Collecting and protecting personal information", href: "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business" },

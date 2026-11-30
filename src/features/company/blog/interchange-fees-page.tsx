@@ -38,7 +38,7 @@ export function InterchangeFeesPage() {
     <section id="read-the-calculation" aria-labelledby="read-the-calculation-title">
       <h2 id="read-the-calculation-title">Read the calculation as well as the percentage</h2>
       <p>A charge may combine a percentage of the payment amount with a fixed transaction fee. Ask for both parts, the calculation base and the rounding method. Comparing only the percentage can miss a meaningful part of the cost.</p>
-      <p>A basis point is one hundredth of a percentage point, written as 0.01 percentage points. It is a rate unit, not a fixed cent charge. A percentage varies with the payment value; a fixed fee depends on how many chargeable transactions occur.</p>
+      <p>A basis point is one hundredth of a percentage point, written as 0.01 percentage points. For example, 25 basis points means 0.25%, which adds $0.25 to a $100 payment or $2.50 to a $1,000 payment. It is not a fixed $0.25 charge. A percentage varies with the payment value; a fixed fee depends on how many chargeable transactions occur.</p>
       <p>For the same total sales volume, more small payments mean more fixed transaction charges than fewer large payments when the same fixed fee applies. Use both sales volume and transaction count in a comparison. Keep any minimums, caps and separate account fees visible.</p>
       <p>Changing the provider’s markup does not change the network schedule. It can change your agreed cost, but a smaller markup alone is not proof of a lower complete bill. Ask for a calculation using your actual activity and all applicable charges.</p>
     </section>

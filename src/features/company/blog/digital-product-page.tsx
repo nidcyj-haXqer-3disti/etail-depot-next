@@ -50,7 +50,7 @@ export function DigitalProductPage() {
       </ul>
       <p>Use the provider’s supported test mode to check purchase and delivery, including a payment that fails or remains pending. Open the delivered product as a customer rather than from the owner’s account. An email arriving successfully does not prove its file or link is usable.</p>
       <p>Review tax, consumer rights and refund obligations for the actual product and selling locations; do not assume digital delivery removes them. Make the product’s terms and support contact available before purchase.</p>
-      <p>Expand only after evidence from real use supports the offer. A functioning checkout proves collection works, not that the product solves a valuable problem. For the store itself, see our <Link href="/company/blog/create-an-online-shop" prefetch={false}>online shop setup article</Link>. If the software belongs inside a physical device, our <Link href="/company/blog/embedded-software-monetization" prefetch={false}>embedded software article</Link> covers that different licensing and access model.</p>
+      <p>Expand only after buyers can use the product successfully and the sales cover the work involved. A completed payment and usable download confirm that one purchase worked; they do not establish demand for a larger catalog. For the store itself, see our <Link href="/company/blog/create-an-online-shop" prefetch={false}>online shop setup article</Link>. If the software belongs inside a physical device, our <Link href="/company/blog/embedded-software-monetization" prefetch={false}>embedded software article</Link> covers that different licensing and access model.</p>
     </section>
   </BlogArticlePage>;
 }

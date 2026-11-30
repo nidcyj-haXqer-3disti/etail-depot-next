@@ -13,7 +13,7 @@ test("preserves the human invitation and distinguishes wishes from promised capa
   expect(createHash("sha256").update(blocks.join("\n\n")).digest("hex")).toBe("2dfe7547e7bdac25138310ca11dd82027de58d4e48d0da08eb1f8c28fcef2ced");
   expect(article.publishedAt).toBe("2026-11-15");
   expect(article.author.name).toBe("Etail Depot");
-  expect(DRAFT_BLOG_PATHS).toContain(article.path);
+  expect(DRAFT_BLOG_PATHS).not.toContain(article.path);
   expect(blocks.join(" ")).toContain("not something we can do");
   expect(blocks.join(" ")).toContain("sending a wish does not sign you up for anything but the conversation");
 });

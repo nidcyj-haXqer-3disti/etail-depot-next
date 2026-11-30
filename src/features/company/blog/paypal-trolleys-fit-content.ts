@@ -35,6 +35,10 @@ export const paypalTrolleysFitArticle: BlogArticle = {
       "href": "https://www.paypal.com/us/business/fees"
     },
     {
+      "label": "PayPal: US account holds, limitations and reserves",
+      "href": "https://www.paypal.com/us/legalhub/paypal/useragreement-full"
+    },
+    {
       "label": "Trolleys: Payment methods and account setup",
       "href": "/services/payment-methods"
     },

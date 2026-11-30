@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import { ARTICLE_PAGE_MOVES } from "../src/shared/site/page-url-migrations.ts";
+import { publicPageRedirect } from "../src/shared/site/public-routes.ts";
 import { DRAFT_DEVELOPER_PATHS } from "../src/shared/site/developer-paths.ts";
 import { DRAFT_BLOG_PATHS } from "../src/shared/site/blog-paths.ts";
 import { LEGAL_DOCUMENT_PATHS } from "../src/shared/site/legal-paths.ts";
@@ -30,7 +32,7 @@ const standardPaths = ["/resources/guides/iso-20022", "/resources/guides/iso-858
 const coreSchemaPaths = ["/agents", "/", "/services/card-services", "/services/merchant-services", "/resources/help", "/resources/guides"];
 const publicPaths = INDEXABLE_PUBLIC_PATHS;
 assert.equal(guidePaths.length, 0);
-assert.equal(new Set(publicPaths).size, 3769, "Only the exact reviewed nonlegal pages are eligible for search.");
+assert.equal(new Set(publicPaths).size, 4130, "Only the exact reviewed nonlegal pages are eligible for search.");
 const port = 3101;
 const localOrigin = `http://127.0.0.1:${port}`;
 const buildScript = path.join(root, "tools/build-public-site.mjs");
@@ -188,6 +190,7 @@ function checkCrawlablePageGraph(documents) {
       if (!href) continue;
       const destination = new URL(href, new URL(route, canonicalOrigin));
       if (destination.origin !== canonicalOrigin) continue;
+      assert.equal(publicPageRedirect(destination.pathname), null, `${route}: internal link uses an old URL: ${href}`);
       assert.ok(!/^\/(?:card-services|payment-services)(?:$|[/.])/.test(destination.pathname), `${route}: link uses a retired product URL: ${href}`);
       if (!paths.has(destination.pathname)) continue;
       assert.equal(destination.search, "", `${route}: public navigation must use the clean canonical URL: ${href}`);
@@ -362,6 +365,7 @@ async function verifyResponses() {
   }
   // Reviewed HTML redirects follow destination eligibility; retired payloads stay excluded.
   for (const [oldPath, destination] of [
+    ...Object.entries(ARTICLE_PAGE_MOVES),
     ["/guides/how-to-create-a-payment-link", "/use-cases/no-code-checkout-experience"],
     ["/guides/consuming-webhooks", "/developers/webhooks"],
   ]) {
@@ -376,13 +380,14 @@ async function verifyResponses() {
       }
     }
     const response = await localFetch(`${oldPath}.txt`);
-    assert.equal(response.status, 404, "Obsolete navigation data must not redirect to HTML.");
+    assert.equal(response.status, Object.hasOwn(ARTICLE_PAGE_MOVES, oldPath) ? 410 : 404, "Obsolete navigation data must not redirect to HTML.");
     assert.equal(response.headers.has("location"), false);
     await response.arrayBuffer();
   }
-  // Remaining retired articles have no equivalent replacement; do not redirect them.
+  // Unmapped HTML and obsolete payloads remain retired; never redirect them to unrelated content.
   for (const path of RETIRED_ARTICLE_PATHS) {
     for (const suffix of ["", ".html", "/index.html", ".txt"]) {
+      if (publicPageRedirect(path + suffix)) continue;
       const response = await localFetch(`${path}${suffix}`);
       assert.equal(response.status, 410);
       assert.ok(forbidsIndexing(response.headers.get("x-robots-tag") ?? ""));
@@ -409,7 +414,7 @@ async function verifyResponses() {
     }
     await response.arrayBuffer();
   }
-  console.log("Production SEO passed: 3769 reviewed indexable pages, canonical/schema/social metadata, exact sitemap, and noindex legal, 404 and 17 retired route families. Runtime CONTEXT was absent.");
+  console.log("Production SEO passed: 4130 reviewed indexable pages, canonical/schema/social metadata, exact sitemap, and noindex legal, 404 and 17 retired route families. Runtime CONTEXT was absent.");
 }
 
 try {

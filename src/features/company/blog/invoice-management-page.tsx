@@ -1,3 +1,4 @@
+import { LegacyArticleAnchors } from "./legacy-article-anchors";
 import Link from "next/link";
 import { BlogArticlePage } from "./article-page";
 import { invoiceManagementArticle } from "./invoice-management-content";
@@ -10,7 +11,7 @@ export function InvoiceManagementPage() {
     <p>That work deserves a place in the business before an invoice becomes overdue. Otherwise, the owner ends up reconstructing it from an estimate, a sent email, a bank entry and someone’s memory of a phone call.</p>
 
     <section id="give-the-invoice-somewhere-to-go" aria-labelledby="give-the-invoice-somewhere-to-go-title">
-      <h2 id="give-the-invoice-somewhere-to-go-title">Give the invoice somewhere to go</h2>
+      <h2 id="give-the-invoice-somewhere-to-go-title"><LegacyArticleAnchors path={invoiceManagementArticle.path} target="give-the-invoice-somewhere-to-go" />Give the invoice somewhere to go</h2>
       <p>When agreeing the work, ask how the customer processes bills. The Commissioner recommends confirming the receiving department or portal, including a purchase order reference when one has been issued, and agreeing payment terms in advance. A clear description helps the person approving payment understand what was supplied.</p>
       <p>You can make this part of an ordinary sales conversation. Who receives the invoice? Does someone else approve it? Is there a reference the customer needs before their system will accept it? Finding out while everyone is discussing the work is easier than reopening the conversation after the due date.</p>
       <p>Give each invoice its own reference and retain the version you actually sent. If billing follows milestones, make each request correspond to the agreed stage. A deposit already collected needs to be accounted for when you bill the remaining balance. Showing the whole project price again without making the earlier payment clear invites confusion.</p>
@@ -20,7 +21,7 @@ export function InvoiceManagementPage() {
     </section>
 
     <section id="keep-the-balance-and-conversation-together" aria-labelledby="keep-the-balance-and-conversation-together-title">
-      <h2 id="keep-the-balance-and-conversation-together-title">Keep the balance and the conversation together</h2>
+      <h2 id="keep-the-balance-and-conversation-together-title"><LegacyArticleAnchors path={invoiceManagementArticle.path} target="keep-the-balance-and-conversation-together" />Keep the balance and the conversation together</h2>
       <p>An outstanding-invoice list is most useful when it explains what is still owed and what happens next. Keep the original amount, payments applied, approved credits, remaining balance and due date together. Add the latest meaningful contact and the person responsible for the next action.</p>
       <p>That makes the review more specific than asking whether a bill has been sent. An invoice awaiting the customer’s approval needs a different conversation from one with a disputed charge. A promised payment date calls for a follow-up on that promise. Money received without a usable reference needs investigation before another collection message goes out.</p>
       <p>Software labels can conceal some of those differences. Stripe, for example, distinguishes an open invoice from a paid one and keeps an invoice open when payment fails or it is not fully paid. It also allows a merchant to mark an invoice paid when payment occurred outside Stripe. A status is useful only when the underlying record reflects what happened.</p>

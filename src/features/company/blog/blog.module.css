@@ -57,6 +57,8 @@
 .body p { margin: 20px 0; }
 .body > p:first-child, .mobileContents + p { margin-top: 0; }
 .body section, .body h2, .body h3 { scroll-margin-top: 112px; }
+/* Empty inline targets keep old bookmarks without changing article geometry. */
+.legacyAnchor, .body p[id] { scroll-margin-top: 112px; }
 .body section { margin-top: 44px; }
 .body h2 { margin: 0 0 18px; font-weight: 500; font-size: 29px; line-height: 1.25; letter-spacing: -.025em; text-wrap: pretty; }
 .body h3 { margin: 28px 0 14px; font-size: 23px; line-height: 1.35; font-weight: 500; letter-spacing: -.02em; }

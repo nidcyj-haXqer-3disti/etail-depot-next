@@ -4,7 +4,7 @@ import type { BlogArticle } from "./content";
 export const pciAttestationArticle: BlogArticle = {
   path: "/company/blog/how-pci-attestation-of-compliance-works",
   title: "The PCI document arrived. What does it cover?",
-  description: "A PCI Attestation of Compliance records an assessment result. Learn what it establishes about your payment provider and what your business still needs to confirm.",
+  description: "A provider’s PCI Attestation of Compliance must cover the service you use. Its scope, assessment date and shared responsibilities matter more than the signature alone.",
   summary: "A signed document can be genuine and still cover a different service from the one you use. Read the scope before treating your checkout review as finished.",
   searchTitle: "PCI Attestation of Compliance: what an AOC covers",
   relatedPaths: ["/company/blog/credit-card-vaulting", "/company/blog/data-masking-vs-encryption"],

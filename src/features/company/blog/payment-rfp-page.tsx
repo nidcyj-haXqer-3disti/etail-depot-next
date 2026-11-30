@@ -34,7 +34,7 @@ export function PaymentRfpPage() {
       </table>
       <p>Keep available, conditional, planned and unsupported capabilities distinct. A future release can inform your plans, but it does not satisfy a launch requirement today.</p>
       <p>Ask providers to explain their performance claims using the same definitions and transaction mix. Adyen notes that authorization results vary by business and that gross and net rates can treat retries differently. A headline percentage is not a reliable comparison without knowing what was counted.</p>
-      <p>Keep the questionnaire focused. One clear answer with supporting evidence is more useful than several pages of product descriptions that leave the requirement unresolved.</p>
+      <p>When a bidder answers “supported,” ask it to name the account type, integration, required approvals and any additional paid service. If the answer depends on custom development, put its owner, price and completion test beside the requirement. That turns a conditional promise into something the implementation team can assess.</p>
     </section>
     <section id="test-reporting-promise" aria-labelledby="test-reporting-promise-title">
       <h2 id="test-reporting-promise-title">Turn a reporting promise into a demonstration</h2>

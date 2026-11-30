@@ -4,7 +4,7 @@ import { batchProcessingArticle } from "./batch-processing-content";
 
 export function BatchProcessingPage() {
   return <BlogArticlePage article={batchProcessingArticle}>
-    <p>Your checkout can approve a payment immediately while later processing happens in a group. That is why a day’s orders, a gateway batch and a merchant funding report may show different totals. Start by finding the same transactions across the relevant records before deciding that money is missing.</p>
+    <p>Batch payment processing groups transactions for a processing run instead of completing every stage separately for each sale. A card payment can be authorized immediately, then captured or submitted to a processor with other payments later. A day’s orders, a gateway batch and a merchant funding report can therefore cover different sets of transactions.</p>
     <section id="which-batch" aria-labelledby="which-batch-title">
       <h2 id="which-batch-title">Identify what the batch represents</h2>
       <p>The word “batch” describes a group, but the group’s purpose matters. Your team may encounter several different records:</p>
@@ -18,7 +18,7 @@ export function BatchProcessingPage() {
     </section>
     <section id="cutoff" aria-labelledby="cutoff-title">
       <h2 id="cutoff-title">Check the cutoff and reporting period</h2>
-      <p>A business day and a batch period may end at different times. A transaction submitted before the cutoff can appear in one batch while another submitted afterward appears in the next, even when both orders were placed on the same calendar day.</p>
+      <p>A business day and a batch period may end at different times. Suppose a merchant’s processing cutoff is 9 p.m. in the account’s reporting time zone. A $60 capture submitted at 8:58 p.m. can fall into one batch and a $40 capture at 9:02 p.m. into the next. The day’s sales total is $100, but neither batch has to contain that full amount.</p>
       <p>Cybersource documents that request dates and batch dates can differ, and that one business day can span two batches. A report run too early can also miss the latest batching activity.</p>
       <p>Before comparing reports, check the account’s cutoff, time zone, report interval and generation time. Keep timestamps and their time zone in your working records. Reducing everything to a date can hide the reason a transaction appears in a different group.</p>
       <p>Use the schedule for your account. There is no single cutoff or bank deposit time that applies to every merchant and processor.</p>

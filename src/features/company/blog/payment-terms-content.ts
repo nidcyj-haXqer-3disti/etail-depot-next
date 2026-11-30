@@ -11,8 +11,8 @@ export const paymentTermsArticle: BlogArticle = {
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [],
   sources: [
-    { label: "Australian Government: Payment terms and customer credit", href: "https://business.gov.au/finance/payments-and-invoicing/payment-terms" },
-    { label: "UK Small Business Commissioner: Agreeing terms and stating the due date", href: "https://www.smallbusinesscommissioner.gov.uk/help-and-guidance/all-advice/a-guide-for-effective-invoicing/" },
+    { label: "US Small Business Administration: Payment terms and the cash flow gap", href: "https://www.sba.gov/blog/2016/2016-09/how-net-30-accounts-help-conserve-business-cash-flow/" },
+    { label: "UK Small Business Commissioner: A reported case involving a missing due date", href: "https://www.smallbusinesscommissioner.gov.uk/help-and-guidance/all-advice/a-guide-for-effective-invoicing/" },
     { label: "Stripe: Invoice payment terms and accepted methods", href: "https://docs.stripe.com/invoicing/customize" },
     { label: "Stripe: Permission to save and charge payment methods later", href: "https://docs.stripe.com/payments/save-and-reuse" },
   ],

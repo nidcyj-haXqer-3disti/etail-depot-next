@@ -37,11 +37,11 @@ export function PaymentServiceProvidersPage() {
       <p>Trolleys’ <Link href="/services/payment-methods" prefetch={false}>payment methods page</Link> describes cards, digital wallets and ACH through the methods enabled for the account. Wallet availability also depends on the customer’s card and device. Recurring billing is available through Cybersource when enabled for the merchant account.</p>
     </section>
     <section id="compare-inclusions" aria-labelledby="compare-inclusions-title">
-      <h2 id="compare-inclusions-title">Make an inclusion list for your purchase</h2>
+      <h2 id="compare-inclusions-title">Find what is included in the price</h2>
       <p>For each feature you need, record whether it is included, costs extra, requires another provider or must be built by your own team. Include setup, ongoing operation and the ability to retrieve records if you change services later.</p>
       <p>Use that list with the complete fee schedule. A processing rate does not explain every account, software or optional service charge. Trolleys’ <Link href="/pricing" prefetch={false}>pricing page</Link> should be read alongside the terms supplied for your account.</p>
       <p>Ask the provider to demonstrate one sale and one refund. Follow the order reference into the payment record, identify any fees or adjustments and see how the activity appears in the relevant reports. Check payout records separately from confirmation that the deposit reached your bank.</p>
-      <p>Finally, confirm who completes the connection and launch checks. Etail’s <Link href="/developers/getting-started" prefetch={false}>after approval guide</Link> separates account access from the website setup and testing still needed before launch.</p>
+      <p>Finally, confirm who completes the connection and launch checks. The Trolleys <Link href="/developers/getting-started" prefetch={false}>after approval guide</Link> separates account access from the website setup and testing still needed before launch.</p>
     </section>
     <section id="keep-your-own-responsibilities-visible" aria-labelledby="keep-your-own-responsibilities-visible-title">
       <h2 id="keep-your-own-responsibilities-visible-title">Know what remains with your business</h2>
@@ -52,7 +52,7 @@ export function PaymentServiceProvidersPage() {
         <li><strong>Payment operations.</strong> Assign someone to monitor unresolved payments, check records and provide evidence when a customer disputes a charge.</li>
         <li><strong>Account terms.</strong> Keep eligibility, fees, payout conditions, restrictions and support responsibilities documented. Tell the provider when your business activity or account information changes.</li>
       </ol>
-      <p>The PCI Security Standards Council says outsourcing payment processing does not remove a merchant’s responsibility for protecting account data. Merchants must check the provider’s compliance for the services used, document shared responsibilities and confirm their own validation obligations with the organization managing their compliance program.</p>
+      <p>The PCI Security Standards Council says outsourcing payment processing does not remove a merchant’s responsibility for protecting account data. Merchants must check the provider’s compliance for the services used, monitor that status at least annually and document shared responsibilities. Confirm your own validation obligations with the organization managing your compliance program.</p>
       <p>Etail’s <Link href="/company/legal/merchant-services" prefetch={false}>merchant services terms</Link> set out the responsibilities for approved Trolleys accounts. The practical goal is a service you can operate: you know what is enabled, where to find the records and who handles the next action when something needs attention.</p>
     </section>
   </BlogArticlePage>;

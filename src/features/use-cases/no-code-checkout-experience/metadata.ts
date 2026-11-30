@@ -3,7 +3,7 @@ import { publicPageMetadata, canonicalOrigin, publicPageModified } from "@/share
 const path = "/use-cases/no-code-checkout-experience";
 export const pageDetails = {
   title: "No code checkout experience",
-  description: "Learn how to create and share a payment link or QR code, add a Pay button and check payments. No custom website or code required.",
+  description: "Learn how to share a payment link or QR code, check payments and choose when an invoice fits. Hosted checkout options depend on account availability.",
 } as const;
 export const metadata = publicPageMetadata(path, pageDetails);
 

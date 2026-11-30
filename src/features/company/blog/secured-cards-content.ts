@@ -14,6 +14,7 @@ export const securedCardsArticle: BlogArticle = {
     { label: "FTC: Secured cards, borrowing and fees", href: "https://consumer.ftc.gov/articles/comparing-credit-charge-secured-credit-debit-or-prepaid-cards" },
     { label: "Capital One: Deposits, credit limits and account closure", href: "https://www.capitalone.com/help-center/credit-cards/understanding-and-managing-secured-cards/" },
     { label: "Chime: Automatic payments from a secured deposit account", href: "https://www.chime.com/policies/stride/chime-card-electronic-fund-transfer-terms-conditions-for-safer-credit-building/" },
+    { label: "Chime: Secured card agreement and permitted use", href: "https://www.chime.com/policies/stride/chime-card-agreement/" },
     { label: "Equifax: Secured cards and credit history", href: "https://www.equifax.com/personal/education/credit-cards/articles/-/learn/what-is-a-secured-credit-card-do-they-build-credit/" },
     { label: "Chase: Business and personal credit reporting", href: "https://www.chase.com/personal/credit-cards/education/basics/do-business-credit-cards-affect-personal-credit" },
   ],

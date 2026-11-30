@@ -7,7 +7,7 @@ export const paymentProcessingArticle: BlogArticle = {
   description: "A card payment can be approved before the money reaches your bank. Understanding the steps in between helps you choose a provider, follow your sales and explain your payouts.",
   summary: "Understand credit card processing, from checkout and authorization to settlement and payout, plus the records and fees to check for your business.",
   searchTitle: "Credit card processing systems: how they work",
-  relatedPaths: ["/company/blog/how-to-create-a-payment-link", "/company/blog/stripe-alternatives"],
+  relatedPaths: ["/company/blog/merchant-accounts-and-acquiring", "/company/blog/card-authorization"],
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [
     { id: "parts-of-a-system", title: "Who handles each part" },

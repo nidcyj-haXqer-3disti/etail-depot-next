@@ -32,7 +32,7 @@ export function messageDigits(entry: MessageType) {
   ];
 }
 const classNotes: Record<string, [string, string]> = {
-  authorization: ["Authorization messages exchange a decision about a proposed transaction. An authorization message is not a bank deposit record.", "Match the response to its request before interpreting the transaction result. The message type alone does not say whether the transaction was approved."],
+  authorization: ["Authorization messages exchange a decision about a proposed transaction. An authorization message is not a bank deposit record.", "Match any response to the originating request or advice before interpreting the transaction result. The message type alone does not say whether the transaction was approved."],
   financial: ["Financial transaction messages carry a transaction for processing or report on it. The message function distinguishes a request from an advice or response.", "Keep the transaction record, response and settlement records separate. A financial message type does not by itself prove that funds reached a merchant’s bank."],
   file: ["File action messages concern a file operation in the connection’s protocol. The function digit still distinguishes an advice from its response.", "Read the implementation’s file operation and acknowledgement rules. A file action message does not, by itself, describe a customer purchase."],
   reversal: ["Reversal messages concern an earlier transaction. Their meaning depends on the original transaction and the connection’s reversal procedure.", "Match the original transaction before changing its state. A reversal message is not a general instruction to issue a separate refund or start another payment."],
@@ -48,10 +48,18 @@ export function messageExplanation(entry: MessageType) {
   return { purpose, check, functionNote, originNote };
 }
 export function relatedMessages(entry: MessageType) {
-  return MESSAGE_TYPES.filter(item => item.code !== entry.code && item.version === entry.version && item.group === entry.group && item.code[3] === entry.code[3]).slice(0, 4);
+  const related = MESSAGE_TYPES.filter(item => item.code !== entry.code && item.version === entry.version && item.group === entry.group && item.code[3] === entry.code[3]).slice(0, 4);
+  if (related.length || !entry.repeat) return related;
+  const code = entry.code.slice(0, 3) + String(Number(entry.code[3]) - 1);
+  const counterpart = MESSAGE_TYPES.find(item => item.code === code && !item.repeat && item.version === entry.version && item.group === entry.group && item.function === entry.function);
+  return counterpart ? [counterpart] : [];
 }
 export const FIELD_GROUPS: Record<string, string> = { identity: "Accounts and participants", amounts: "Amounts and currencies", dates: "Dates and times", security: "Card and security data", control: "Message control and reconciliation" };
 const fieldNotes: Record<string, [string, string]> = {
+  "28": ["Field 28 holds the transaction fee amount in a fixed nine byte ASCII container. It is separate from the transaction amount in field 4 and the transaction processing fee in field 30.", "The profile defines the container, not how the fee is calculated or which party pays it. The connection specification must establish the currency, sign and scale used to interpret its value."],
+  "75": ["Field 75 records a count of credit reversals. Both starter profiles allocate ten ASCII bytes to this count. Field 87 holds the credit reversal amount, so the two fields describe different quantities.", "Field 74 separately records the number of credits. The labels do not say whether that count already includes adjustments. Confirm the reporting period and inclusion rules before comparing the two counts."],
+  "81": ["Field 81 records an authorization count in a fixed ten byte ASCII container. It is separate from the authorization ID response in field 38, which identifies an authorization rather than counting authorizations.", "The field label does not say which authorization events enter the count or when the count resets. Those rules come from the connection specification; this container is not a list of authorization results."],
+  "87": ["Field 87 holds the credit reversal amount in a fixed sixteen byte ASCII container. Field 75 records the number of credit reversals, so a count must not be read as an amount.", "Keep this value separate from the credit amount in field 86 and the debit reversal amount in field 89. The field labels do not define a netting formula, currency or sign convention; use the connection specification to interpret the totals."],
   "1": ["This field represents the secondary bitmap in the starter profiles. It identifies fields beyond the primary bitmap.", "The binary profile uses eight bytes, while the ASCII profile uses sixteen hexadecimal characters. Those are two representations of the same number of bitmap bits."],
   "2": ["This container carries the primary account number in these profiles. Its two character length prefix allows the value to vary in length.", "Keep the value as text to preserve leading zeros. Use masked or synthetic data in documentation and diagnostics."],
   "3": ["The processing code occupies six ASCII bytes in these profiles. The library describes the container but does not supply its complete transaction and account code assignments.", "Obtain the code components from the connection specification. A six digit container does not establish the meaning of every six digit combination."],

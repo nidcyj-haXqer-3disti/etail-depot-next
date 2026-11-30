@@ -46,8 +46,8 @@ export function ProcessorsIsosPage() {
         <li><strong>Explain the handoff.</strong> If another provider must act, who coordinates the request and keeps you informed?</li>
         <li><strong>Define readiness.</strong> What checks confirm that checkout, payment records and the intended payment methods work before launch?</li>
       </ol>
-      <p>A clear answer names the next action and its owner. “We provide a complete solution” does not explain the handoff. Ask for the expected response process without treating an estimate as a guaranteed resolution time.</p>
-      <p>Etail’s <Link href="/developers/getting-started" prefetch={false}>after approval guide</Link> separates merchant portal access, gateway access, website connection and testing. It illustrates why an approved account still needs the appropriate setup before a store starts taking payments.</p>
+      <p>A clear answer names the next action and its owner. For a payout question, for example, ask whether the support contact can resolve it or must refer it to another team. The person keeping you informed may be different from the party authorized to make the account decision. Ask how that escalation works and how you will receive updates.</p>
+      <p>The Trolleys <Link href="/developers/getting-started" prefetch={false}>after approval guide</Link> separates merchant portal access, gateway access, website connection and testing. It illustrates why an approved account still needs the appropriate setup before a store starts taking payments.</p>
     </section>
     <section id="review-before-signing" aria-labelledby="review-before-signing-title">
       <h2 id="review-before-signing-title">Keep the relationship clear after signing</h2>

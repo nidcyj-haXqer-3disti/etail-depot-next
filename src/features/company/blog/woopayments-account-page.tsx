@@ -5,13 +5,14 @@ import { woopaymentsAccountArticle } from "./woopayments-account-content";
 export function WoopaymentsAccountPage() {
   return <BlogArticlePage article={woopaymentsAccountArticle}>
     <p>A merchant already uses Stripe and adds a WooCommerce store. WooPayments is built with Stripe, so choosing it can sound like a straightforward way to extend the existing setup.</p>
-    <p>It is a different account arrangement. WooCommerce’s documentation says WooPayments creates a connected Stripe Express account and cannot attach a pre-existing regular Stripe account. Its separate Stripe extension can connect that regular account.</p>
+    <p>It is a different account arrangement. WooCommerce’s documentation says WooPayments creates a connected Stripe Express account and cannot attach a pre-existing regular Stripe account. Its separate Stripe extension can connect an eligible regular Stripe account.</p>
     <p>The familiar provider name makes it easy to skip an account decision and move straight to a plugin decision. Yet the shared name does not mean the same dashboard, history, permissions or support route. The merchant is choosing where the new store’s payment work will live, as well as how customers will pay.</p>
 
     <section id="the-account-you-are-choosing" aria-labelledby="the-account-you-are-choosing-title">
       <h2 id="the-account-you-are-choosing-title">Choose the operating relationship deliberately</h2>
     <p>WooPayments places transaction management inside WordPress, with WooCommerce support as the initial contact. Its accounts do not use the standard Stripe Dashboard. A merchant using the separate Stripe extension has a different connection to its Stripe account.</p>
     <p>The store manager and the finance team may reasonably care about different things. Managing activity within WooCommerce may appeal to the person running that store. A business already operating through a regular Stripe account may have reporting, staff access and other processes organized around that relationship. Neither preference settles the choice alone. The useful comparison includes who gains a simpler working day and who would need to change an established process.</p>
+    <p>An existing Stripe account also needs to be suitable for the new connection. WooCommerce documents restrictions when an account is already connected to another platform, and Stripe requires separate accounts for independently operated websites or businesses. Check those conditions before planning around one shared account.</p>
     <p>Compare the applicable fees and capabilities for the product and account being selected. A feature available somewhere in Stripe’s product range should not be assumed available through every partner integration.</p>
     </section>
 

@@ -31,6 +31,10 @@ export const trialCommercialFlowArticle: BlogArticle = {
   ],
   "sources": [
     {
+      "label": "U.S. Code: Disclosures, consent and cancellation for online negative option sales",
+      "href": "https://uscode.house.gov/us/usc/119-124/t15/s8403/"
+    },
+    {
       "label": "Trolleys: Activities requiring written approval",
       "href": "/company/legal/acceptable-use#review"
     },

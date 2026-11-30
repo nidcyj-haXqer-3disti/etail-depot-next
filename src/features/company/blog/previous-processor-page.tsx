@@ -17,6 +17,7 @@ export function PreviousProcessorPage() {
     <section id="what-the-history-means" aria-labelledby="what-the-history-means-title">
       <h2 id="what-the-history-means-title">A closure is not proof of every possible restriction.</h2>
     <p>Mastercard’s MATCH Pro rules require reporting when specified termination circumstances and listed reasons apply. A processor closure alone does not establish that a particular merchant has a MATCH Pro entry. Ask the responsible provider about the actual record instead of inferring it from a rejection email.</p>
+    <p>A MATCH Pro listing is not, by itself, a universal ban on a new merchant account. Mastercard says an acquirer or payment facilitator may onboard a listed merchant. The provider’s risk decision and any separate legal, network or Trolleys restrictions still apply.</p>
     <p>If a listing or restriction is reported, seek its details and the applicable correction or review process through the responsible institution. A new trading name or application is not a way around a binding restriction. Do not pay for a promised guaranteed removal on the strength of a sales claim.</p>
     <p>Trolleys’ published terms distinguish a previous provider’s commercial refusal from a network prohibition. We review the business against the requirements that apply to the proposed account. That distinction allows an honest conversation; it does not promise approval or override a restriction.</p>
     </section>

@@ -3,9 +3,9 @@ import type { BlogArticle } from "./content";
 /** Archive G0144, adapted with current eCheck processing guidance. */
 export const echeckClearingArticle: BlogArticle = {
   path: "/company/blog/how-long-does-it-take-an-echeck-to-clear",
-  title: "eCheck clearing: settlement, availability and returns",
-  description: "Before fulfilling an eCheck order, find out what your provider means by cleared. An accepted payment, a completed transaction and money in your bank account describe different events. Your account’s holding period and return process matter as much as the status on screen.",
-  summary: "Understand what cleared means for an eCheck payment, what to check before fulfilling an order and how to handle a later return.",
+  title: "How long does an eCheck take to clear?",
+  description: "Once submitted for ACH processing, an eCheck debit can settle on the same or next banking day. Merchant funding can take longer because submission cutoffs and the provider’s holding period apply. A completed status or bank deposit does not remove the possibility of a later return.",
+  summary: "Understand eCheck clearing times, separate ACH settlement from merchant funding and decide when to fulfill an order while monitoring returns.",
   searchTitle: "How long does an eCheck take to clear? A merchant’s guide",
   relatedPaths: ["/company/blog/how-long-do-ach-payments-take-to-process", "/company/blog/ach-debit"],
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
@@ -15,6 +15,7 @@ export const echeckClearingArticle: BlogArticle = {
     { id: "after-release", title: "Keep checking after fulfillment" },
   ],
   sources: [
+    { label: "Nacha: ACH debit settlement timing", href: "https://www.nacha.org/content/how-ach-payments-work" },
     { label: "Authorize.net: How eCheck uses the ACH network", href: "https://support.authorize.net/knowledgebase/article/KA-04424/" },
     { label: "Cybersource: eCheck transaction statuses", href: "https://developer.cybersource.com/docs/cybs/en-us/echeck/user/all/rest/echeck-user-guide/echeck-txnprocess-overview/echeck-status.html" },
     { label: "Cybersource: eCheck settlement and holding periods", href: "https://developer.cybersource.com/docs/cybs/en-us/echeck/user/all/rest/echeck-user-guide/echeck-txnprocess-overview/echeck-txnprocess-settlement.html" },

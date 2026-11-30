@@ -5,7 +5,7 @@ import targets from "../../project-targets.json";
 import { legalIdentity } from "../../src/shared/site/legal-identity";
 import { legalPageMetadata } from "../../src/features/company/legal/metadata";
 import { canonicalOrigin, isApprovedSearchRelease, servicePageMetadata, PUBLIC_INDEXING_APPROVAL, PUBLIC_PAGES, PUBLIC_PAGE_MODIFIED, privateRobots, publicIndexingEnabled, publicPageJsonLd, publicPageMetadata, publicPageUrl, publicRobots, publicSitemap, publicSocialImage, socialImageForPage, rootMetadata, type PublicPath } from "../../src/features/metadata";
-import { CORE_PAGE_MODIFIED, REFERENCE_PAGE_MODIFIED } from "../../src/shared/site/public-page-revisions";
+import { CORE_PAGE_MODIFIED, REFERENCE_PAGE_MODIFIED, REFERENCE_PAGE_REVISIONS } from "../../src/shared/site/public-page-revisions";
 import { CORE_PUBLIC_PATHS, INDEXABLE_PUBLIC_PATHS } from "../../src/shared/site/public-page-inventory";
 import { publicPageModified, pageRobots } from "../../src/features/metadata";
 import robots from "../../src/app/robots";
@@ -47,7 +47,7 @@ describe("public search release boundary", () => {
     expect(PUBLIC_INDEXING_APPROVAL).toMatchObject({
       siteId: "cbbb6c24-9dbc-43a2-9234-e4357b5b5280", canonicalOrigin: "https://etaildepot.com",
     });
-    expect(PUBLIC_INDEXING_APPROVAL.reviewReference).toContain("4146 content pages and 3769 search eligible URLs");
+    expect(PUBLIC_INDEXING_APPROVAL.reviewReference).toContain("4146 content pages and 4130 search eligible URLs");
     expect(isApprovedSearchRelease(PUBLIC_INDEXING_APPROVAL, production)).toBe(true);
     expect(isApprovedSearchRelease(null, production)).toBe(false);
     for (const key of Object.keys(production).filter(key => key !== "CONTEXT")) {
@@ -194,7 +194,8 @@ describe("reviewed public metadata", () => {
     for (const [collection, date] of Object.entries(REFERENCE_PAGE_MODIFIED)) {
       expect(date).toBe("2026-10-29");
       for (const path of INDEXABLE_PUBLIC_PATHS.filter(path => path === collection || path.startsWith(`${collection}/`))) {
-        expect(publicPageModified(path)).toBe(date);
+        const revision = Object.hasOwn(REFERENCE_PAGE_REVISIONS, path) ? REFERENCE_PAGE_REVISIONS[path as keyof typeof REFERENCE_PAGE_REVISIONS] : date;
+        expect(publicPageModified(path)).toBe(revision);
       }
     }
   });

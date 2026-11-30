@@ -1,3 +1,4 @@
+import { LegacyArticleAnchors } from "./legacy-article-anchors";
 import Link from "next/link";
 import { BlogArticlePage } from "./article-page";
 import { bicSwiftArticle } from "./bic-swift-content";
@@ -17,7 +18,7 @@ export function BicSwiftPage() {
     <p>That is the distinction worth understanding before the next international payment. A correct piece of bank information can sit inside an incorrect payment instruction.</p>
 
     <section id="different-fields-different-jobs" aria-labelledby="different-fields-different-jobs-title">
-      <h2 id="different-fields-different-jobs-title">One code cannot do every job</h2>
+      <h2 id="different-fields-different-jobs-title"><LegacyArticleAnchors path={bicSwiftArticle.path} target="different-fields-different-jobs" />One code cannot do every job</h2>
       <p>BIC means Business Identifier Code. Payment forms commonly call it a SWIFT code. It identifies an organization and can also identify a branch or unit, rather than an individual customer’s bank account.</p>
       <p>The standard BIC has eight characters, with an optional three-character branch element. Swift administers its registration under ISO 9362. BICs can identify financial and non-financial organizations, and having one does not by itself establish a connection to the Swift messaging network.</p>
       <p>For a supplier payment, use the bank details supplied for that recipient, currency and transfer route. If a form expects eleven characters and you were given eight, ask the bank what it requires. Do not invent a branch ending to get past the form.</p>
@@ -36,7 +37,7 @@ export function BicSwiftPage() {
     </section>
 
     <section id="verify-the-change" aria-labelledby="verify-the-change-title">
-      <h2 id="verify-the-change-title">Check who changed the instruction</h2>
+      <h2 id="verify-the-change-title"><LegacyArticleAnchors path={bicSwiftArticle.path} target="verify-the-change" />Check who changed the instruction</h2>
       <p>Return to the imagined invoice. Nothing about the unchanged bank name proves that the new account is the right destination. Equally, a genuine supplier may have changed accounts. The useful response is verification, not guessing which explanation feels more likely.</p>
       <p>Contact an authorized supplier representative through a channel you already trust or a number obtained independently. Do not rely on the telephone number included in the message requesting the change. Confirm the recipient, account details, invoice and reason for the revision before replacing the saved instructions.</p>
       <p>The FBI recommends independent checks of payment requests and changes to account information. A familiar email thread is not enough: compromised accounts can make an instruction look like part of an ordinary conversation. Urgency should not remove the check.</p>

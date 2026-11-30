@@ -3,6 +3,8 @@ import { ISO20022_PATH, ISO20022_RELEASE, ISO20022_SETS, ISO20022_SOURCE, ISO200
 import { Shell } from "../../../../shared/layout/shell";
 import { ReferenceTableFilter } from "../components/reference-table-filter";
 import { ReferenceIndex } from "../components/reference-index";
+import { isoReadingNote } from "./iso20022-reading-notes";
+import { IsoReadingContext } from "./iso20022-reading-context";
 import { PaymentStatusContext } from "./iso20022-status-context";
 import "../components/standards-reference.css";
 import "./iso20022-reference.css";
@@ -46,6 +48,7 @@ function History({ set, code }: { set: IsoCodeSet; code?: IsoCode }) {
 function SetPage({ set }: { set: IsoCodeSet }) {
   const letters = [...new Set(set.codes.map(code => code.code[0]))];
   return <><p className="sr-kicker">ISO 20022 · External code set</p><h1>{set.title} codes</h1><p className="sr-lead">{set.source_definition}</p><div className="sr-meta"><span>{set.codes.length} registered {set.codes.length === 1 ? "code" : "codes"}</span><span>Source release: {ISO20022_RELEASE}</span><a href="#reference-source">Source details</a></div><p className="sr-identity"><span>Code set</span><code>{set.collection_id}</code></p><div className="sr-layout"><div className="sr-copy">
+    <IsoReadingContext path={set.path} />
     {set.codes.length > 10 && <ReferenceTableFilter targetId="registered-codes" label="Filter this code set" total={set.codes.length} />}
     {set.codes.length > 40 && <ReferenceIndex label="Jump to a code" navigationLabel="Codes by first character" items={letters.map(letter => ({label:letter,href:`#code-${set.codes.find(code => code.code[0] === letter)!.code.toLowerCase()}`}))} />}
     <div id="registered-codes"><table className="sr-table iso-code-table"><caption>Registered codes in <code>{set.collection_id}</code>. Select a code for its full definition and source details.</caption><thead><tr><th scope="col">Code</th><th scope="col">Published name and definition</th></tr></thead><tbody>{set.codes.map(code => <tr key={code.id} id={`code-${code.code.toLowerCase()}`}><td><Link href={code.path} prefetch={false}><code>{code.code}</code></Link></td><td><strong>{sourceName(code.source_name)}</strong>{set.codes.length > 40 ? <details className="iso-code-definition"><summary>Definition</summary><p>{code.source_definition}</p></details> : <p>{code.source_definition}</p>}{codeUsageRestriction(code) && <p className="iso-source-advisory"><strong>Source note: {codeUsageRestriction(code)}</strong></p>}{code.replaced_by && <p className="iso-source-advisory">Source replacement: <ReplacementValue set={set} code={code} /></p>}</td></tr>)}</tbody></table></div>
@@ -54,10 +57,11 @@ function SetPage({ set }: { set: IsoCodeSet }) {
 }
 function CodePage({ set, code }: { set: IsoCodeSet; code: IsoCode }) {
   const peers = codePeers(code), index = set.codes.indexOf(code), adjacent = [set.codes[index - 1], set.codes[index + 1]].filter(Boolean);
-  return <><p className="sr-kicker">ISO 20022 · {set.title}</p><h1><span className={`sr-code${code.code.length > 8 ? " iso-code-long" : ""}`}>{code.code}</span>{" "}{codeHeading(code)}</h1><div className="sr-meta"><span>Registered in source</span>{code.replaced_by && <span>Replacement listed</span>}<span>Source release: {ISO20022_RELEASE}</span><a href="#reference-source">Source details</a></div><p className="sr-identity"><span>Code set</span><code>{set.collection_id}</code></p><div className="sr-layout"><div className="sr-copy">
+  return <><p className="sr-kicker">ISO 20022 · {set.title}</p><h1><span className={`sr-code${code.code.length > 8 ? " iso-code-long" : ""}`}>{code.code}</span>{" "}{isoReadingNote(code.path)?.displayName ?? codeHeading(code)}</h1><div className="sr-meta"><span>Registered in source</span>{code.replaced_by && <span>Replacement listed</span>}<span>Source release: {ISO20022_RELEASE}</span><a href="#reference-source">Source details</a></div><p className="sr-identity"><span>Code set</span><code>{set.collection_id}</code></p><div className="sr-layout"><div className="sr-copy">
     <section id="definition" className="iso-definition"><h2>Published definition</h2><p>{code.source_definition}</p></section>
     {code.replaced_by && <section id="source-replacement" className="iso-source-replacement"><h2>Replacement listed in the source</h2><p>The workbook lists <ReplacementValue set={set} code={code} /> as the replacement for <code>{code.code}</code>. It still labels this record <strong>Registered</strong> in this release.</p><p>Read the replacement and usage notes together with the source status. Registration alone does not establish that a code should be used for a new instruction.</p></section>}
     {code.additional_information && <section id="source-notes"><h2>Additional source information</h2><p>{code.additional_information}</p></section>}
+    <IsoReadingContext path={code.path} />
     {set.collection_id === "ExternalPaymentTransactionStatus1Code" && <PaymentStatusContext code={code.code} />}
     <section id="code-set"><h2>Code set and usage</h2><p><Link href={set.path} prefetch={false}>{set.title}</Link> contains {set.codes.length} registered {set.codes.length === 1 ? "code" : "codes"}. Its exact identifier is <code>{set.collection_id}</code>.</p><p>{set.source_definition}</p><p>Use the code with the applicable message version and implementation guide. A matching code value alone does not establish the same meaning in another set.</p>{set.messages.length > 0 && <p><Link className="sr-detail-link" href={`${set.path}#message-usage`} prefetch={false}>View {set.messages.length.toLocaleString("en-US")} published message {set.messages.length === 1 ? "reference" : "references"}</Link></p>}</section>
     <History set={set} code={code} />

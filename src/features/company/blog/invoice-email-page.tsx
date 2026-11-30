@@ -11,7 +11,7 @@ export function InvoiceEmailPage() {
 
     <section id="give-the-next-reader-context" aria-labelledby="give-the-next-reader-context-title">
       <h2 id="give-the-next-reader-context-title">Give the next reader enough to act on</h2>
-      <p>Confirm the billing route before the first invoice. The Commissioner recommends checking whether the customer expects delivery to a particular department or through a portal. If a procurement system is required, an email to your project contact may be a useful courtesy, but it does not necessarily complete the submission.</p>
+      <p>Confirm the billing route before the first invoice. Check whether the customer expects delivery to a particular department or through a portal. If a procurement system is required, an email to your project contact may be a useful courtesy, but it does not necessarily complete the submission.</p>
       <p>A subject such as “As discussed” assumes the recipient remembers the discussion. Use the invoice reference and your business name instead, adding the project or service period where useful. Stripe’s invoice-email guidance recommends a descriptive subject, recognizable sender and clear invoice details. Those details also give someone a practical way to find the message later.</p>
       <p>The body can be brief. State what the bill covers, the amount currently due, its currency and the agreed due date. Say where the full invoice can be found. Keep the line-by-line explanation in that document rather than maintaining two versions of it in the email and attachment.</p>
       <p>For a first delivery, wording this simple can be enough. Replace the brackets with confirmed information and choose the delivery description that actually applies:</p>

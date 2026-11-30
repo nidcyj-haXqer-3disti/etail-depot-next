@@ -4,7 +4,7 @@ import type { BlogArticle } from "./content";
 export const recurringAchArticle: BlogArticle = {
   path: "/company/blog/how-recurring-ach-payments-work",
   title: "How recurring ACH payments work",
-  description: "Recurring ACH lets a business collect bank payments on an agreed schedule. Customer authorization gives permission to collect; the schedule tells the provider when to act. Each payment still needs a result, and changes or cancellations need someone to handle them.",
+  description: "Recurring ACH debits let a business collect bank payments on an agreed schedule. Customer authorization gives permission to collect; the schedule tells the provider when to act. Each payment still needs a result, and changes or cancellations need someone to handle them.",
   summary: "Learn how recurring ACH payments work, from customer authorization and billing schedules to changes, cancellations and returned payments.",
   searchTitle: "How recurring ACH payments work: setup and ongoing billing",
   relatedPaths: ["/company/blog/ach-debit", "/company/blog/how-long-does-it-take-an-echeck-to-clear"],

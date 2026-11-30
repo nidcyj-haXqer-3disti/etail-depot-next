@@ -10,8 +10,9 @@ These tools belong to the project and are used by all contributors. Keep command
 | `verify-architecture.mjs` | Verify exact source/runtime scope and, with `--artifacts`, packaged files |
 | `verify-file-publication.mjs` | Classify Git candidates and reject private or development files in public assets |
 | `verify-security.mjs` | Scan active source for credential exposure and unsafe browser handling |
-| `verify-hosted-site.mjs` and `hosted-verification.ts` | Manual live HTTP checks with separate health/boundary modes, tagged requests and private results |
+| `verify-hosted-site.mjs` and `hosted-verification.ts` | Manual live HTTP and source-aligned indexing/canonical/sitemap checks, with separate boundary probes, tagged requests and private results |
 | `verify-production-seo.mjs` | Verify production indexing and negative hosting contexts locally |
+| `review-search.ts` and `search-review.ts` | Read-only source eligibility inventory, explicit exclusion reasons and separate editorial notes |
 | `verify-reference-release.mjs` | Verify approved legal/reference source hashes and licence scope |
 | `verify-lint-glob.mjs` | Verify the reviewed lint-tooling path behavior |
 | `review-guidance.ts` and `guidance-report.ts` | Validate three feature-owned guidance references and report affected human, Agents and optional private skill instructions |
@@ -53,3 +54,14 @@ Source and section hashes identify the compared text, not approval, accuracy or 
 The GitHub wrapper compares committed trees only: PR event base against the checked-out merge SHA, or push `before` against the checked-out SHA. New branches and manual runs request full pilot review without asserting changed-file coverage. A missing required base fails. Changes to mapping owner files or review tooling request all pilots, including a manual check for removed relationships. Markdown lists are bounded and any omitted entries are identified; the full local JSON remains available. The report uses the candidate map and never executes source from the old commit.
 
 To revise a mapped workflow, update its owning guide, run the report, review each affected human summary and Agents node, and review the matching private skill section when available. Keep detailed evidence private and the contributor status concise. The ordinary release gates and publication authorization still apply; this command is not a new release approval.
+
+
+## Search eligibility review
+
+Run `pnpm review:search` when adding or completing a public page, and before release. It is also part of `pnpm verify:public`. Use `pnpm review:search --json` for the complete canonical page inventory; save any output in ignored `.local/`, not `public/`. The command makes no network requests, writes no files and changes no indexing decisions.
+
+The report derives eligible paths from the existing shared inventory and explains every exclusion from `PUBLIC_SEARCH_EXCLUSIONS`. It rejects unknown or duplicate entries, conflicting decisions, unexplained exclusions and disagreement with the Blog or Developers allowlists. Editorial notes remain separate from search holds. Source eligibility is not Google indexing, content approval or publication authorization.
+
+When completing an existing held page, review its exclusion explicitly. Finishing its prose does not update its allowlist. Blog and Developers additions require individual eligibility review; other registered public routes inherit eligibility unless explicitly excluded. A new unfinished page needs a documented exclusion reason before it enters the public inventory. Review the printed changes and the exact diff; automated checks cannot decide whether an article or provider workflow is ready.
+
+Keep previews excluded, redirects and retired endpoints outside the canonical sitemap, and the existing production guard intact. Legal and policy exclusions are the current editorial choice, not a claim that Google prohibits those pages. Noindex does not make a public page private. After an authorized deployment, run the hosted checks against the matching source, then use dated Search Console observations for actual Google status.

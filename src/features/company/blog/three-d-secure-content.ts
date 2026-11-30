@@ -4,7 +4,7 @@ import type { BlogArticle } from "./content";
 export const threeDSecureArticle: BlogArticle = {
   path: "/company/blog/how-3d-secure-works",
   title: "3D Secure: what happens after the bank checks the buyer",
-  description: "3D Secure helps authenticate an online cardholder. The payment still needs its own result. Understand the bank check, the return to checkout and the limits of protection.",
+  description: "Authentication, payment approval and protection from a fraud dispute are different outcomes. A good checkout keeps all three clear.",
   summary: "A buyer approves the purchase in their banking app, then returns to an unpaid order. Understanding that gap matters as much as adding the security check.",
   searchTitle: "How 3D Secure works: authentication, checkout and protection",
   relatedPaths: ["/company/blog/what-is-a-chargeback", "/company/blog/payment-gateway-testing"],

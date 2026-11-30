@@ -12,8 +12,22 @@ export const CORE_PUBLIC_PATHS = [
   ...BLOG_PATHS, ...COMMERCIAL_PATHS, ...LEGAL_CENTER_PATHS, ...RESOURCE_PATHS, ...DEVELOPER_PATHS,
 ] as const;
 export const PUBLIC_CONTENT_PATHS: readonly string[] = [...CORE_PUBLIC_PATHS, ...STANDARD_REFERENCE_PATHS];
-// Pending editorial drafts and the unverified no-code preview remain outside search.
-export const INDEXABLE_PUBLIC_PATHS = PUBLIC_CONTENT_PATHS.filter(path => path !== "/use-cases/no-code-checkout-experience" && !DRAFT_BLOG_PATHS.includes(path) && !(LEGAL_DOCUMENT_PATHS as readonly string[]).includes(path) && !DRAFT_DEVELOPER_PATHS.includes(path));
+/** Search exclusions are explicit policy decisions, not Google indexing observations. */
+export const SEARCH_EXCLUSION_REASONS = {
+  "legal-policy": "Published legal or policy page intentionally excluded by the current editorial policy.",
+  "blog-review": "Blog page awaiting an explicit search eligibility review.",
+  "developer-review": "Developer page awaiting an individual content and search eligibility review.",
+  "provider-verification": "No code checkout experience awaiting verification of the provider workflow.",
+} as const;
+export type SearchExclusionReason = keyof typeof SEARCH_EXCLUSION_REASONS;
+export const PUBLIC_SEARCH_EXCLUSIONS: readonly { path: string; reason: SearchExclusionReason }[] = [
+  ...LEGAL_DOCUMENT_PATHS.map(path => ({ path, reason: "legal-policy" as const })),
+  ...DRAFT_BLOG_PATHS.map(path => ({ path, reason: "blog-review" as const })),
+  ...DRAFT_DEVELOPER_PATHS.map(path => ({ path, reason: "developer-review" as const })),
+  { path: "/use-cases/no-code-checkout-experience", reason: "provider-verification" },
+];
+const searchExclusions = new Set(PUBLIC_SEARCH_EXCLUSIONS.map(entry => entry.path));
+export const INDEXABLE_PUBLIC_PATHS = PUBLIC_CONTENT_PATHS.filter(path => !searchExclusions.has(path));
 const pages = new Set(PUBLIC_CONTENT_PATHS);
 const indexable = new Set(INDEXABLE_PUBLIC_PATHS);
 export function isPublicContentPath(path: string): boolean { return pages.has(path); }

@@ -35,7 +35,7 @@ export function GettingMerchantAccountPage() {
           <dt>{label}</dt><dd>{detail}</dd>
         </div>)}
       </dl>
-      <p>Follow the form’s scope. If it asks for card volume, do not substitute total revenue from every payment method. Explain seasonal peaks or unusually large orders instead of presenting them as an ordinary month.</p>
+      <p>For example, 200 card sales totaling $15,000 produce a $75 average ticket. The $15,000 is monthly card volume only if those sales cover one month. If $500 is the largest order you expect, use it in the highest order field. Exclude other payment methods when the form asks for card volume, and explain seasonal peaks instead of presenting them as an ordinary month.</p>
       <p>Your website should support the same account of the business. Make the products or services, prices and currency clear. Customers should be able to find contact details and the delivery, refund, return or cancellation policies that apply to their purchase. For subscriptions, explain the billing schedule and how to cancel.</p>
       <p>Do not rewrite your offer just to fit an application category. If a field does not describe your model well, ask the provider how to explain it.</p>
     </section>

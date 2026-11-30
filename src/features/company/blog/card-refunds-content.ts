@@ -4,7 +4,7 @@ import type { BlogArticle } from "./content";
 export const cardRefundsArticle: BlogArticle = {
   path: "/company/blog/card-payment-refunds",
   title: "You issued the refund. Your customer is still waiting.",
-  description: "How card payment refunds work, why a refund may not appear yet and what merchants can check before sending money twice. Clear status, timing and tracing advice.",
+  description: "A refund record and a credit on the customer’s statement can show different stages of the same return. Check the status before sending money again.",
   summary: "Your team sees a refund record. Your customer sees money still missing. What you do between those two views can preserve the relationship or make the problem worse.",
   searchTitle: "Card payment refunds: status, timing and tracing",
   relatedPaths: ["/company/blog/credit-notes", "/company/blog/what-is-a-chargeback"],

@@ -15,7 +15,7 @@ export function EcheckClearingPage() {
     <p>This article covers eCheck payments collected from a customer’s bank account through the US ACH network. It does not cover a scanned paper check deposited through a banking app. For the wider timing picture, see <Link href="/company/blog/how-long-do-ach-payments-take-to-process" prefetch={false}>how long ACH payments take</Link>.</p>
     <section id="payment-status" aria-labelledby="payment-status-title">
       <h2 id="payment-status-title">Find out what cleared means</h2>
-      <p>There is no single clearing deadline that tells every merchant when to ship. Start with the exact eCheck service you use, its status definitions and the funding terms on your account.</p>
+      <p>Nacha describes ACH debits as settling on the same or next banking day. That measures the entry’s settlement between banks, not the time from checkout to your merchant deposit. A provider can wait to submit the instruction and hold proceeds before funding your account. There is no single clearing deadline that tells every merchant when to ship.</p>
       <table className={s.comparison}>
         <caption>Four payment events to distinguish before releasing an order</caption>
         <thead><tr><th scope="col">Event</th><th scope="col">What it tells you</th><th scope="col">What to keep in mind</th></tr></thead>
@@ -26,7 +26,7 @@ export function EcheckClearingPage() {
         </tr>)}</tbody>
       </table>
       <p>Labels vary by provider. In Cybersource’s documented eCheck flow, Pending means the gateway received the transaction, while Transmitted means it was sent to a bank for settlement. Completed means no return was received within three days of submission for settlement, but the documentation explicitly allows for a later return. That status is not a universal three day funding promise.</p>
-      <p>Cybersource also distinguishes collection from funding to the merchant. Account holding periods, submission cutoffs, banking days and returns affect when proceeds arrive. Use your account’s actual schedule rather than a generic estimate.</p>
+      <p>Cybersource also distinguishes collection from funding to the merchant. Its documentation illustrates a five day holding period, while stating that the period varies by merchant. Submission cutoffs, banking days and returns also affect the deposit date. Ask for your account’s actual holding period and when the resulting payout becomes available in the bank.</p>
     </section>
     <section id="release-order" aria-labelledby="release-order-title">
       <h2 id="release-order-title">Decide when to fulfill the order</h2>

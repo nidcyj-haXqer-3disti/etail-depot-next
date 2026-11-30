@@ -1,3 +1,4 @@
+import { LegacyArticleAnchors } from "./legacy-article-anchors";
 import Link from "next/link";
 import { BlogArticlePage } from "./article-page";
 import { profitLossArticle } from "./profit-loss-content";
@@ -23,7 +24,7 @@ export function ProfitLossPage() {
       <p>Use the method appropriate to the business and confirm it with your accountant. The IRS describes rules for choosing and changing a tax accounting method. Changing a report label or software filter does not by itself change that method.</p>
     </section>
     <section id="statement-lines" aria-labelledby="statement-lines-title">
-      <h2 id="statement-lines-title">Follow revenue down to net profit</h2>
+      <h2 id="statement-lines-title"><LegacyArticleAnchors path={profitLossArticle.path} target="statement-lines" />Follow revenue down to net profit</h2>
       <p>A statement with several subtotals helps show where the result changes. This common structure separates the cost of sales from other operating costs, then accounts for other income, expenses and applicable income tax.</p>
       <figure className={s.financialStatement}>
         <figcaption>How the main P&L lines relate to one another</figcaption>

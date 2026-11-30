@@ -14,6 +14,5 @@ export const openInvoicesArticle: BlogArticle = {
     { label: "Xero: Report dates and aged receivables", href: "https://central.xero.com/0/article/Aged-Receivables-Detail-report-New" },
     { label: "Stripe: Open invoices and invoice status changes", href: "https://docs.stripe.com/invoicing/overview" },
     { label: "Stripe: Partial payments and overpayment risk", href: "https://docs.stripe.com/invoicing/partial-payments" },
-    { label: "UK Small Business Commissioner: Checking and following up on unpaid invoices", href: "https://www.smallbusinesscommissioner.gov.uk/help-and-guidance/all-advice/help-with-unpaid-invoices/" },
   ],
 };

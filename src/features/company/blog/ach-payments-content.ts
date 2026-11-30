@@ -7,7 +7,7 @@ export const achPaymentsArticle: BlogArticle = {
   description: "ACH moves money between bank accounts through the US Automated Clearing House network. A payer can send an ACH credit, or a business can collect an authorized ACH debit. Following the instruction through the banks helps you understand the payment status, match it to an invoice and find the right person to contact when something goes wrong.",
   summary: "Follow an ACH payment through the banks, distinguish credits from debits and learn which records help you trace missing or returned payments.",
   searchTitle: "How ACH payments work: credits, debits and payment records",
-  relatedPaths: ["/company/blog/ach-debit", "/company/blog/edi-payment-how-does-it-differ-from-ach-and-eft"],
+  relatedPaths: ["/company/blog/ach-debit", "/company/blog/ach-trace-number"],
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [
     { id: "direction", title: "Start with who instructs the payment" },

@@ -36,7 +36,7 @@ describe("no-code checkout use case", () => {
     for (const [key, value] of Object.entries(production)) vi.stubEnv(key, value);
     expect(pageRobots(path)).toEqual(privateRobots);
     expect(INDEXABLE_PUBLIC_PATHS).not.toContain(path);
-    expect(publicSitemap()).toHaveLength(3769);
+    expect(publicSitemap()).toHaveLength(4130);
     expect(publicSitemap().some(entry => entry.url === canonicalOrigin + path)).toBe(false);
     vi.stubEnv("CONTEXT", "deploy-preview");
     expect(pageRobots(path)).toEqual(privateRobots);

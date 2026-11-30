@@ -50,7 +50,7 @@ export function CardOnFilePage() {
         <li><strong>Later payment results.</strong> Monitor each collection. Handle declines and requests for customer authentication through the provider’s supported recovery process.</li>
         <li><strong>Cancellation.</strong> Check that billing schedules and payment permissions reflect the customer’s valid instructions, and confirm the outcome to them.</li>
       </ol>
-      <p>A saved card can still be declined or require the customer to return and authenticate. Give them a secure way to resolve the payment; do not request a security code by email or treat repeated attempts as a substitute for investigating the result.</p>
+      <p>Where supported, an <Link href="/company/blog/credit-card-account-updater" prefetch={false}>account updater</Link> can supply changed card details. That update does not renew a canceled agreement or grant permission for a different charge. A saved card can still be declined or require the customer to return and authenticate. Give them a secure way to resolve the payment; do not request a security code by email or treat repeated attempts as a substitute for investigating the result.</p>
       <p>For an uncertain outcome, check the original transaction before submitting another charge. See <Link href="/company/blog/credit-card-declines" prefetch={false}>how to handle card declines</Link> for the difference between a confirmed decline and a payment whose result still needs checking.</p>
     </section>
   </BlogArticlePage>;

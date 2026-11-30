@@ -16,7 +16,7 @@ export function CustomOrderClockPage() {
     <section id="credible-estimates" aria-labelledby="credible-estimates-title">
       <h2 id="credible-estimates-title">Use experience that matches the order being sold.</h2>
     <p>A standard item’s turnaround may not support a more complex commission. Even an accurate production estimate can omit the queue before production starts. If the workshop is already committed to other orders, the next customer is buying a later place in that queue, not the turnaround achieved when the bench was empty. Use experience that reflects the work and capacity available. Where the product is new, identify the estimate and its basis instead of giving it the authority of established history.</p>
-    <p>For covered merchandise orders, the FTC requires a reasonable basis for the stated shipping timeframe and appropriate handling when that promise cannot be met. The rule concerns covered merchandise; it should not be used as a universal timetable for every custom service.</p>
+    <p>For covered merchandise orders, the FTC requires a reasonable basis for the stated shipping timeframe. If the merchant cannot ship as promised, it must follow the rule’s applicable requirements for obtaining the buyer’s consent to a delay or refunding unshipped merchandise. The rule concerns covered merchandise; it should not be used as a universal timetable for every custom service.</p>
     <p>A broad sentence saying delays may occur does not explain a particular delay. Keep the original promise, the reason for the change and the customer communication connected to the order.</p>
     </section>
 

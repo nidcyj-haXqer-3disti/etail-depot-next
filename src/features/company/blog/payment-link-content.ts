@@ -5,7 +5,7 @@ export const paymentLinkArticle: BlogArticle = {
   path: "/company/blog/how-to-create-a-payment-link",
   title: "How to create and share a payment link",
   description: "Agree on the purchase and amount, create a payment link, then send it to your customer. They open the payment page and enter their payment details there.",
-  summary: "What to prepare before sending a payment link, how to share it by message or QR code, and how to confirm the payment afterward.",
+  summary: "A payment link walkthrough for Trolleys merchants, from account access and link settings to sharing the payment page and matching the result to an order.",
   searchTitle: "How to create and share a payment link",
   relatedPaths: [
     "/company/blog/what-your-payment-provider-is-really-saying-yes-to",

@@ -7,7 +7,7 @@ export const cardOnFileArticle: BlogArticle = {
   description: "Keeping a card on file means saving payment credentials for an agreed future use, often through a payment provider’s token or saved-payment reference. It can make repeat checkout easier or support agreed automatic billing. Saving the card and having permission to make a particular charge are separate questions.",
   summary: "Understand cards on file, customer consent, tokenization and recurring billing. Learn what to keep, what never to store and how to handle changes.",
   searchTitle: "What does keeping a card on file mean?",
-  relatedPaths: ["/company/blog/card-verification-value", "/company/blog/credit-card-declines"],
+  relatedPaths: ["/company/blog/card-verification-value", "/company/blog/credit-card-account-updater"],
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [
     { id: "define-the-future-use", title: "Agree what the saved card can be used for" },

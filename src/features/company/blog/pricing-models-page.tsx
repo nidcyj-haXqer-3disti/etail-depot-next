@@ -25,7 +25,7 @@ export function PricingModelsPage() {
           <td><span className={s.comparisonLabel} aria-hidden="true">Flat-rate</span>{flat}</td>
         </tr>)}</tbody>
       </table>
-      <p>For interchange-plus, ask which network charges are passed through and how they appear on the statement. For flat-rate, check the eligible payment types. A domestic online card rate may not cover international cards, merchant-entered payments or currency conversion on the same terms. Stripe’s pricing page, for example, lists separate charges for those cases.</p>
+      <p>For interchange-plus, ask which network charges are passed through and how they appear on the statement. For flat-rate, check the eligible payment types. A domestic online card rate may not cover international cards, merchant-entered payments or currency conversion on the same terms. Use the provider’s fee schedule for your business’s country and account; a pricing page for another market may describe different categories.</p>
     </section>
     <section id="compare-one-volume" aria-labelledby="compare-one-volume-title">
       <h2 id="compare-one-volume-title">Use the same transactions for both offers</h2>
@@ -36,7 +36,8 @@ export function PricingModelsPage() {
         <li><strong>Card and transaction mix.</strong> Separate the categories that affect the quote, such as domestic and international cards or online and merchant-entered payments.</li>
         <li><strong>Other chargeable activity.</strong> Supply the same refund, dispute and optional-service assumptions. Ask what triggers each fee.</li>
       </ol>
-      <p>Ask for the calculation behind each total. If a provider estimates interchange because detailed card data is unavailable, have it identify the assumptions. Do not compare one quote based on your actual mix with another based on an unexplained average.</p>
+      <p>For an illustrative comparison, assume $10,000 of card sales across 200 payments. One offer passes through $180 of interchange and network costs, adds 0.2% plus $0.10 per payment, and charges $20 monthly. That totals $240: $180 + $20 + $20 + $20. A second offer charges 2.5% plus $0.20 per payment with no monthly fee, totaling $290. These are hypothetical quotes, not Trolleys rates; other applicable charges would need to be added to each.</p>
+      <p>If the first offer’s underlying card costs were $240 instead of $180, its total would become $300 and the comparison would reverse. Ask for the calculation behind each quote and the assumptions used to estimate interchange. The pricing model alone cannot tell you which offer costs less.</p>
       <p>Use aggregated reports or the provider’s approved secure process for a statement review. A pricing comparison does not require sending full card numbers by email.</p>
     </section>
     <section id="include-the-work-and-exceptions" aria-labelledby="include-the-work-and-exceptions-title">

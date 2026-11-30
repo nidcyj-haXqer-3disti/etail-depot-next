@@ -12,7 +12,7 @@ export const ecommerceCartArticle: BlogArticle = {
   sections: [
     { id: "map-rules", title: "Start with the baskets you sell" },
     { id: "change-test", title: "Test what happens when the basket changes" },
-    { id: "evaluation", title: "Use a short acceptance script" },
+    { id: "evaluation", title: "Try the same baskets in each cart" },
     { id: "ownership", title: "Choose the amount of control you can maintain" },
   ],
   sources: [

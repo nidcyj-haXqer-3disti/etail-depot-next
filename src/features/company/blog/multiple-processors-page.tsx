@@ -17,7 +17,7 @@ export function MultipleProcessorsPage() {
     <section id="identify-gap" aria-labelledby="identify-gap-title">
       <h2 id="identify-gap-title">Identify the gap a second provider would fill</h2>
       <p>A business might need a payment method, market or acquiring arrangement that its current provider cannot support. Another might need an alternative for a particular service outage. Establish that need before comparing prices or building another integration.</p>
-      <p>Check where the failure actually occurs. Two processing connections may still depend on the same storefront, internet connection or checkout software. A second processor does not repair a shared component that has stopped working.</p>
+      <p>Check where the failure actually occurs. Two processing connections may still depend on the same storefront, gateway or acquiring arrangement. Ask which dependencies are independent and test the failure you need to survive. A second processor does not repair a shared checkout component that has stopped working.</p>
       <p>Several merchant accounts are not necessarily several processors. Stores or DBAs can have separate MIDs under one service arrangement. Likewise, displaying several payment methods does not establish that payments use independent processing routes. Map the actual account and provider relationships.</p>
       <p>Start by asking whether your existing provider can meet the requirement. If a second relationship is needed, compare the account terms and supported connection using our <Link href="/company/blog/choose-a-merchant-services-provider" prefetch={false}>provider selection checklist</Link>.</p>
     </section>
@@ -25,7 +25,7 @@ export function MultipleProcessorsPage() {
       <h2 id="weigh-the-work-title">Include the work behind the connection</h2>
       <p>Compare the expected benefit with integration costs, account charges, ongoing maintenance, reporting and staff time. A lower transaction rate may not outweigh another set of fees and daily reconciliation work. Use your own processing activity rather than a hypothetical saving.</p>
       <p>Assign responsibility for the connection, payment rules, finance reports and customer support. Staff need to know which system holds the original transaction, including when a customer contacts you after the preferred provider has changed.</p>
-      <p>An <strong>orchestration service</strong> can apply rules that select among supported processors. Check exactly what it handles. Stripe’s documentation, for example, says that its third party processors retain their own fees and transaction responsibilities. Their dashboards still handle disputes and settlement activity; a shared interface does not combine every operation.</p>
+      <p>An <strong>orchestration service</strong> can apply rules that select among supported processors. Check exactly what it handles. Stripe’s Orchestration documentation, currently labeled private preview, says that its third party processors retain their own fees and transaction responsibilities. Their dashboards still handle disputes and settlement activity; a shared interface does not combine every operation.</p>
       <p>Confirm supported payment methods, account eligibility and access before planning around a routing product. General orchestration capabilities do not establish that your store or Trolleys account has automatic routing or retries across providers.</p>
     </section>
     <section id="payment-records" aria-labelledby="payment-records-title">

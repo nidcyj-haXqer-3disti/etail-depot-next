@@ -15,6 +15,7 @@ export const cardPresenceArticle: BlogArticle = {
     { label: "Apple: Paying at a reader, in apps and on the web", href: "https://support.apple.com/en-us/102626" },
     { label: "EMVCo: Contactless payments and transaction security", href: "https://www.emvco.com/emv-technologies/emv-contactless-chip/" },
     { label: "Shopify: Partial payments and outstanding balances", href: "https://help.shopify.com/en/manual/sell-in-person/shopify-pos/payment-management/multiple-partial-payments" },
+    { label: "Shopify: Refunds and changes to orders with multiple payments", href: "https://help.shopify.com/en/manual/sell-in-person/shopify-pos/order-management/complete-refund-orders" },
     { label: "Square: Evidence for collection and goods not received", href: "https://squareup.com/help/us/en/article/8560-respond-to-disputes-for-goods-or-services-not-received" },
   ],
 };

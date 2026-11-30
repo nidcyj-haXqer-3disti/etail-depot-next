@@ -12,7 +12,7 @@ export const paymentApiAccountabilityArticle: BlogArticle = {
   sections: [],
   sources: [
     { label: "Cybersource: Transaction timeouts and status checks", href: "https://developer.cybersource.com/docs/cybs/en-us/payments/developer/fdiglobal/rest/payments/payments-intro/timeouts-intro.html" },
-    { label: "Stripe: Idempotency and request retries", href: "https://docs.stripe.com/api/idempotent_requests" },
+    { label: "Stripe: Idempotency, request retries and API version differences", href: "https://docs.stripe.com/error-low-level" },
     { label: "Stripe: Duplicate notifications and event ordering", href: "https://docs.stripe.com/webhooks" },
     { label: "Wise Platform: Transfer statuses and returned payments", href: "https://docs.wise.com/guides/product/send-money/tracking/transfer-statuses" },
   ],

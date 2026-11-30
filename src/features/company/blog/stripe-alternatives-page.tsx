@@ -1,3 +1,4 @@
+import { LegacyArticleAnchors } from "./legacy-article-anchors";
 import Link from "next/link";
 import { productFacts } from "@/shared/site/product-facts";
 import { BlogArticlePage } from "./article-page";
@@ -34,8 +35,8 @@ export function StripeAlternativesPage() {
       <p>For Trolleys payment links, account approval alone does not activate the feature. Ask us to confirm availability before planning your launch. See <Link href="/company/blog/how-to-create-a-payment-link" prefetch={false}>how to create and share a payment link</Link>.</p>
     </section>
     <section id="compare-pricing" aria-labelledby="compare-pricing-title">
-      <h2 id="compare-pricing-title">Compare total costs</h2>
-      <p>For US domestic online card payments, Stripe’s published standard rate is 2.9% + 30¢. Trolleys’ published base rate is {productFacts.payments.cardRateLabel}. The matching base rate does not mean that every payment or service costs the same.</p>
+      <h2 id="compare-pricing-title"><LegacyArticleAnchors path={stripeAlternativesArticle.path} target="compare-pricing" />Compare total costs</h2>
+      <p>For US domestic online card payments, Stripe’s published standard rate is 2.9% + 30¢. Trolleys’ published base rate is {productFacts.payments.cardRateLabel} for US businesses accepting domestic online card payments in USD. The matching base rate does not mean that every payment or service costs the same.</p>
       <p>Stripe includes Payment Links and Checkout with standard payments pricing. Optional products, including Billing and Invoicing, have their own pricing. Trolleys charges an additional fee for successful payment-link and QR payments; see <Link href="/pricing#fees" prefetch={false}>Additional fees and refunds</Link> on our pricing page.</p>
       <p>Compare the charges that apply to your actual sales: international cards, currency conversion, card details entered by your staff, refunds, disputes and optional services. Use your usual order amounts and payment count. The same monthly sales total can cost more when it comes from many small payments because the fixed fee applies each time.</p>
       <p>Prices and product details were checked on <time dateTime="2026-11-15">November 15, 2026</time>. Stripe custom agreements and other markets can differ. Your accepted Trolleys fee schedule determines your charges; check current terms with both providers before deciding.</p>
@@ -55,7 +56,7 @@ export function StripeAlternativesPage() {
     <section id="before-switching" aria-labelledby="before-switching-title">
       <h2 id="before-switching-title">Before you switch</h2>
       <ol>
-        <li><strong>Describe the sale.</strong> Record what you sell, delivery timing, customer location and whether payments are one-time or recurring.</li>
+        <li><strong>Describe the sale.</strong> Record what you sell, delivery timing, customer location and whether payments are made once or recur.</li>
         <li><strong>List what must keep working.</strong> Include checkout, subscriptions, order records, refunds and accounting reports. Ask what can be transferred securely; saved payment methods do not move automatically.</li>
         <li><strong>Review the account terms.</strong> Compare total fees, payout timing, reserves, cancellation terms and dispute support before committing.</li>
         <li><strong>Verify the new setup.</strong> Confirm approval and test the required payment flow before replacing customer links. Keep access to old records and a way to handle outstanding refunds or disputes.</li>

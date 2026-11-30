@@ -1,6 +1,6 @@
-/** Remaining previously published articles without equivalent current content.
- * Serve 410 rather than redirecting visitors to a different subject.
- * Unpublished drafts are absent and return the normal 404 response.
+/** Previously published article namespaces. Reviewed HTML replacements are
+ * recorded in ARTICLE_PAGE_MOVES; their obsolete payloads and encoded aliases
+ * still return 410. Other unpublished drafts remain absent and return 404.
  */
 export const RETIRED_ARTICLE_PATHS = [
   "/guides/stripe-alternatives",

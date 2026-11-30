@@ -23,10 +23,10 @@ export function ApplePayPage() {
         <li>Sign in to the store’s Business Center and open <strong>Payment Configuration → Unified Checkout</strong>. Choose <strong>Set Up</strong> in the Apple Pay section.</li>
         <li>Download the supplied domain verification file and have your web team place it at <code>/.well-known/apple-developer-merchantid-domain-association</code> on the checkout domain.</li>
         <li>Confirm that the file opens directly over HTTPS on that domain. It must return the file itself, not a login page, redirect or website error page.</li>
-        <li>Return to the setup screen, select <strong>Verify Domain</strong> and submit the same domain. Confirm verification succeeds for each domain where the integration requires it.</li>
+        <li>Return to the setup screen, select <strong>Verify Domain</strong> and submit the merchant name and exact domain as requested. Confirm verification succeeds for each checkout domain.</li>
       </ol>
       <p>This is a public domain verification file. It is different from a private .p12 encryption certificate or an API secret. Never put private credentials at this public address.</p>
-      <p>If verification fails, ask the web team to check the exact hostname, file contents, HTTPS certificate and whether Apple can reach the file. Follow your platform’s own process when it manages verification for you.</p>
+      <p>Match the hostname customers actually use. A file on <code>store.example</code> does not by itself verify <code>checkout.store.example</code>. If verification fails, check the hostname, supplied file, HTTPS certificate and whether Apple can reach the file. Follow your platform’s own process when it manages verification for you.</p>
     </section>
     <section id="customer-experience" aria-labelledby="customer-experience-title">
       <h2 id="customer-experience-title">Make the payment easy to recognize</h2>

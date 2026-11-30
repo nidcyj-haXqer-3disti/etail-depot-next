@@ -50,7 +50,7 @@ export function CardVerificationPage() {
         <li><strong>Repeat billing.</strong> Use the supported saved-payment flow. Verify that neither your records nor connected tools retain the security code for later use.</li>
       </ol>
       <p>Have the person responsible for payment security verify the setup, including any tools added after launch. A hosted payment form does not justify copying its contents into another system.</p>
-      <p>Etail’s <Link href="/developers/api-reference#display-checkout" prefetch={false}>checkout integration guidance</Link> explains how Cybersource supplies the payment fields while your integration verifies the payment result. Keep those responsibilities clear: collect through the approved checkout, confirm the outcome and retain only the records you are permitted to keep.</p>
+      <p>The Trolleys <Link href="/developers/api-reference#display-checkout" prefetch={false}>checkout integration guidance</Link> explains how Cybersource supplies the payment fields while your integration verifies the payment result. Keep those responsibilities clear: collect through the approved checkout, confirm the outcome and retain only the records you are permitted to keep.</p>
     </section>
   </BlogArticlePage>;
 }

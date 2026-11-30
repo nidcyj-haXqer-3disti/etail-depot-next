@@ -18,7 +18,7 @@ export const pricingModelsArticle: BlogArticle = {
   sources: [
     { label: "Visa: Interchange reimbursement fees and merchant pricing", href: "https://www.visa.com/en-us/support/business/regulation-fees" },
     { label: "Stripe: Interchange-plus pricing explained", href: "https://stripe.com/resources/more/interchange-plus-pricing-explained" },
-    { label: "Stripe: Payment categories and additional charges", href: "https://stripe.com/pricing" },
+    { label: "Stripe: Regional payment pricing and additional charges", href: "https://stripe.com/pricing" },
     { label: "Etail Depot: Card processing pricing", href: "/pricing" },
     { label: "Etail Depot: Fees and billing", href: "/company/legal/fees" },
   ],

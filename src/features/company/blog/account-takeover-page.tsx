@@ -1,3 +1,4 @@
+import { LegacyArticleAnchors } from "./legacy-article-anchors";
 import Link from "next/link";
 import { BlogArticlePage } from "./article-page";
 import { accountTakeoverArticle } from "./account-takeover-content";
@@ -9,7 +10,7 @@ export function AccountTakeoverPage() {
     <p>The important question becomes what changed after the login. A payment review that starts only when the buyer presses Pay can miss the account changes that made the purchase possible.</p>
 
     <section id="listen-to-the-customer-report" aria-labelledby="listen-to-the-customer-report-title">
-      <h2 id="listen-to-the-customer-report-title">A customer complaint may be the first useful signal</h2>
+      <h2 id="listen-to-the-customer-report-title"><LegacyArticleAnchors path={accountTakeoverArticle.path} target="listen-to-the-customer-report" />A customer complaint may be the first useful signal</h2>
       <p>One route into an account is a password reused elsewhere. Criminals try credentials exposed at another service against existing accounts, a practice known as credential stuffing. Phishing and stolen access can also put an account under someone else’s control. An unauthorized login does not, on its own, tell you where the compromise began.</p>
       <p>The customer may notice the consequences first: an order they did not place, an unfamiliar delivery address or a missing stored balance. New York’s Attorney General advises businesses to connect these reports with security monitoring rather than treating each as an isolated customer service problem.</p>
       <p>That connection needs a person and a process. If support hears that the customer cannot access their account, who checks the recent changes? If fulfillment sees a suspicious order, who can determine whether the customer has already reported a problem? Separate teams can each hold half the explanation.</p>
@@ -18,7 +19,7 @@ export function AccountTakeoverPage() {
     </section>
 
     <section id="recover-control-of-the-account" aria-labelledby="recover-control-of-the-account-title">
-      <h2 id="recover-control-of-the-account-title">Recover control, not just the password</h2>
+      <h2 id="recover-control-of-the-account-title"><LegacyArticleAnchors path={accountTakeoverArticle.path} target="recover-control-of-the-account" />Recover control, not just the password</h2>
       <p>A password reset can feel like the end of the incident. It may leave important work unfinished. OWASP’s recovery guidance explains that an attacker can retain an active session or change the email address, phone number or authentication methods used to recover access.</p>
       <p>Use the account provider’s established recovery process to verify the owner. Do not rely solely on contact details that were just changed, and do not automatically restore an older address that may itself be compromised. The recovery evidence needs to be independently trustworthy.</p>
       <p>With the verified owner and the team responsible for the system, review recovery settings and remove unauthorized changes. Address compromised authenticators, active sessions and outstanding recovery links or codes. The objective is to restore control and close the routes that could let the attacker back in.</p>
@@ -37,7 +38,7 @@ export function AccountTakeoverPage() {
     </section>
 
     <section id="protect-the-next-sensitive-change" aria-labelledby="protect-the-next-sensitive-change-title">
-      <h2 id="protect-the-next-sensitive-change-title">Make the next attempt harder</h2>
+      <h2 id="protect-the-next-sensitive-change-title"><LegacyArticleAnchors path={accountTakeoverArticle.path} target="protect-the-next-sensitive-change" />Make the next attempt harder</h2>
       <p>Strong sign in protection matters, but the controls after sign in matter too. OWASP recommends renewed authentication for sensitive actions and risk events. Changing recovery details or payment information should receive more scrutiny than browsing an order history.</p>
       <p>Use unique credentials and available multifactor authentication for business accounts. Review who can add users, change financial settings or perform payment actions. When responsibilities change, update access instead of allowing yesterday’s permissions to become permanent.</p>
       <p>Ask your website provider how it detects repeated login attempts, notifies customers of sensitive changes and handles a report that an account has been taken over. Test the recovery path as carefully as the login screen. A customer who loses a phone needs a workable process; an impostor should not get control simply by asking support to remove a security step.</p>

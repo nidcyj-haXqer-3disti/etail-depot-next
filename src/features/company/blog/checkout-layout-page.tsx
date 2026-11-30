@@ -59,7 +59,7 @@ export function CheckoutLayoutPage() {
       <p>Use equivalent groups: device, guest or returning customer, saved details and available payment methods. Do not compare a returning customer using a wallet with a guest entering every field and attribute the difference to layout. Keep other material changes separate where possible, including price, shipping offers and traffic campaigns.</p>
       <p>Check completed orders alongside form errors, payment failures, backtracking and requests for help. Verify that tracking still works after the change and that reloads do not count the same purchase twice. Analytics alone should not be used as proof that a payment was successful.</p>
       <p>Our <Link href="/company/blog/cart-abandonment-vs-checkout-abandonment" prefetch={false}>abandonment guide</Link> explains how to define the stages and denominators. If there is too little traffic for a reliable comparison, use observed usability problems to guide the next change rather than claiming a conversion lift.</p>
-      <p>Choose the layout that makes your actual orders easiest to complete and correct. Page count is one design choice, not the result customers are buying.</p>
+      <p>If the main obstacle is unnecessary fields, changing page count leaves that work in place. If customers lose their place or cannot edit an earlier delivery choice, grouping and navigation deserve attention. Choose the layout that fixes the observed problem, then check whether orders become easier to complete and correct.</p>
     </section>
   </BlogArticlePage>;
 }
