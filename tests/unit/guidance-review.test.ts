@@ -148,6 +148,19 @@ test("all plan citations map to current page sources and report changes outside 
   }
 });
 
+test("notification guidance changes flag the custom checkout plan for review", () => {
+  const map = loadGuidanceMap(root);
+  for (const file of ["src/features/developers/webhooks/content.ts", "src/features/developers/webhooks/page-content.tsx"]) {
+    const plan = guidanceImpact(map, [file]).planReview.find(item => item.resultId === "custom");
+    expect(plan?.changedSourceFiles).toContain(file);
+    expect(plan?.reviewFiles).toContain("src/features/agents/task-plans.ts");
+  }
+  const plan = map.plans.find(item => item.resultId === "custom");
+  expect(plan?.sourceUrls).toContain("/developers/webhooks#event-handler");
+  expect(plan?.sourceUrls).toContain("/developers/api-reference#api-credentials");
+  expect(plan?.sourceUrls).toContain("/developers/testing#acceptance-tests");
+});
+
 test("missing plan source ownership cannot silently bypass maintenance checks", () => {
   const missing = {...taskPlanSourceMap}; delete missing["/services/refunds"];
   expect(() => loadTaskPlanDependencies(root,{sources:missing})).toThrow(/No source mapping/);

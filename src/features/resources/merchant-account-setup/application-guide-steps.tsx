@@ -182,7 +182,7 @@ export function AdditionalLocationGuide() {
       }>
         <p>Open <strong>Review Application</strong> and check every detail, including information carried over. Read the agreement and sign only if you are authorized and agree.</p>
         <p>Return to <strong>Merchant Dashboard</strong> to check the new application under the same legal company.</p>
-        <p className={guide.hint}>Wait for the additional MID to be approved and connected to the intended checkout before using it.</p>
+        <p className={guide.hint}>Wait for the additional MID to be approved and connected to the intended checkout before using it. <Link prefetch={false} href="/developers/getting-started#integration-access">Match the new DBA, MID and gateway account</Link> before connecting checkout.</p>
       </Step>
     </ol>
   </div>;

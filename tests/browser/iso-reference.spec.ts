@@ -50,6 +50,21 @@ test("implementation source limits and attribution stay visible; old code tables
   }
 });
 
+test("long source message names wrap on narrow screens without changing their text", async ({ browser, baseURL }) => {
+  for (const javaScriptEnabled of [true, false]) {
+    const context = await browser.newContext({ baseURL, javaScriptEnabled, viewport: { width: 320, height: 900 } });
+    try {
+      const page = await context.newPage();
+      await page.goto("/resources/guides/iso-20022/accepted-reason");
+      await expect(page.locator("#reading-notes")).toContainText("StandingSettlementInstructionStatusAdviceV01 (reda.058.001.01)");
+      for (const width of [320, 390]) {
+        await page.setViewportSize({ width, height: 900 });
+        await expect.poll(() => page.evaluate(() => Math.max(document.body.scrollWidth, document.documentElement.scrollWidth) - innerWidth)).toBeLessThanOrEqual(1);
+      }
+    } finally { await context.close(); }
+  }
+});
+
 test("replacement and shared-code meanings keep the correct ISO 20022 set", async ({ page }) => {
   await page.goto("/resources/guides/iso-20022/cash-clearing-system/cad");
   await expect(page.locator("#source-notes")).toContainText("Do not use.");
@@ -336,4 +351,83 @@ test("participant, settlement account and branch comparisons retain distinct sou
       await expect(page.locator("#definition p")).toHaveText(sourceDefinition);
     }
   } finally { await context.close(); }
+});
+
+
+test("source details stay optional and accessible across both reference families without JavaScript", async ({ browser, baseURL, viewport }) => {
+  test.setTimeout(60_000);
+  const context = await browser.newContext({ baseURL, viewport, javaScriptEnabled: false, reducedMotion: "reduce" });
+  try {
+    const page = await context.newPage();
+    for (const [path, source, detail] of [
+      ["iso-20022", "ISO 20022 external code sets", "2Q2026_externalcodesets_v3.xlsx"],
+      ["iso-20022/account-identification", "ISO 20022 external code sets", "CodeSetsDefinition!A3:C3"],
+      ["iso-20022/payment-transaction-status/acsp", "ISO 20022 external code sets", "Source last updated"],
+      ["iso-20022/cash-clearing-system", "ISO 20022 external code sets", "AllCodeSets!A389:N389"],
+      ["iso-8583", "Moov message type reference", "5972bcd0d8af54abe97ba06e77de23fb6d0e499a"],
+      ["iso-8583/messages", "Moov message type reference", "5972bcd0d8af54abe97ba06e77de23fb6d0e499a"],
+      ["iso-8583/messages/2100", "Moov message type reference", "5972bcd0d8af54abe97ba06e77de23fb6d0e499a"],
+      ["iso-8583/fields", "pyiso8583", "3842ba80c578f557625fc78a5b7ef18d30824e62"],
+      ["iso-8583/fields/39", "pyiso8583", "3842ba80c578f557625fc78a5b7ef18d30824e62"],
+      ["iso-8583/encoding", "pyiso8583", "3842ba80c578f557625fc78a5b7ef18d30824e62"],
+    ]) {
+      await page.goto(`/resources/guides/${path}#reference-source`);
+      const panel = page.locator("#reference-source");
+      const disclosure = panel.locator("details");
+      const summary = disclosure.locator("summary");
+      await expect(panel).toBeInViewport();
+      await expect(panel.getByRole("link", { name: new RegExp(source) }).first()).toBeVisible();
+      await expect(summary).toHaveText("Source details");
+      await expect(disclosure).not.toHaveAttribute("open");
+      await expect(disclosure.getByText(detail, { exact: false }).first()).toBeHidden();
+      if (path.startsWith("iso-8583")) {
+        await expect(panel.getByText("Independent implementation guidance.", { exact: false })).toBeVisible();
+        for (const link of await panel.locator('a[href^="/licenses/"]').all()) await expect(link).toBeVisible();
+      } else {
+        await expect(panel.getByText("August 2026 (v3)", { exact: true })).toBeVisible();
+        await expect(panel.getByText("Independent reference by Etail Depot.", { exact: false })).toBeVisible();
+      }
+      await summary.focus();
+      await page.keyboard.press("Enter");
+      await expect(disclosure).toHaveAttribute("open", "");
+      await expect(disclosure.getByText(detail, { exact: false }).first()).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      await summary.click();
+      await expect(disclosure).not.toHaveAttribute("open");
+      await expect(disclosure.getByText(detail, { exact: false }).first()).toBeHidden();
+      if (path === "iso-20022/cash-clearing-system") {
+        await expect(page.locator("#source-history")).toContainText("Singapore SCRIPS");
+        await expect(page.locator("#source-history")).not.toContainText("AllCodeSets!");
+      }
+    }
+  } finally { await context.close(); }
+});
+
+
+test("source panels preserve readable link spacing and accessible disclosures at narrow and wide widths", async ({ page }) => {
+  test.setTimeout(60_000);
+  for (const width of [320, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of ["iso-20022/payment-transaction-status/acsp", "iso-8583", "iso-8583/fields/39"]) {
+      await page.goto(`/resources/guides/${path}#reference-source`);
+      const panel = page.locator("#reference-source");
+      const summary = panel.locator("summary");
+      expect((await summary.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      if (path.startsWith("iso-8583")) {
+        for (const group of await panel.locator(".sr-source").all()) {
+          // Read both rectangles in one frame while hash navigation may still scroll.
+          const gap = await group.evaluate(element => {
+            const [source, licence] = element.querySelectorAll(":scope > a");
+            return licence.getBoundingClientRect().top - source.getBoundingClientRect().bottom;
+          });
+          expect(gap).toBeGreaterThanOrEqual(-1);
+        }
+      }
+      await summary.click();
+      await expect(panel.locator("details")).toHaveAttribute("open", "");
+      const result = await new AxeBuilder({ page }).include("#reference-source").withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+      expect(result.violations.map(v => v.id)).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    }
+  }
 });

@@ -49,3 +49,5 @@
 .page .stepBody .illustration{width:100%;max-width:680px;justify-self:center}
 .destinationText{display:block;font-size:13px;line-height:1.7;color:#50645e;overflow-wrap:anywhere}
 @media(max-width:760px){.threeParts{grid-template-columns:1fr}.threeParts a{padding:14px}.threeParts .journeyLocation{min-height:0}.page .stepIntro,.plainActions{font-size:15px}.page .guideScreenshot>a{padding:8px}}
+
+.page .stepNote a,.requirementsGrid dd a{color:#183d35;text-decoration:underline;text-underline-offset:3px}

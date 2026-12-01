@@ -30,7 +30,7 @@ test("WooCommerce guide is discoverable and screenshots support keyboard enlarge
   await expect(page.locator("main figure")).toHaveCount(22);
   await expect(page.locator("main input, main form")).toHaveCount(0);
   await expect(page.locator("#create-shared-secret")).toContainText("Production");
-  await expect(page.locator('#sign-in-business-center a[aria-label="Open the live Business Center"]')).toHaveAttribute("href", "https://ubc.cybersource.com/ebc2/");
+  await expect(page.locator('#sign-in-business-center a[aria-label="Open the live Business Center"]')).toHaveAttribute("href", "https://ebc2.cybersource.com/ebc2/");
   await expect(page.locator("#place-test-order")).toContainText("This makes a real charge and may incur fees.");
   for (const step of [5, "8.1", "8.3", "8.6", "8.8", 11, 12]) {
     const link = page.locator(`a[aria-label="Enlarge screenshot for step ${step}"]`);
@@ -41,7 +41,7 @@ test("WooCommerce guide is discoverable and screenshots support keyboard enlarge
   expect(stepIds.indexOf("sign-in-business-center")).toBe(stepIds.indexOf("check-your-email") + 1);
   await expect(page.locator("#sign-in-business-center")).toContainText("Organization ID and Username");
   await expect(page.locator("#sign-in-business-center")).toContainText("Do not select Test login");
-  await expect(page.locator('#sign-in-business-center a[aria-label="Open the live Business Center"]')).toHaveAttribute("href", "https://ubc.cybersource.com/ebc2/");
+  await expect(page.locator('#sign-in-business-center a[aria-label="Open the live Business Center"]')).toHaveAttribute("href", "https://ebc2.cybersource.com/ebc2/");
   await expect(page.locator("#store-certificate")).toContainText("Do not upload the certificate to the WordPress Media Library.");
   for (const link of await page.getByRole("navigation", { name: "Setup overview" }).getByRole("link").all()) {
     await expect(page.locator((await link.getAttribute("href"))!)).toHaveCount(1);

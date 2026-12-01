@@ -1,17 +1,17 @@
 import type { DocArticle } from "@/shared/ui/reading-guide/types";
 
 export const apiReferenceArticle: DocArticle = {
-  introduction: "Connect a custom website to Cybersource Unified Checkout. Create a session on your server, display the hosted checkout and verify the payment before confirming the order.",
+  introduction: "Connect a custom website to Cybersource Unified Checkout. Build the session request, hosted form and server result check. Use payment notifications to recover results when the browser is interrupted.",
   prerequisites: [],
   sections: [
-    { id: "api-credentials", title: "1. Prepare your server" },
-    { id: "create-session", title: "2. Create a checkout session", paragraphs: ["Your server calculates the order total and creates a session using the matching Cybersource account and environment. Never accept a price or merchant account chosen by the browser without validating it."] },
-    { id: "display-checkout", title: "3. Display the hosted checkout", paragraphs: ["Your page provides the space for checkout. Cybersource provides the payment fields. Keep card data out of your own form fields, analytics and logs."] },
-    { id: "payment-status", title: "4. Verify the payment", aliases: ["find-payment", "read-status"], paragraphs: ["Send the checkout result to your server. A browser message, redirect or decoded token is not sufficient evidence to fulfill an order."] },
-    { id: "refunds-and-disputes", title: "5. Manage the payment", aliases: ["choose-action"], paragraphs: ["Use the original operation ID and check its current state before taking another action. Permissions, payment method and processor rules determine which actions are available."] },
+    { id: "api-credentials", title: "1. Plan the four parts", outcome: "Your team has the correct sandbox account, an HTTPS checkout and protected server storage for orders, attempts and credentials." },
+    { id: "create-session", title: "2. Create a checkout session", paragraphs: ["Your server calculates the order total and creates a session using the matching Cybersource account and environment. Never accept a price or merchant account chosen by the browser without validating it."], outcome: "A verified session belongs to one saved order attempt, with the correct amount, account and checkout origin." },
+    { id: "display-checkout", title: "3. Display the hosted checkout", paragraphs: ["Your page provides the space for checkout. Cybersource provides the payment fields. Keep card data out of your own form fields, analytics and logs."], outcome: "The form renders on the intended website, and success, cancellation and connection errors have a defined next action." },
+    { id: "payment-status", title: "4. Verify the payment", aliases: ["find-payment", "read-status"], paragraphs: ["Send the checkout result to your server. A browser message, redirect or decoded token is not sufficient evidence to fulfill an order."], outcome: "The server can establish the payment state, match it to the order and apply it without repeating fulfillment." },
     {
-      id: "uncertain-result", title: "6. Recover a missing result", aliases: ["reporting-results"],
-      paragraphs: ["A timeout or closed browser can leave the payment outcome unknown. It does not mean the customer was not charged."],
+      id: "uncertain-result", title: "5. Connect notifications and recovery", aliases: ["reporting-results"],
+      paragraphs: ["Set up the notification receiver with your implementation team before launch. A timeout or closed browser can leave the payment outcome unknown. It does not mean the customer was not charged."],
+      outcome: "A lost browser result can be recovered without a second charge. The browser and notification paths update the same saved attempt.",
       steps: [
         { title: "Keep the original attempt", text: "Retain the order, gateway account, environment, amount, currency, time and available transaction references. Block overlapping submissions for the same unresolved attempt." },
         { title: "Trace it in Cybersource", text: "Check the original transaction and related operations, or ask support to trace the merchant reference. Use verified notifications where configured. Search and reports can lag; a missing row is not proof of failure." },
@@ -20,17 +20,18 @@ export const apiReferenceArticle: DocArticle = {
       note: { title: "Support details", text: "Share the environment, merchant and order references, transaction or correlation ID, time zone and error code through the approved support channel. Exclude API secrets, complete tokens, card numbers and security codes." },
       link: { label: "Set up payment notifications", href: "/developers/webhooks" },
     },
-    { id: "payouts", title: "7. Match the account records", aliases: ["financial-impact", "funding-status", "payout-help", "funding-instructions", "support-reference"], paragraphs: ["Cybersource records the gateway operations. The Back Office Operations Portal provides merchant activity, funding and dispute records for your assigned MIDs. Match the correct store, reporting period and references."] },
+    { id: "refunds-and-disputes", title: "6. Manage the payment", aliases: ["choose-action"], paragraphs: ["Use the original operation ID and check its current state before taking another action. Permissions, payment method and processor rules determine which actions are available."], outcome: "Each follow-up action uses the correct operation ID and retains its own confirmed or unresolved result." },
+    { id: "payouts", title: "7. Match the account records", aliases: ["financial-impact", "funding-status", "payout-help", "funding-instructions", "support-reference"], paragraphs: ["Cybersource records the gateway operations. The Back Office Operations Portal provides merchant activity, funding and dispute records for your assigned MIDs. Match the correct store, reporting period and references."], outcome: "Your operations team can trace an order across gateway and merchant records, with funding checked separately." },
   ],
 };
 
 export const apiReferenceContents = [
-  { id: "api-credentials", title: "Server and credentials" },
+  { id: "api-credentials", title: "What to build" },
   { id: "create-session", title: "Create a session" },
   { id: "display-checkout", title: "Display checkout" },
   { id: "payment-status", title: "Verify the payment" },
+  { id: "uncertain-result", title: "Notifications and recovery" },
   { id: "refunds-and-disputes", title: "Payment actions" },
-  { id: "uncertain-result", title: "Recover a result" },
   { id: "payouts", title: "Account records" },
 ];
 
@@ -65,8 +66,13 @@ try {
     paymentScreen: "#payment-form"
   });
 
-  // Send resultJWT to your own server for verification.
-  // Confirm the order only from the server's verified status.
+  // Implement this in your application: send the result
+  // over HTTPS and show only your server's verified state.
+  await submitResultToYourServer(resultJWT);
+} catch {
+  // Implement a pending/checking message. Preserve the attempt.
+  // An error here does not prove that payment failed.
+  showPaymentCheckMessage();
 } finally {
   checkout?.destroy();
   client?.destroy();
@@ -82,9 +88,12 @@ export const paymentOperations = [
 
 export const cybsReferences = {
   authentication: "https://developer.cybersource.com/docs/cybs/en-us/platform/developer/all/rest/rest-getting-started/restgs-jwt-shared-secret-intro.html",
+  certificates: "https://developer.cybersource.com/docs/cybs/en-us/platform/developer/all/rest/rest-getting-started/restgs-jwt-message-intro.html",
   encryption: "https://developer.cybersource.com/docs/cybs/en-us/platform/developer/all/rest/rest-getting-started/restgs-jwt-shared-secret-intro/restgs-mle-shared-secret-intro.html",
   sessions: "https://docs.visaacceptance.com/experience/merchant/checkout/unified-checkout/integration-guide/session/session/",
-  javascript: "https://developer.cybersource.com/docs/cybs/en-us/unified-checkout/developer/all/rest/unified-checkout/uc-appendix-js-reference-v1.html",
+  javascript: "https://docs.visaacceptance.com/experience/merchant/checkout/unified-checkout/integration-guide/api-reference/api-reference/",
+  security: "https://docs.visaacceptance.com/experience/merchant/checkout/unified-checkout/configuration/security-recommendations/security-recommendations/",
+  paymentDetails: "https://developer.cybersource.com/docs/cybs/en-us/unified-checkout/developer/all/rest/unified-checkout/uc-token-get-pymnt-details.html",
   versioning: "https://docs.visaacceptance.com/experience/merchant/checkout/unified-checkout/upgrading/versioning/versioning/",
   verification: "https://docs.visaacceptance.com/experience/merchant/checkout/unified-checkout/integration-guide/transient-tokens/token-verification/",
   start: "https://docs.visaacceptance.com/experience/merchant/checkout/unified-checkout/get-started/",

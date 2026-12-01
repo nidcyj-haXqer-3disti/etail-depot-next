@@ -18,7 +18,7 @@
 .standards-reference h3{font-size:17px;line-height:1.4;font-weight:500;margin:0 0 9px}
 .standards-reference .sr-copy section+section{margin-top:32px}
 .standards-reference p{margin:0 0 18px}
-.standards-reference .sr-copy p{max-width:68ch}
+.standards-reference .sr-copy p{max-width:68ch;overflow-wrap:anywhere}
 .standards-reference .sr-copy p a{text-decoration:underline;text-decoration-color:#9db5a5;text-decoration-thickness:1px;text-underline-offset:4px}
 .standards-reference .sr-copy p a:hover{text-decoration-color:currentColor}
 .standards-reference .sr-reference{background:var(--wash);padding:24px;border-radius:8px}
@@ -32,6 +32,11 @@
 .standards-reference .sr-source{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);font-size:13px}
 .standards-reference .sr-source a{display:inline-block;min-height:36px;line-height:1.6}
 .standards-reference .sr-source p{font-size:12px;color:var(--muted);margin:9px 0 0;overflow-wrap:anywhere}
+.standards-reference .sr-source-details{margin-top:12px;font-size:13px}
+.standards-reference .sr-source-details summary{display:list-item;list-style:disclosure-closed inside;cursor:pointer;min-height:44px;padding:10px 0;line-height:24px;font-weight:500}
+.standards-reference .sr-source-details[open]>summary{list-style-type:disclosure-open;margin-bottom:10px}
+.standards-reference .sr-source-details summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:2px}
+.standards-reference .sr-source-details p{font-size:12px;color:var(--muted);margin:12px 0 0;overflow-wrap:anywhere}
 .standards-reference .sr-compare{margin:20px 0 0;border-top:1px solid var(--line)}
 .standards-reference .sr-compare-row{padding:17px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:80px minmax(0,1fr);gap:18px;font-size:14px}
 .standards-reference .sr-compare-row code{font-size:16px;align-self:start}

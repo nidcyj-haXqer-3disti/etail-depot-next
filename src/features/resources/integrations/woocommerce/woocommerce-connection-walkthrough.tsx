@@ -12,7 +12,7 @@ function PhotoAction({ title, where, children, photo }: {
   photo: ReactNode;
 }) {
   const isWordPress = where === "WordPress admin";
-  const url = isWordPress ? "https://wordpress.com/log-in" : "https://ubc.cybersource.com/ebc2/";
+  const url = isWordPress ? "https://wordpress.com/log-in" : "https://ebc2.cybersource.com/ebc2/";
   return <section className={woo.photoAction}>
     <div className={woo.photoCopy}>
       <p className={woo.photoWhere}>
@@ -45,7 +45,7 @@ export function WooCommerceApiWalkthrough() {
 }
 export function WooCommerceCertificateDownload() {
   return <div className={woo.photoSequence}>
-    <p className={woo.sequenceNote}>The plugin needs this file to receive payment updates. If Trolleys supplied a .p12 and its password for this store, use them.</p>
+    <p className={woo.sequenceNote}>The plugin needs a Response MLE .p12 file for encrypted payment updates. It is separate from your API keys and Apple Pay domain file. If Trolleys supplied this .p12 and its password for the same store, use them.</p>
     <PhotoAction title="Click Download key" where="Cybersource" photo={<WooCommerceGuideScreenshot name="certificate" view="certificateDownload" title="Download the certificate" step="7.a" caption="Leave the optional box empty, then click Download key." />}>
       <p>In Key Management, choose <strong>Generate key → REST – API Response MLE → Generate key</strong>.</p>
       <p>Leave the optional certificate box empty. Click <strong>Download key</strong>. The box is optional; the downloaded .p12 is still needed.</p>

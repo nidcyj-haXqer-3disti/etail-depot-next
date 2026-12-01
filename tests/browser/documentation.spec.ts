@@ -1,4 +1,5 @@
 import { expect,test } from "@playwright/test";
+import { publicPageModified } from "../../src/shared/site/public-page-revisions";
 import { openMainNavigation } from "./public-header";
 import { expectCompleteGuidePaint } from "./guide-rendering";
 import { DEVELOPER_NAVIGATION,DOCUMENTATION_REDIRECTS } from "../../src/shared/site/developer-paths";
@@ -21,7 +22,10 @@ test("the consolidated pages retain navigation, accessible sections and exact me
   if(item.group === "Developers") {
    const nav=page.getByRole("navigation",{name:"Developer pages",includeHidden:true});
    await expect(nav.locator('a[aria-current="page"]')).toHaveAttribute("href",item.href);
-   await expect(page.getByRole("banner").locator('a[href^="/developers/"]')).toHaveCount(DEVELOPER_NAVIGATION.length);
+   const expectedLabels=DEVELOPER_NAVIGATION.map(item=>item.label);
+   await expect(nav.locator('a')).toHaveText(expectedLabels);
+   await expect(page.getByRole("banner").locator('a[href^="/developers/"]')).toHaveText(expectedLabels);
+   await expect(page.getByRole("contentinfo").locator('a[href^="/developers/"]')).toHaveText(expectedLabels);
   }
   const headerNav=await openMainNavigation(page,item.group);
   await expect(headerNav.locator('a[aria-current="page"]')).toHaveAttribute("href",item.href);
@@ -39,7 +43,7 @@ test("legacy links redirect without forwarding input and retain existing section
  }
 });
 
-test("former overview bookmarks open the introduction without a second guide directory",async({page})=>{
+test("former overview bookmarks retain the account setup destination without a second directory",async({page})=>{
  for(const anchor of ["related-guides","topics","merchant-operations","getting-started","payment-requests","payment-records","refunds-and-disputes","payouts","webhooks","testing-and-launch"]){
   await page.goto('/docs#'+anchor);
   await expect(page).toHaveURL(url=>url.pathname==='/developers/getting-started'&&url.hash==='#'+anchor);
@@ -55,7 +59,7 @@ test("former overview bookmarks open the introduction without a second guide dir
 
 test("Developers navigation and browser Back retain a clear reading path",async({page})=>{
  await page.goto('/developers/getting-started');
- for(const [label,href] of [["Webhooks","/developers/webhooks"],["Testing","/developers/testing"]]) {
+ for(const [label,href] of [["Payment notifications","/developers/webhooks"],["Testing","/developers/testing"]]) {
   const link=page.getByRole("navigation",{name:"Developer pages",includeHidden:true}).getByRole("link",{name:label,exact:true,includeHidden:true});
   if(await link.isVisible()) await link.click();
   else {
@@ -66,6 +70,29 @@ test("Developers navigation and browser Back retain a clear reading path",async(
  }
  await page.goBack();await expect(page).toHaveURL(/\/developers\/webhooks$/);
  const nav=await openMainNavigation(page,"Resources");await nav.getByRole('link',{name:'Merchant account setup',exact:true}).click();await expect(page).toHaveURL(/\/resources\/merchant-account-setup$/);
+});
+
+test("the custom website path connects all five guides through to support",async({page})=>{
+ const errors:string[]=[];
+ page.on('pageerror',error=>errors.push(error.message));
+ await page.goto('/developers/getting-started');
+ await page.locator('#checkout').getByRole('link',{name:'Checkout integration',exact:true}).click();
+ await expect(page.getByRole('heading',{level:1})).toHaveText('Checkout integration');
+ await page.locator('#uncertain-result').getByRole('link',{name:'Set up payment notifications',exact:true}).click();
+ await expect(page.getByRole('heading',{level:1})).toHaveText('Payment notifications');
+ await page.locator('#recovery-cases').getByRole('link',{name:'Testing checklist',exact:true}).click();
+ await expect(page.getByRole('heading',{level:1})).toHaveText('Testing');
+ await page.locator('#customer-journey').getByRole('link',{name:'Find the right records and tools',exact:true}).click();
+ await expect(page).toHaveURL(/\/developers\/developer-tools#account-records$/);
+ await expect(page.locator('#account-records > h2')).toBeInViewport();
+ await page.locator('#troubleshooting').getByRole('link',{name:'Still blocked? Prepare a support request',exact:true}).click();
+ await expect(page.locator('#support-handoff > h2')).toBeInViewport();
+ await page.locator('#support-handoff').getByRole('link',{name:'Contact integration support',exact:true}).click();
+ await expect(page).toHaveURL(/\/company\/contact#integration$/);
+ await expect(page.locator('#integration')).toBeInViewport();
+ await page.goBack();
+ await expect(page).toHaveURL(/\/developers\/developer-tools#support-handoff$/);
+ expect(errors).toEqual([]);
 });
 
 test("existing guidance stays distinct from unavailable Etail APIs",async({page})=>{
@@ -85,6 +112,7 @@ test("existing guidance stays distinct from unavailable Etail APIs",async({page}
  for(const slug of ['sdks','changelog','api-status']){
   await page.goto('/developers/'+slug);
   const notice=page.locator('.docs-availability');
+  await expect(notice.getByRole('link',{name:'Getting started',exact:true})).toHaveAttribute('href','/developers/getting-started');
   await expect(notice.getByRole('link',{name:'Shopify',exact:true})).toHaveAttribute('href','/resources/shopify-gateway-integration');
   await expect(notice.getByRole('link',{name:'WooCommerce',exact:true})).toHaveAttribute('href','/resources/woocommerce-gateway-integration');
   await expect(notice.locator('a[href="/resources/guides"]')).toHaveCount(0);
@@ -105,18 +133,32 @@ test("approved merchants can choose the correct connection without exposing acco
  }
  await expect(page.locator('#integration-access')).toContainText('The processing MID and gateway Organization ID may be different.');
  await expect(page.locator('#integration-access')).toContainText('A portal password is not an API key.');
+ await expect(page.locator('.docs-section').first()).toHaveAttribute('id','checkout');
+ await expect(page.locator('#checkout > dl > div')).toHaveCount(3);
+ await expect(page.locator('#checkout aside')).toContainText('No website integration is needed.');
+ await expect(page.locator('#checkout aside').getByRole('link')).toHaveAttribute('href','/developers/developer-tools#payment-requests');
+ const accountMap=page.getByRole('figure',{name:'Store and account map',exact:true});
+ await expect(accountMap).toContainText('Processing MID');
+ await expect(accountMap).toContainText('Gateway Organization ID');
+ await expect(accountMap).toContainText('User ID for sign in');
+ await expect(page.locator('#integration-access')).toContainText('Test or live environment');
+ await expect(page.locator('#integration-access')).toContainText('Confirm sandbox access separately from live approval.');
+ await expect(page.locator('#complete-payment')).toContainText('Implementation team confirms');
+ await expect(page.locator('.docs-section > .docs-outcome')).toHaveCount(5);
  await page.locator('#checkout').getByRole('link',{name:'WooCommerce integration',exact:true}).click();
  await expect(page).toHaveURL(/\/resources\/woocommerce-gateway-integration$/);
  await page.goBack();
  await expect(page).toHaveURL(/\/developers\/getting-started/);
  await expect(page.locator('#checkout').getByRole('link',{name:'Shopify integration',exact:true})).toHaveAttribute('href','/resources/shopify-gateway-integration');
- await expect(page.locator('#checkout').getByRole('link',{name:'Custom website API reference',exact:true})).toHaveAttribute('href','/developers/api-reference');
+ await expect(page.locator('#checkout').getByRole('link',{name:'Checkout integration',exact:true})).toHaveAttribute('href','/developers/api-reference');
  await expect(page.locator('#payment-methods')).toContainText('Unified Checkout setup is not required for that path.');
  const context=await browser.newContext({javaScriptEnabled:false,viewport:page.viewportSize()!});
  const plain=await context.newPage();
  try{
   await plain.goto('http://127.0.0.1:3100/developers/getting-started');
   await expect(plain.locator('.docs-section > h2')).toHaveCount(5);
+  await expect(plain.locator('.docs-section').first()).toHaveAttribute('id','checkout');
+  await expect(plain.getByRole('figure',{name:'Store and account map',exact:true})).toBeVisible();
   const wallet=plain.locator('#payment-methods details');
   await wallet.locator('summary').click();
   await expect(wallet.locator('code')).toBeVisible();
@@ -141,6 +183,12 @@ test("testing and tools work without JavaScript or an embedded provider connecti
  try{
   await plain.goto('http://127.0.0.1:3100/developers/testing');
   await expect(plain.locator('.docs-section > h2')).toHaveCount(6);
+  await expect(plain.getByRole('figure',{name:'Sandbox testing and live validation'}).locator('li')).toHaveCount(2);
+  await expect(plain.locator('.docs-section > .docs-outcome')).toHaveCount(6);
+  await expect(plain.locator('#acceptance-tests > .docs-facts')).toContainText('in either order, together and more than once');
+  const record=plain.locator('#customer-journey details');
+  await record.locator('summary').focus();await plain.keyboard.press('Enter');
+  await expect(record).toContainText('An enabled method that you could not test is blocked.');
   await expect(plain.locator('#testing-and-launch-specifications')).toContainText('https://apitest.cybersource.com');
   await expect(plain.locator('#production-readiness')).toContainText('Sandbox test cards must never be used for live transactions.');
   const methods=plain.locator('#acceptance-tests details').first();
@@ -151,6 +199,16 @@ test("testing and tools work without JavaScript or an embedded provider connecti
   await plain.locator('#customer-journey').getByRole('link',{name:'Find the right records and tools',exact:true}).click();
   await expect(plain).toHaveURL(/\/developers\/developer-tools#account-records$/);
   await expect(plain.locator('#account-records > h2')).toBeInViewport();
+  await expect(plain.locator('.docs-section > h2')).toHaveCount(6);
+  const troubleshooting=plain.locator('#troubleshooting details').filter({hasText:'The SDK reports an error'});
+  await troubleshooting.locator('summary').focus();await plain.keyboard.press('Enter');
+  await expect(troubleshooting).toHaveAttribute('open','');
+  await expect(troubleshooting).toContainText('A client error event reports code.');
+  await expect(troubleshooting).toContainText('The error message alone does not establish the final payment outcome.');
+  await plain.locator('#troubleshooting').getByRole('link',{name:'Still blocked? Prepare a support request',exact:true}).click();
+  await expect(plain.locator('#support-handoff > h2')).toBeInViewport();
+  await expect(plain.locator('#support-handoff')).toContainText('cookies and authorization headers');
+  await expect(plain.locator('#integration-tools').getByRole('link',{name:'platform setup path',exact:true})).toHaveAttribute('href','/developers/getting-started#checkout');
   const lookup=plain.locator('#account-records details');
   await lookup.locator('summary').click();
   await expect(lookup).toContainText('An empty search result does not establish that a payment failed');
@@ -202,10 +260,26 @@ test("Cybersource reference is readable without JavaScript and never loads payme
  try{
   await plain.goto('http://127.0.0.1:3100/developers/api-reference');
   await expect(plain.locator('.docs-section > h2')).toHaveCount(7);
+  await expect(plain.getByRole('figure',{name:'Four parts of a custom checkout'}).locator('li')).toHaveCount(4);
+  await expect(plain.locator('.docs-section').nth(4)).toHaveAttribute('id','uncertain-result');
+  await expect(plain.locator('#payment-status')).toContainText('It is not a completed capture.');
+  await expect(plain.locator('.docs-section > .docs-outcome')).toHaveCount(7);
   const request=plain.locator('#create-session details');
   await request.locator('summary').focus();await plain.keyboard.press('Enter');
   const sample=plain.getByRole('region',{name:'Server · Session request body. Scroll horizontally if needed.',exact:true});
   await expect(sample).toBeVisible();
+  await plain.keyboard.press('Tab');
+  await expect(sample).toBeFocused();
+  const focus=await sample.evaluate(element=>{
+   const style=getComputedStyle(element),box=element.getBoundingClientRect(),clip=element.parentElement!.getBoundingClientRect();
+   const extent=parseFloat(style.outlineWidth)+parseFloat(style.outlineOffset);
+   return {visible:element.matches(':focus-visible'),width:parseFloat(style.outlineWidth),left:box.left-extent,right:box.right+extent,bottom:box.bottom+extent,clipLeft:clip.left,clipRight:clip.right,clipBottom:clip.bottom,scrollable:element.scrollWidth>element.clientWidth};
+  });
+  expect(focus.visible).toBe(true);expect(focus.width).toBeGreaterThan(0);
+  expect(focus.left).toBeGreaterThanOrEqual(focus.clipLeft);
+  expect(focus.right).toBeLessThanOrEqual(focus.clipRight);
+  expect(focus.bottom).toBeLessThanOrEqual(focus.clipBottom);
+  if(focus.scrollable){await plain.keyboard.press('ArrowRight');await expect.poll(()=>sample.evaluate(element=>element.scrollLeft)).toBeGreaterThan(0);}
   const payload=JSON.parse(await sample.innerText());
   expect(payload.completeMandate.type).toBe('CAPTURE');
   expect(payload.data.orderInformation.amountDetails).toEqual({totalAmount:'24.00',currency:'USD'});
@@ -213,6 +287,8 @@ test("Cybersource reference is readable without JavaScript and never loads payme
   const browserCode=plain.locator('#display-checkout details').first();
   await browserCode.locator('summary').click();
   await expect(browserCode.locator('pre').last()).toContainText('checkout.mount');
+  await expect(browserCode.locator('pre').last()).toContainText('submitResultToYourServer');
+  await expect(browserCode.locator('pre').last()).toContainText('An error here does not prove that payment failed.');
   await expect(plain.locator('#display-checkout')).toContainText('Do not submit that result as a new payment');
   await expect(plain.locator('#payment-status')).toContainText('A browser message, redirect or decoded token is not sufficient evidence');
   expect(await plain.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
@@ -241,6 +317,9 @@ test("webhook setup remains static, accessible and readable without JavaScript",
   await plain.goto('http://127.0.0.1:3100/developers/webhooks');
   await expect(plain.locator('.docs-section > h2')).toHaveCount(6);
   await expect(plain.locator('#event-domains')).toContainText('uc.orders.transactionresults');
+  await expect(plain.getByRole('figure',{name:'Two result paths for one order'})).toContainText('neither creates another charge');
+  await expect(plain.locator('#webhooks-specifications')).toContainText('who will register the subscription');
+  await expect(plain.locator('.docs-section > .docs-outcome')).toHaveCount(6);
   await expect(plain.locator('#event-domains')).toContainText('not a subscription to every later capture, refund or bank deposit');
   const setup=plain.locator('#webhooks-specifications details');
   await setup.locator('summary').focus();await plain.keyboard.press('Enter');
@@ -249,6 +328,8 @@ test("webhook setup remains static, accessible and readable without JavaScript",
   const security=plain.locator('#event-security details');
   await security.locator('summary').click();
   await expect(security.getByRole('link',{name:'Register the certificate',exact:true})).toBeVisible();
+  await expect(security).toContainText('timestamp + "." + payload');
+  await expect(plain.locator('#payment-event')).toContainText('retrieve the authoritative transaction record before fulfillment');
   await expect(plain.locator('#event-security')).toContainText('unique asymmetric certificate for each webhook subscription');
   await expect(plain.locator('#payment-event')).toContainText('changes on retries');
   await expect(plain.locator('#event-handler')).toContainText('Return the required acknowledgment only after that work is safely recorded');
@@ -268,7 +349,7 @@ test("webhook setup remains static, accessible and readable without JavaScript",
 
 test("developer sidebar transfers focus when hidden on a phone",async({page})=>{
  await page.setViewportSize({width:1440,height:1000});await page.goto('/developers/getting-started');
- const nav=page.getByRole('navigation',{name:'Developer pages'});await nav.getByRole('link',{name:'API reference',exact:true}).focus();
+ const nav=page.getByRole('navigation',{name:'Developer pages'});await nav.getByRole('link',{name:'Checkout integration',exact:true}).focus();
  await page.setViewportSize({width:390,height:844});await expect(nav).toBeHidden();await expect(page.getByRole('heading',{level:1})).toBeFocused();
 });
 
@@ -368,7 +449,7 @@ test("account screenshot instructions work without JavaScript at desktop and pho
   await page.goto('http://127.0.0.1:3100/resources/merchant-account-setup#create-account');
   const signIn=page.locator('#sign-in');
   await expect(signIn.getByRole('link',{name:'Sign in to Trolleys',exact:true})).toHaveAttribute('href','https://merchantapp.io/etaildepot/UserAccount/Login');
-  await expect(signIn).toContainText('continue the existing application');
+  await expect(signIn).toContainText('continue or review your existing application');
   const guide=page.locator('#create-account');
   await expect(guide.getByRole('heading',{level:3})).toHaveText(['Enter your email on Welcome','Create your password','Complete your company profile','Add owners and contacts','Enter your bank details','Review and submit','Check your application status']);
   for(const image of await page.locator('#create-account figure img,#registration-email img').all()) {
@@ -510,4 +591,41 @@ test("merchant setup explains the complete application and a separate additional
  await expect(help).toHaveAttribute('open','');
  await expect(help).toContainText('Billing descriptor');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
+});
+
+
+test("Resources connect application access, platform launch checks and troubleshooting",async({page})=>{
+ await page.goto('/resources/merchant-account-setup#sign-in');
+ await expect(page.locator('#account-changes')).toContainText('continue or review your existing application');
+ await page.locator('#sign-in').getByRole('link',{name:'Back Office and gateway portals',exact:true}).click();
+ await expect(page).toHaveURL(/\/developers\/getting-started#portal-access$/);
+ await expect(page.locator('#portal-access > h2')).toBeInViewport();
+ await page.goto('/resources/merchant-account-setup#review-new-location');
+ await page.locator('#review-new-location').getByRole('link',{name:'Match the new DBA, MID and gateway account',exact:true}).click();
+ await expect(page).toHaveURL(/\/developers\/getting-started#integration-access$/);
+ for(const [route,step] of [['/resources/shopify-gateway-integration','verify-integration'],['/resources/woocommerce-gateway-integration','verify-refund']]){
+  await page.goto(route+'#'+step);
+  const section=page.locator('#'+step);
+  await expect(section).toHaveAttribute('open','');
+  const modified=publicPageModified(route);
+  await expect(page.locator('main time')).toHaveAttribute('datetime',modified);
+  const articles=await page.locator('script[type="application/ld+json"]').evaluateAll(nodes=>nodes.map(n=>JSON.parse(n.textContent!)).filter(n=>n['@type']==='TechArticle'));
+  expect(articles).toHaveLength(1);expect(articles[0].dateModified).toBe(modified);
+  await expect(section.getByRole('link',{name:'Testing',exact:true})).toHaveCSS('text-decoration-line','underline');
+  await expect(section.getByRole('link',{name:'Tools',exact:true})).toHaveCSS('text-decoration-line','underline');
+  await section.getByRole('link',{name:'Testing',exact:true}).click();
+  await expect(page).toHaveURL(/\/developers\/testing#production-readiness$/);
+  await expect(page.locator('#production-readiness > h2')).toBeInViewport();
+  await page.goBack();await expect(section).toHaveAttribute('open','');
+  await section.getByRole('link',{name:'Tools',exact:true}).click();
+  await expect(page).toHaveURL(/\/developers\/developer-tools#support-handoff$/);
+  await expect(page.locator('#support-handoff > h2')).toBeInViewport();
+ }
+ await page.goto('/resources/help#checkout');
+ const question=page.locator('#checkout details').filter({has:page.locator('summary').filter({hasText:'How do I know my checkout is ready for customers?'})});
+ await question.locator('summary').click();
+ await expect(question.getByRole('link',{name:'Testing checklist',exact:true})).toHaveAttribute('href','/developers/testing');
+ await question.getByRole('link',{name:'Tools',exact:true}).click();
+ await expect(page).toHaveURL(/\/developers\/developer-tools#troubleshooting$/);
+ await expect(page.locator('#troubleshooting > h2')).toBeInViewport();
 });

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import welcome from "./assets/welcome.jpg";
 import registration from "./assets/registration.jpg";
 import blankRegistration from "./assets/blank-registration.jpg";
@@ -39,9 +40,10 @@ export function MerchantAccountGuide({ kind }: { kind: "sign-in" | "registration
     <ol className={styles.recoverySteps}>
       <li>Open <strong>Sign in to Trolleys</strong> below. Enter your registered email on <strong>Welcome</strong>, then choose <strong>Sign In</strong>.</li>
       <li>Follow the password prompt. If asked to create a password, finish that step for the same email.</li>
-      <li id="account-changes">Once signed in, continue the existing application or open your approved account.</li>
+      <li id="account-changes">Once signed in, continue or review your existing application.</li>
     </ol>
     <PaymentPortalLink intent="sign-in" className="text-link" />
+    <p className={styles.hint}>Already approved? Use the <Link prefetch={false} href="/developers/getting-started#portal-access">Back Office and gateway portals</Link> for payment activity and reports.</p>
   </div>;
 
   if (kind === "email-recovery") return <div className={styles.recovery}>

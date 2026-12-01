@@ -10,7 +10,7 @@ import { testingArticle } from "../../src/features/developers/testing/content";
 import { developerToolsArticle } from "../../src/features/developers/developer-tools/content";
 
 test("the five Developer navigation links share destinations while published pages retain metadata",()=>{
- expect(DEVELOPER_NAVIGATION.map(page=>page.label)).toEqual(["Getting started","API reference","Webhooks","Testing","Developer tools"]);
+ expect(DEVELOPER_NAVIGATION.map(page=>page.label)).toEqual(["Getting started","Checkout integration","Payment notifications","Testing","Tools"]);
  expect(publicNavigationGroups.find(group=>group.id==="developers")?.sections[0].links).toEqual(DEVELOPER_NAVIGATION);
  expect(publicFooterGroups.find(group=>group.label==="Developers")?.links).toEqual(DEVELOPER_NAVIGATION);
  for(const page of DEVELOPER_PAGES){
@@ -52,7 +52,7 @@ test("the Cybersource webhook guide retains former notification and funding book
 
 test.each([
  ["Testing",testingArticle,["testing-and-launch","testing-and-launch-specifications","test-environment","acceptance-tests","customer-journey","technical-review","production-readiness","ongoing-support"]],
- ["Developer tools",developerToolsArticle,["payment-requests","choose-request","create-share","request-result","request-follow-up"]],
+ ["Tools",developerToolsArticle,["payment-requests","choose-request","create-share","request-result","request-follow-up"]],
 ] as const)("%s retains every former guide bookmark",(_name,article,expected)=>{
  const anchors=article.sections.flatMap(section=>[section.id,...(section.aliases??[])]);
  expect(new Set(anchors).size).toBe(anchors.length);
