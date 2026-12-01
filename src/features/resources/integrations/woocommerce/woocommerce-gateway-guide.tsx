@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { publicPageModified } from "@/shared/site/public-page-revisions";
 import { IntegrationGuideStepState } from "../../components/integration-guide-step-state";
 import { woocommerceGuidePath, woocommerceSetupSteps, wooExample } from "@/features/resources/integrations/woocommerce/woocommerce-content";
 import { WooCommerceStepLocation } from "./woocommerce-guide-panels";
@@ -17,17 +18,19 @@ const phases = [
   { start: 10, range: "11–13", title: "Check a payment and refund", detail: "WooCommerce and Cybersource", minutes: 5 },
 ];
 export function WooCommerceGatewayGuide() {
+  const modified = publicPageModified(woocommerceGuidePath);
+  const updated = new Intl.DateTimeFormat("en-US", {month: "long", day: "numeric", year: "numeric", timeZone: "UTC"}).format(new Date(`${modified}T00:00:00Z`));
   const structuredData = {
     "@context": "https://schema.org", "@type": "TechArticle", headline: "Set up your WooCommerce checkout",
     description: "Set up WooCommerce card payments on WordPress.com with Trolleys, powered by Etail Depot. Follow account, certificate upload and checkout steps.",
-    url: `https://etaildepot.com${woocommerceGuidePath}`, dateModified: "2026-11-14", inLanguage: "en-US",
+    url: `https://etaildepot.com${woocommerceGuidePath}`, dateModified: modified, inLanguage: "en-US",
     author: { "@type": "Organization", name: "Etail Depot", url: "https://etaildepot.com/company/about" },
     publisher: { "@type": "Organization", name: "Etail Depot", url: "https://etaildepot.com" },
   };
   return <Shell><article data-integration-guide className={`${styles.page} ${woo.page}`}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structuredData).replace(/</g,"\\u003c")}} />
     <header className={`${styles.hero} ${woo.hero}`}>
-      <div><p className={styles.eyebrow}>WooCommerce integration</p><h1>Set up your<br /> WooCommerce checkout.</h1><p className={styles.lead}>Add card payments to your WooCommerce store on WordPress.com.</p><p className={styles.meta}>WordPress.com setup <span aria-hidden="true">·</span> Updated November 14, 2026</p></div>
+      <div><p className={styles.eyebrow}>WooCommerce integration</p><h1>Set up your<br /> WooCommerce checkout.</h1><p className={styles.lead}>Add card payments to your WooCommerce store on WordPress.com.</p><p className={styles.meta}>WordPress.com setup <span aria-hidden="true">·</span> Updated <time dateTime={modified}>{updated}</time></p></div>
     </header>
     <div className={woo.readingLayout}>
       <div className={woo.overview}>
@@ -43,9 +46,10 @@ export function WooCommerceGatewayGuide() {
           <p>Start after Trolleys confirms your Cybersource account is ready for live payments with Unified Checkout.</p>
           <dl className={woo.requirementsGrid}>
             <div><dt>Your WordPress.com store</dt><dd>Administrator access, WooCommerce, HTTPS and a product ready to buy. Your plan must support plugins and <a href="https://wordpress.com/support/sftp/" target="_blank" rel="noopener noreferrer">SFTP file access</a>.</dd></div>
-            <div><dt>Your account email</dt><dd>The Cybersource sign in details from Trolleys for this store. Each store may have its own gateway account.</dd></div>
+            <div><dt>Your account email</dt><dd>The welcome email pairing this store’s MID with its gateway account and sign in details. <Link prefetch={false} href="/developers/getting-started#integration-access">Check the account pairing</Link> before creating keys.</dd></div>
             <div><dt>Your computer</dt><dd>A Mac or Windows computer. You will paste two API values into WordPress and use Cyberduck to upload one .p12 file.</dd></div>
           </dl>
+          <p className={styles.note}>These steps connect your live store. For tests that do not move money, ask Trolleys for a separate sandbox setup. Never use sandbox card numbers in a live checkout.</p>
           <p className={styles.note}><strong>Hosted somewhere else?</strong> The plugin steps are similar, but file access and the certificate path depend on your host. <Link prefetch={false} href="/company/contact#account-support">Ask Trolleys for the right setup.</Link></p>
         </section>
         <section id="setup"><h2>Follow one step at a time</h2>
@@ -57,7 +61,7 @@ export function WooCommerceGatewayGuide() {
                 <WooCommerceStepLocation step={step} />
                 {step.actions.length > 0 && <div className={woo.instructionBody}>
                   <ol className={woo.actionList}>{step.actions.map(action=><li key={action.title}><strong>{action.title}.</strong> {action.text}</li>)}</ol>
-                  {step.note && <p className={woo.stepNote}>{step.note}</p>}
+                  {step.note && <p className={woo.stepNote}>{step.note}{step.id === "verify-refund" && <> Keep a private record of the checks. Use <Link prefetch={false} href="/developers/testing#production-readiness">Testing</Link> for the live checks and launch decision, and <Link prefetch={false} href="/developers/developer-tools#support-handoff">Tools</Link> if you need integration support.</>}</p>}
                 </div>}
                 {step.artwork === "file-transfer" && <WooCommerceFileTransfer />}
                 {step.artwork === "api-copy" && <WooCommerceApiWalkthrough />}

@@ -12,6 +12,14 @@ function Source({ href, children }: { href: string; children: React.ReactNode })
 function TestSetup() {
   return <>
     <p>This checklist covers your merchant connection to Cybersource. There is no Etail test API. For Shopify or WooCommerce, follow the payment app’s test instructions alongside the relevant checks below.</p>
+    <figure className="docs-diagram" aria-label="Sandbox testing and live validation">
+      <div className="docs-diagram-heading"><Icon name="check" /><span>Two separate checks before launch</span></div>
+      <ol>
+        <li><span className="docs-diagram-owner">01 · Sandbox</span><Icon name="layers" /><strong>Prove the connection</strong><span className="docs-diagram-record">Use test data to check outcomes, interruptions and recovery. No money moves.</span></li>
+        <li><span className="docs-diagram-owner">02 · Agreed live checks</span><Icon name="shield" /><strong>Confirm the live store</strong><span className="docs-diagram-record">Verify the approved connection with an authorized real payment and record the launch decision.</span></li>
+      </ol>
+      <figcaption>A sandbox pass is evidence for review. It does not activate the merchant account or authorize launch.</figcaption>
+    </figure>
     <dl className="docs-facts">
       <div><dt>Separate accounts</dt><dd>Use sandbox credentials, records and notifications. Keep live keys and customer payment details out of the test setup. If you only have live access, ask the integration team for a suitable test account.</dd></div>
       <div><dt>Correct environment</dt><dd>For the Cybersource flow in this guide, create sessions on <code>https://apitest.cybersource.com</code>. Confirm the environment before sending any request. Use the browser library returned by that test session.</dd></div>
@@ -20,6 +28,19 @@ function TestSetup() {
     <div className="docs-context"><Source href={testingReferences.setup}>Unified Checkout test checklist</Source><Source href={testingReferences.cards}>Test cards and wallets</Source><Source href={testingReferences.processors}>Processor test scenarios</Source></div>
     <p>Confirm the <Link prefetch={false} href="/developers/getting-started#portal-access">account access from your welcome email</Link> before starting. A live portal login is not a sandbox credential.</p>
   </>;
+}
+
+function TestRecord() {
+  return <div className="docs-details"><details>
+    <summary>What to record for each test<span aria-hidden="true">+</span></summary>
+    <p>Keep a small test log in your team’s private workspace. Use one entry per scenario.</p>
+    <dl className="docs-facts">
+      <div><dt>Test</dt><dd>Scenario, test or production, store, method, operation, website version, device and browser.</dd></div>
+      <div><dt>Evidence</dt><dd>Expected result, observed order state, verified provider state, order and attempt references, operation ID and timestamp with time zone.</dd></div>
+      <div><dt>Decision</dt><dd>Passed, failed or blocked, with tester, issue owner and retest result. Use not applicable only for a method or operation outside the agreed scope. An enabled method that you could not test is blocked.</dd></div>
+    </dl>
+    <p>Keep only the necessary redacted evidence. Do not retain card data, complete tokens, credentials or unredacted request dumps in the test log.</p>
+  </details></div>;
 }
 
 function MethodChecks() {
@@ -40,5 +61,5 @@ export function TestingPage() {
     navigation={<DeveloperNavigation current="testing" />} contents={testingContents}
     heading={<span className="docs-audience">Cybersource Unified Checkout · Launch checklist</span>}
     sectionContent={{ "testing-and-launch-specifications": <TestSetup /> }}
-    sectionDetails={{ "acceptance-tests": <MethodChecks /> }} />;
+    sectionDetails={{ "acceptance-tests": <MethodChecks />, "customer-journey": <TestRecord /> }} />;
 }

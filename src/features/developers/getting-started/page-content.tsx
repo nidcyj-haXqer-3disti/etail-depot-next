@@ -12,6 +12,14 @@ function PortalLink({ href, children }: { href: string; children: React.ReactNod
 
 function AccountDetails() {
   return <>
+    <figure className="docs-diagram" aria-label="Store and account map">
+      <div className="docs-diagram-heading"><Icon name="business" /><span>Your approved store</span></div>
+      <ol aria-label="Two account records for this store">
+        <li><span className="docs-diagram-owner">Merchant account</span><Icon name="layers" /><strong>Processing MID</strong><span className="docs-diagram-record">Back Office Operations Portal</span></li>
+        <li><span className="docs-diagram-owner">Payment gateway</span><Icon name="card" /><strong>Gateway Organization ID</strong><span className="docs-diagram-record">Cybersource Business Center<br />User ID for sign in</span></li>
+      </ol>
+      <figcaption>Use your welcome email to match the website and DBA to both accounts.</figcaption>
+    </figure>
     <dl className="docs-facts">{accountDetails.map(item => <div key={item.title}><dt>{item.title}</dt><dd>{item.text}</dd></div>)}</dl>
     <p>Use the values supplied for your store. The processing MID and gateway Organization ID may be different.</p>
   </>;
@@ -23,32 +31,33 @@ function PortalAccess() {
       <section className={styles.portal} aria-labelledby="backoffice-title">
         <p className={styles.eyebrow}><Icon name="layers" />Merchant operations</p>
         <h3 id="backoffice-title">Back Office Operations Portal</h3>
-        <p>View transactions, funding reports and disputes for the merchant accounts assigned to you.</p>
-        <dl><div><dt>Sign in with</dt><dd>Your administrator email and the password created during enrollment.</dd></div><div><dt>Account access</dt><dd>One login for your assigned MIDs. If a store is missing, ask the implementation team to check your access.</dd></div></dl>
+        <p>Follow transactions, funding and disputes for your assigned merchant accounts.</p>
+        <dl><div><dt>Sign in with</dt><dd>The administrator email and password you created during enrollment, or the access supplied to your authorized user.</dd></div><div><dt>Account access</dt><dd>One login for your assigned MIDs. Select the intended store before reviewing its records.</dd></div></dl>
         <PortalLink href={merchantPortals.backoffice}>Open Back Office</PortalLink>
-        <span className="docs-audience">backoffice.infinicept.com</span>
       </section>
       <section className={styles.portal} aria-labelledby="gateway-title">
         <p className={styles.eyebrow}><Icon name="card" />Payment gateway</p>
         <h3 id="gateway-title">Cybersource Business Center</h3>
-        <p>Manage payment methods, API keys, payment records and Virtual Terminal for the selected store.</p>
-        <dl><div><dt>Set your password</dt><dd>Use the setup link emailed for that store.</dd></div><div><dt>Then sign in with</dt><dd>Its Organization ID, User ID and the password you created. Use the separate gateway details supplied for each store.</dd></div></dl>
+        <p>Manage payment methods, API keys and gateway payment records for the selected store.</p>
+        <dl><div><dt>Sign in with</dt><dd>The store’s Organization ID, User ID and password. Create the password using its emailed setup link.</dd></div><div><dt>Account access</dt><dd>Use the separate gateway details supplied for each store and environment.</dd></div></dl>
         <PortalLink href={merchantPortals.gateway}>Open Business Center</PortalLink>
-        <span className="docs-audience">ebc2.cybersource.com</span>
       </section>
     </div>
-    <p>Use the gateway address supplied in your welcome email if it differs. Missing an email or unable to sign in? <Link prefetch={false} href="/company/contact#integration">Contact the implementation team</Link>.</p>
+    <p>Use the gateway address supplied in your welcome email if it differs. Missing an email, a store or a permission? <Link prefetch={false} href="/company/contact#integration">Contact the implementation team</Link>.</p>
   </>;
 }
 
 function ConnectionOptions() {
   return <>
-    <ul className={`docs-steps ${styles.connections}`}>{connectionOptions.map(option => <li key={option.title}>
-      <span className="docs-step-number"><Icon name={option.icon} /></span>
-      <div><span className="docs-audience">{option.owner}</span><h3>{option.title}</h3><p>{option.text}</p>
-        {option.href.startsWith("https://") ? <PortalLink href={option.href}>{option.label}</PortalLink> : <Link prefetch={false} className="docs-text-link" href={option.href}>{option.label}<Icon name="arrow" /></Link>}
-      </div>
-    </li>)}</ul>
+    <dl className={`docs-facts ${styles.connections}`}>{connectionOptions.map(option => <div key={option.title}>
+      <dt><strong>{option.title}</strong><span className="docs-audience">{option.owner}</span></dt>
+      <dd><p>{option.text}</p><Link prefetch={false} className="docs-text-link" href={option.href}>{option.label}<Icon name="arrow" /></Link></dd>
+    </div>)}</dl>
+    <aside className="docs-note" aria-labelledby="manual-payment-title"><Icon name="card" /><div>
+      <strong id="manual-payment-title">Taking a payment manually?</strong>
+      <p>An authorized merchant user can use Virtual Terminal in the store’s Business Center if it is enabled. No website integration is needed.</p>
+      <Link prefetch={false} className="docs-text-link" href="/developers/developer-tools#payment-requests">Check Virtual Terminal access<Icon name="arrow" /></Link>
+    </div></aside>
     <p>Use the Back Office Operations Portal to manage your merchant accounts. No API integration with the portal is required for this setup.</p>
   </>;
 }
@@ -57,23 +66,26 @@ function PaymentMethods() {
   return <>
     <aside className="docs-note" aria-label="Google Pay and Click to Pay"><Icon name="info" /><div>
       <strong>Google Pay and Click to Pay</strong>
-      <p>Your welcome email confirms these are activated in the provisioned gateway. For Unified Checkout, check that they are selected. Availability also depends on the integration and customer’s device.</p>
+      <p>If your welcome email confirms activation, check that these methods are selected in your integration. Availability also depends on the customer’s device and the integration you use.</p>
     </div></aside>
     <div className="docs-details"><details>
       <summary>Apple Pay: verify your checkout domain<span aria-hidden="true">+</span></summary>
       <div className={styles.wallet}>
         <p>For a custom Unified Checkout website, the merchant and web team complete this together. For Shopify or WooCommerce, follow that integration’s wallet instructions.</p>
-        <ol>
-          <li><strong>Merchant:</strong> In Unified Checkout, choose <strong>Set Up</strong> under Apple Pay and download the domain verification file.</li>
-          <li><strong>Web team:</strong> Place it at <code>https://yourstore.com/.well-known/apple-developer-merchantid-domain-association</code> on the checkout domain. Confirm the file opens over HTTPS.</li>
-          <li><strong>Merchant:</strong> Return to Apple Pay setup, enter the merchant name and domain, and submit for verification. Repeat for each checkout domain.</li>
-        </ol>
-        <p>This public domain verification file is not the private .p12 encryption certificate or an API secret.</p>
+        <figure className="docs-diagram docs-workflow" aria-label="Apple Pay domain verification handoff">
+          <div className="docs-diagram-heading"><Icon name="link" /><span>Merchant and web team, three steps</span></div>
+          <ol>
+            <li><span className="docs-workflow-number" aria-hidden="true">1</span><div><span className="docs-diagram-owner">Merchant · Business Center</span><strong>Download the domain file</strong><p>In Unified Checkout, choose Set Up under Apple Pay and download the domain verification file.</p></div></li>
+            <li><span className="docs-workflow-number" aria-hidden="true">2</span><div><span className="docs-diagram-owner">Web team · Checkout domain</span><strong>Publish the file over HTTPS</strong><p>Place it at the exact address below and confirm it opens.</p><code>https://yourstore.com/.well-known/apple-developer-merchantid-domain-association</code></div></li>
+            <li><span className="docs-workflow-number" aria-hidden="true">3</span><div><span className="docs-diagram-owner">Merchant · Business Center</span><strong>Submit the domain for verification</strong><p>Return to Apple Pay setup, enter the merchant name and domain, and submit for verification. Repeat for each checkout domain.</p></div></li>
+          </ol>
+          <figcaption>This public domain verification file is not the private .p12 encryption certificate or an API secret.</figcaption>
+        </figure>
         <a className="docs-text-link" href="https://developer.cybersource.com/docs/cybs/en-us/unified-checkout/developer/all/rest/unified-checkout/uc-pay-methods-intro/uc-pay-methods-dig-wallets/uc-pay-methods-dig-wallets-applepay/uc-enable-digital-pay-applepay.html" rel="noreferrer">Cybersource Apple Pay instructions<Icon name="external" /></a>
       </div>
     </details></div>
     <p>Using Virtual Terminal only? Confirm access and approved payment types with the implementation team. Unified Checkout setup is not required for that path.</p>
-    <p>If a required feature is missing, ask the implementation team to confirm enablement and your user permissions.</p>
+    <p>If Unified Checkout or a required payment method is missing, ask the implementation team to confirm enablement and your user permissions before continuing.</p>
   </>;
 }
 
@@ -88,7 +100,11 @@ function BeforeLaunch() {
       <div><dt>Web team, for website checkout</dt><dd><ul>
         <li>The plugin or custom connection uses the correct account and environment.</li>
         <li>API secrets stay in protected server settings, outside browser code and logs.</li>
-        <li>Successful, declined and interrupted payments are tested in the sandbox. Test credentials and cards stay separate from production.</li>
+        <li>Successful, declined and interrupted payments are tested in the sandbox. Test credentials and cards stay separate from production. If sandbox access is unavailable, arrange testing with the implementation team before taking payments.</li>
+      </ul></dd></div>
+      <div><dt>Implementation team confirms</dt><dd><ul>
+        <li>The store’s account pairing, required access and payment features are correct.</li>
+        <li>The test plan and any separately authorized live check are agreed with the merchant and web team.</li>
       </ul></dd></div>
     </dl>
     <p>A browser redirect alone does not prove payment. Verify the result before fulfilling an order. If a result is uncertain, check the original attempt in Cybersource before trying another charge. Back Office reports may update later.</p>

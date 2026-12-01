@@ -141,7 +141,7 @@ export const shopifySetupSteps = [
     "id": "confirm-active",
     "title": "Confirm activation and payment settings",
     "text": "Return to Settings → Payments and look for Active beside Cybersource.",
-    "note": "Next, verify a small live order in both accounts.",
+    "note": "Next, agree a small live payment check with Trolleys and verify it in both accounts.",
     "file": "active.webp",
     "width": 883,
     "height": 657,
@@ -155,7 +155,7 @@ export const shopifySetupSteps = [
   {
     "id": "verify-integration",
     "title": "Verify the integration",
-    "text": "Before taking customer orders, run one small live order. This is a real payment and fees may apply.",
+    "text": "Agree this live payment check with Trolleys before taking customer orders, including the amount, currency and refund or reversal. This is a real payment and fees may apply.",
     "ordered": true,
     "actions": [
       "Open your storefront, add an item to the cart and proceed to checkout.",
@@ -164,7 +164,7 @@ export const shopifySetupSteps = [
       "In Business Center, go to Transaction Management → Transactions. Find the matching amount and currency, then open the transaction’s Request ID to see its details. The merchant reference number must match Shopify’s payment ID.",
       "Refund the full captured amount in Shopify to the original card and check Business Center. If the payment has not settled, it may be voided instead. For an authorization only, cancel the order and confirm its reversal in both accounts."
     ],
-    "note": "If a payment or reversal is missing from either account, or the amount is wrong, contact Trolleys support before taking customer orders.",
+    "note": "If checkout stalls or the result is unclear, check the original order and gateway record before paying again. If records disagree, contact Trolleys support before taking customer orders.",
     "artwork": "integration-verification"
   }
 ] as const;

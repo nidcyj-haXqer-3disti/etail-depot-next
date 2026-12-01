@@ -1,11 +1,11 @@
 /** Public information pages only. Etail APIs and developer products are not available. */
 export const DEVELOPER_PAGES = [
   {slug:"getting-started",label:"Getting started",href:"/developers/getting-started"},
-  {slug:"api-reference",label:"API reference",href:"/developers/api-reference"},
+  {slug:"api-reference",label:"Checkout integration",href:"/developers/api-reference"},
   {slug:"sdks",label:"SDKs",href:"/developers/sdks"},
-  {slug:"webhooks",label:"Webhooks",href:"/developers/webhooks"},
+  {slug:"webhooks",label:"Payment notifications",href:"/developers/webhooks"},
   {slug:"testing",label:"Testing",href:"/developers/testing"},
-  {slug:"developer-tools",label:"Developer tools",href:"/developers/developer-tools"},
+  {slug:"developer-tools",label:"Tools",href:"/developers/developer-tools"},
   {slug:"changelog",label:"Changelog",href:"/developers/changelog"},
   {slug:"api-status",label:"API status",href:"/developers/api-status"},
 ] as const;

@@ -22,12 +22,30 @@ function ReplacementValue({ set, code }: { set: IsoCodeSet; code: IsoCode }) {
 }
 function SourceDetails({ set, code }: Props) {
   const refs = code?.source_refs ?? set?.source_refs;
-  return <aside className="sr-reference" id="reference-source" aria-label="Source and code identity"><h2>Reference details</h2><dl>
-    {code && <><dt>Code</dt><dd><code>{code.code}</code></dd><dt>Published name</dt><dd><code>{code.source_name}</code></dd><dt>Source status</dt><dd>{code.source_status}</dd>{code.replaced_by && set && <><dt>Source replacement</dt><dd><ReplacementValue set={set} code={code} /></dd></>}</>}
-    {set && <><dt>Exact code set</dt><dd><code>{set.collection_id}</code></dd></>}
-    <dt>Source release</dt><dd>{ISO20022_RELEASE}</dd><dt>Workbook publication</dt><dd>28 August 2026</dd>
-    {code && <><dt>Source created</dt><dd>{sourceDate(code.created)}</dd><dt>Source last updated</dt><dd>{sourceDate(code.last_updated)}</dd></>}
-  </dl><div className="sr-source"><SourceLink>ISO 20022 external code sets</SourceLink><p>Published definitions: ISO 20022 Financial Repository. Independent reference by Etail Depot.</p><p>Workbook: <code>{ISO20022_WORKBOOK}</code></p>{refs?.filter(ref => ref.source_id.endsWith("xlsx")).map(ref => <p key={ref.locator}>Source location: <code>{ref.locator}</code></p>)}<p>Source dates describe the record and release. They do not establish when a payment system adopted the code.</p></div></aside>;
+  const historical = set?.obsolete.filter(item => !code || item.code === code.code) ?? [];
+  return <aside className="sr-reference" id="reference-source" aria-label="Source and code identity">
+    <h2>Reference details</h2>
+    <dl>
+      {code && <><dt>Code</dt><dd><code>{code.code}</code></dd><dt>Published name</dt><dd><code>{code.source_name}</code></dd><dt>Source status</dt><dd>{code.source_status}</dd>{code.replaced_by && set && <><dt>Source replacement</dt><dd><ReplacementValue set={set} code={code} /></dd></>}</>}
+      {set && <><dt>Exact code set</dt><dd><code>{set.collection_id}</code></dd></>}
+      <dt>Source release</dt><dd>{ISO20022_RELEASE}</dd>
+    </dl>
+    <div className="sr-source">
+      <SourceLink>ISO 20022 external code sets</SourceLink>
+      <p>Published definitions: ISO 20022 Financial Repository. Independent reference by Etail Depot.</p>
+      <details className="sr-source-details">
+        <summary>Source details</summary>
+        <dl>
+          <dt>Workbook publication</dt><dd>28 August 2026</dd>
+          {code && <><dt>Source created</dt><dd>{sourceDate(code.created)}</dd><dt>Source last updated</dt><dd>{sourceDate(code.last_updated)}</dd></>}
+        </dl>
+        <p>Source dates do not indicate adoption by banks or payment providers.</p>
+        <p>Workbook: <code>{ISO20022_WORKBOOK}</code></p>
+        {refs?.filter(ref => ref.source_id.endsWith("xlsx")).map(ref => <p key={ref.locator}>Source location: <code>{ref.locator}</code></p>)}
+        {historical.map(item => <p key={item.locator}>Historical source location for <code>{item.code}</code>: <code>{item.locator}</code></p>)}
+      </details>
+    </div>
+  </aside>;
 }
 function Library() {
   const letters = [...new Set(ISO20022_SETS.map(set => set.title[0].toUpperCase()))];
@@ -43,7 +61,7 @@ function MessageReferences({ set }: { set: IsoCodeSet }) {
 function History({ set, code }: { set: IsoCodeSet; code?: IsoCode }) {
   const obsolete = set.obsolete.filter(item => !code || item.code === code.code);
   if (!obsolete.length) return null;
-  return <section id="source-history"><h2>Historical source entries</h2><p>{code ? "The workbook also contains an obsolete entry with this code. Its name differs from the registered definition above." : "These workbook entries are marked Obsolete. They are excluded from the registered code list above."}</p><ul className="iso-history">{obsolete.map(item => <li key={item.locator}><code>{item.code}</code><span>{sourceName(item.source_name)}<small>Obsolete source entry · {item.locator}</small></span></li>)}</ul><p className="sr-note">An obsolete entry does not make a separate registered entry with the same code obsolete. Use the name, status and release together.</p></section>;
+  return <section id="source-history"><h2>Historical source entries</h2><p>{code ? "The workbook also contains an obsolete entry with this code. Its name differs from the registered definition above." : "These workbook entries are marked Obsolete. They are excluded from the registered code list above."}</p><ul className="iso-history">{obsolete.map(item => <li key={item.locator}><code>{item.code}</code><span>{sourceName(item.source_name)}<small>Obsolete source entry</small></span></li>)}</ul><p className="sr-note">An obsolete entry does not make a separate registered entry with the same code obsolete. Use the name, status and release together.</p></section>;
 }
 function SetPage({ set }: { set: IsoCodeSet }) {
   const letters = [...new Set(set.codes.map(code => code.code[0]))];

@@ -1,11 +1,11 @@
 import { servicePageMetadata,canonicalOrigin,publicPageModified } from "@/shared/seo/metadata";
 import { DEVELOPER_PAGES,type DeveloperSlug } from "@/shared/site/developer-paths";
 const descriptions = {
-  "getting-started": "After merchant approval, access the Back Office Operations Portal and Cybersource, choose your store integration and prepare checkout for testing.",
-  "api-reference": "Connect a custom website to Cybersource Unified Checkout with secure server sessions, hosted payment fields, verified results and payment operations.",
-  "webhooks": "Set up Cybersource Unified Checkout notifications, verify encrypted deliveries and handle repeated, delayed or missing payment results.",
-  "developer-tools": "Find official Cybersource SDKs, sandbox tools and transaction references, and use the right merchant portal for account support.",
-  "testing": "Test Cybersource checkout, payment results, digital wallets and recovery in the sandbox, then prepare authorized live checks and support.",
+  "getting-started": "Connect your approved Trolleys merchant account to Shopify, WooCommerce or a custom website. Match your accounts, open the right portals and prepare for testing.",
+  "api-reference": "Build a custom Cybersource checkout for your Trolleys merchant account: sessions, hosted fields, verified order results, notifications and payment recovery.",
+  "webhooks": "Connect Cybersource payment notifications with your implementation team. Verify deliveries, save receipts and recover missing results without duplicate order actions.",
+  "developer-tools": "Find Cybersource SDKs and test tools, troubleshoot checkout and payment notifications, and prepare a useful Trolleys integration support request.",
+  "testing": "Test Cybersource checkout outcomes, wallets and recovery. Record the evidence, verify the approved live connection and prepare your team for launch.",
   "sdks": "Etail SDKs, installation instructions and code examples will be available here.",
   "changelog": "Updates to Etail APIs and developer tools will be published here.",
   "api-status": "Availability and incident updates will appear here when Etail API services launch."

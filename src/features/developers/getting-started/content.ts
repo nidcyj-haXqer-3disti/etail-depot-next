@@ -9,60 +9,65 @@ export const merchantPortals = {
 } as const;
 
 export const accountDetails = [
-  { title: "Store name or DBA", text: "The trading name for this store. Match it to the website you are connecting." },
+  { title: "Store name or DBA", text: "The trading name and website domain for the approved store you are connecting." },
   { title: "Merchant ID (MID)", text: "The processing account assigned to this store. Another DBA may have a different MID under the same company." },
   { title: "Organization ID + User ID", text: "The Cybersource sign in details paired with that store in your welcome email. Your User ID may be labeled User Name." },
-  { title: "API credentials", text: "Created separately in the correct gateway account when your integration needs them. A portal password is not an API key." },
+  { title: "Test or live environment", text: "Confirm which environment each gateway account and set of credentials belongs to. Confirm sandbox access separately from live approval." },
+  { title: "API credentials", text: "Follow your chosen app, plugin or custom integration guide before creating keys or certificates. A portal password is not an API key." },
 ] as const;
 
 export const connectionOptions = [
-  { title: "Shopify", owner: "Merchant", text: "Connect the approved payment app to your store.", label: "Shopify integration", href: "/resources/shopify-gateway-integration", icon: "business" },
-  { title: "WooCommerce", owner: "Merchant or web team", text: "Install and configure the payment plugin for your store.", label: "WooCommerce integration", href: "/resources/woocommerce-gateway-integration", icon: "box" },
-  { title: "Custom website", owner: "Developer", text: "Connect Cybersource Unified Checkout. Your website needs a secure server to create checkout sessions and verify payment results.", label: "Custom website API reference", href: "/developers/api-reference", icon: "link" },
-  { title: "Manual payment", owner: "Authorized merchant user", text: "Use Virtual Terminal in the store’s Business Center if it is enabled for your account. No website integration is needed.", label: "Open Business Center", href: merchantPortals.gateway, icon: "card" },
+  { title: "Shopify", owner: "Merchant", text: "Use the approved payment app. The store owner connects the account and activates the provider.", label: "Shopify integration", href: "/resources/shopify-gateway-integration" },
+  { title: "WooCommerce", owner: "Merchant or web team", text: "Follow the guide for the documented plugin. Check your hosting and plugin requirements first.", label: "WooCommerce integration", href: "/resources/woocommerce-gateway-integration" },
+  { title: "Custom website", owner: "Developer", text: "Connect Cybersource Unified Checkout. Your website needs a secure server to create checkout sessions and verify payment results.", label: "Checkout integration", href: "/developers/api-reference" },
 ] as const;
 
 export const gettingStartedArticle: DocArticle = {
-  introduction: "Your merchant account is approved. Use your welcome email to open the right accounts, connect your store and prepare to accept payments.",
+  introduction: "Set up checkout for your approved Trolleys merchant account. Choose your website, check your account details and prepare your team for testing.",
   prerequisites: [],
   sections: [
     {
+      id: "checkout",
+      title: "1. Choose your website",
+      paragraphs: ["Choose one path. Check the account and portal details below before following its integration guide."],
+      outcome: "You know which guide applies and who will connect your website.",
+      aliases: ["checkout-setup", "checkout-specifications", "checkout-flow", "server-setup"],
+    },
+    {
       id: "integration-access",
-      title: "1. Check your account details",
-      paragraphs: ["Start with the welcome email from the Etail Depot Merchant Implementation Team. Keep the store name, MID and gateway login details together."],
+      title: "2. Match the store and accounts",
+      paragraphs: ["Start with the welcome email from the Etail Depot Merchant Implementation Team. Keep the website, store name, MID and gateway login details together. If the pairing is missing or unclear, ask the implementation team to confirm it."],
+      outcome: "The website, DBA, processing MID, gateway account and environment are confirmed for the same store.",
       aliases: ["developer-integration", "integration-access-specifications", "account-mapping", "related-guides", "topics", "merchant-operations", "getting-started", "payment-requests", "payment-records", "refunds-and-disputes", "payouts", "webhooks", "testing-and-launch"],
     },
     {
       id: "portal-access",
-      title: "2. Open both portals",
+      title: "3. Open the right portals",
       paragraphs: ["You will use one portal to follow your merchant accounts and another to manage each store’s payment gateway."],
+      outcome: "Both portals show the expected account. Resolve missing access with the implementation team before continuing.",
       aliases: ["connection-map", "verify-access"],
-    },
-    {
-      id: "checkout",
-      title: "3. Choose your connection",
-      paragraphs: ["Follow the option that matches how you take payments. Shopify and WooCommerce have their own setup guides."],
-      aliases: ["checkout-setup", "checkout-specifications", "checkout-flow", "server-setup"],
     },
     {
       id: "payment-methods",
       title: "4. Confirm your payment methods",
       paragraphs: ["Check the methods enabled for your chosen connection. For custom websites, open Payment Configuration → Unified Checkout in the correct store’s Business Center."],
+      outcome: "Your chosen integration has its approved payment methods and any required domain verification ready for testing.",
       aliases: ["customer-interface"],
     },
     {
       id: "complete-payment",
-      title: "5. Prepare for your first payment",
+      title: "5. Agree the testing and launch handoff",
       paragraphs: ["Account approval comes before connection testing. Confirm your payment setup is ready before taking customer payments."],
+      outcome: "Your team has an agreed test plan, clear owners and a separate decision on live launch readiness.",
       aliases: ["implementation-handoff", "credentials", "completion-policy", "checkout-recovery", "checkout-validation"],
     },
   ],
 };
 
 export const gettingStartedContents = [
-  { id: "integration-access", title: "Account details" },
+  { id: "checkout", title: "Choose your website" },
+  { id: "integration-access", title: "Match your accounts" },
   { id: "portal-access", title: "Portal access" },
-  { id: "checkout", title: "Your connection" },
   { id: "payment-methods", title: "Payment methods" },
   { id: "complete-payment", title: "Before launch" },
 ];

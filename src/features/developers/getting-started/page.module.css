@@ -9,12 +9,11 @@
 .portal dt { margin-bottom:4px;font-size:13px;font-weight:600;line-height:1.6; }
 .portal dd { margin:0; }
 .portal > a { margin-top:auto; }
-ul.connections > li:not(:last-child)::before { display:none; }
-.connections > li > span svg { width:18px;height:18px; }
 .wallet { padding-bottom:20px;color:var(--docs-muted);font-size:15px;line-height:1.8; }
-.wallet ol { padding-left:22px; }
-.wallet li { margin-bottom:14px; }
 .wallet code { display:block;margin-top:10px;padding:12px;background:var(--docs-tint);font-size:12px;overflow-wrap:anywhere; }
 .handoff ul { margin:0;padding-left:18px; }
 .handoff li + li { margin-top:10px; }
 @media(max-width:680px){.portals{grid-template-columns:minmax(0,1fr)}.portal{padding:22px}.portal h3{font-size:20px}.portal p,.portal dd{font-size:15px}}
+
+.connections strong { display:block;font-size:18px;font-weight:500; }
+.connections p { margin:0; }

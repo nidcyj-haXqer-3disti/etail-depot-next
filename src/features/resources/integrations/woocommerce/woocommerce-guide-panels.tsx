@@ -3,7 +3,7 @@ import { Icon } from "../../../../shared/ui/icon";
 import styles from "../../components/integration-guide.module.css";
 const destinations = {
   wordpress: { icon: "layers", name: "WordPress admin", url: "https://wordpress.com/log-in", display: "wordpress.com/log-in" },
-  cybersource: { icon: "shield", name: "Cybersource Business Center", url: "https://ubc.cybersource.com/ebc2/", display: "ubc.cybersource.com" },
+  cybersource: { icon: "shield", name: "Cybersource Business Center", url: "https://ebc2.cybersource.com/ebc2/", display: "ebc2.cybersource.com" },
   hosting: { icon: "box", name: "WordPress.com file access", url: "https://my.wordpress.com/sites", display: "my.wordpress.com/sites" },
   storefront: { icon: "card", name: "Your online store", url: "https://wordpress.com/sites", display: "wordpress.com/sites" },
 };
