@@ -2,6 +2,10 @@
 
 Updated 3 December 2026. This is the public contributor summary. Supplied documents, research, captures and detailed verification receipts remain in the ignored private workspace. Git history preserves earlier status records.
 
+## Hosted check time limit correction, 3 December 2026
+
+PR #82 reached the existing 60-minute GitHub job limit after the full website suite passed. The log confirms 1,984 accessibility cases and a clean dependency audit, followed by successful production SEO assertions; cancellation interrupted the SEO command before the packaging steps could run. That run is incomplete and is not release approval. The workflow time limit is raised to 90 minutes while preserving every check, pinned action, permission and runtime. The four local release gates and upstream checks are being rerun for the corrected candidate. Website content, design, pricing and indexing policy are unchanged. No merge or deployment has occurred.
+
 ## Authorized publication, 3 December 2026
 
 The operator requested push and deployment of the reviewed candidate. Publish through the protected-main pull request workflow and the existing manual Netlify Git build. Preserve the 215 new Blog indexing holds and all account/runtime boundaries. The four required local release checks passed against the unchanged website source. Upstream CI, merge, deployment identity and hosted verification are pending; detailed delivery receipts remain private.

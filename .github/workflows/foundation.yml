@@ -17,9 +17,9 @@ concurrency:
 jobs:
   public-website:
     runs-on: ubuntu-24.04
-    # The expanded page inventory needs about 50 minutes on the hosted runner.
-    # Keep every release check; allow time for browser installation and the full accessibility suite.
-    timeout-minutes: 60
+    # The full website and SEO checks reached the previous 60-minute runner limit.
+    # Keep every check and allow time for packaging after the expanded accessibility suite.
+    timeout-minutes: 90
     env:
       CI: "true"
       APP_ENV: test
