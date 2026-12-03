@@ -12,6 +12,12 @@ Six server-rendered guide links cover setup, integration, payment Help and platf
 
 The completed `/agents` page is included in the public route inventory. Current page counts are recorded in `CURRENT_WORK_CONTEXT.md` and `tools/reference-release.json`. The route registries and the current indexing candidate below own search eligibility. The exact production guard and preview noindex/empty sitemap remain unchanged. Publication requires separate authorization.
 
+## Prepared search scope, 3 December 2026
+
+The local candidate adds 215 individually reviewed Blog articles to the explicit search allowlist. It contains 607 eligible articles, the Blog collection and 4,345 eligible sitemap URLs in total. The website still has 4,361 content pages. Twelve legal and policy pages, three Developers placeholders and the unfinished No code checkout experience retain their exclusions. Future articles remain excluded until reviewed and explicitly added. The four existing editorial notes remain separate from eligibility. Relevant article links connect the broad explanations to detailed checkout, switching and additional-account questions without changing the shared design or adding categories.
+
+The exact production guard, preview noindex and empty preview sitemap are unchanged. This is local preparation; it does not describe the deployed search policy or establish that Google has indexed these URLs. Publication is a separate action.
+
 ## Approved search scope, 1 December 2026
 
 The approved search scope contains 4,130 eligible sitemap URLs. The explicit Blog allowlist admits the 392 reviewed articles plus the collection. The December 1 decision released the 361 Blog indexing holds present at that stage. Later article additions remain excluded until separately reviewed. Four unresolved factual-review concerns are retained separately in `BLOG_EDITORIAL_REVIEW_NOTES`; they do not block indexing or establish factual approval. Five maintained Developers pages remain eligible. Twelve legal and policy pages, three Developers placeholders and the unfinished No code checkout experience also remain excluded. Future Blog and Developers additions stay excluded until reviewed. Article wording, pricing, dates and reference permissions are unchanged by this indexing correction.

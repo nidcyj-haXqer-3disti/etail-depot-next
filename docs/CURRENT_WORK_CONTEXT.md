@@ -1,6 +1,20 @@
 # Current work context
 
+## Authorized search publication, 4 December 2026
+
+The operator requested Step 5 of the marketing plan: publish the reviewed indexing correction through the protected pull request and manual Netlify Git build process. This candidate admits 215 reviewed Blog articles, bringing the eligible Blog inventory to 607 articles and the sitemap to 4,345 URLs. Sixteen deliberate exclusions remain. Eight contextual article links are included; design, pricing, article dates, legal records and reference permissions remain unchanged. Private marketing plans and measurement records are excluded from publication.
+
+Independent diff review found no blocking issues. The four required release checks passed during preparation against this website source. Fresh release checks, upstream CI, protected merge, deployment identity and hosted verification will be recorded in the private delivery receipt; they are not claimed complete here. This authorization does not request a Google indexing submission or sitemap resubmission.
+
 Updated 3 December 2026. This is the public contributor summary. Supplied documents, research, captures and detailed verification receipts remain in the ignored private workspace. Git history preserves earlier status records.
+
+## Local Blog search eligibility review, 3 December 2026
+
+The operator approved reviewing the 215 new Blog search holds and preparing completed articles for discovery. Individual review covers each complete article, its supported claims, distinct reader need and useful next steps. These reviewed routes join the 392 previously eligible articles in the explicit allowlist. The local candidate contains 607 eligible Blog articles, 655 core pages, 4,361 content pages and 4,345 eligible sitemap URLs. The remaining sixteen exclusions cover legal and policy pages, three Developers placeholders and the unverified No code checkout experience. Future additions still require an explicit search decision.
+
+Eight contextual links in seven articles connect existing explanations to relevant checkout compatibility, recovery, account funding and related details. No new articles, categories, artwork, prices or services are added. The sixteen supplied human articles, article dates, four existing editorial notes, reference permissions, legacy redirects and production/preview guards remain intact. Detailed per-article decisions, source checks, overlap comparisons and the prioritized search measurement queue remain private.
+
+The four required release commands and their results are recorded in the private review receipt. No push, merge, deployment, sitemap submission or indexing request is authorized or performed in this review. Search eligibility is distinct from Google's crawl, canonical choice, ranking and customer traffic.
 
 ## Saved-section test setup correction, 3 December 2026
 

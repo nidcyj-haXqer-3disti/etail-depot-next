@@ -16,9 +16,9 @@ describe("industry use cases share the Software platforms page", () => {
     try {
       expect(localPreviewPageSources.every(page => page.startsWith("legal/"))).toBe(true);
       expect(localReviewHtmlFiles).toHaveLength(4361);
-      expect(INDEXABLE_PUBLIC_PATHS).toHaveLength(4130);
+      expect(INDEXABLE_PUBLIC_PATHS).toHaveLength(4345);
       const sitemap = publicSitemap();
-      expect(sitemap).toHaveLength(4130);
+      expect(sitemap).toHaveLength(4345);
       expect(sitemap.filter(item => item.url.includes("#"))).toEqual([]);
       expect(sitemap.filter(item => item.url.includes("/use-cases/"))).toHaveLength(5);
       expect(sitemap.find(item => item.url === `${canonicalOrigin}/use-cases/software-platforms`)?.lastModified).toBe("2026-12-02");
