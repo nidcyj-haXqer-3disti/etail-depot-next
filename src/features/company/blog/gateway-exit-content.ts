@@ -8,7 +8,7 @@ export const gatewayExitArticle: BlogArticle = {
   "searchTitle": "Does canceling processing also cancel the gateway?",
   "relatedPaths": [
     "/company/blog/merchant-account-costs-inactive-months",
-    "/company/blog/payment-processor-switching-break-even"
+    "/company/blog/switch-payment-processors"
   ],
   "author": {
     "name": "Etail Depot",

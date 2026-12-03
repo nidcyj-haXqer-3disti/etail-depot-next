@@ -37,7 +37,7 @@ export function AttentionArt({ kind }: { kind: "business" | "platform" | "provid
   const labels = {
     business: "Business review begins with what you sell, how customers pay and when you deliver. Account options follow review, not automatic approval.",
     platform: "Commerce, freight, travel and legal software connect their business records to merchant account setup, checkout and reporting. Access and account structure depend on the approved integration.",
-    provider: "A previous provider’s account decision is separate from Trolleys’ new business review. Existing payments and obligations remain with the previous provider. New payments require account approval and setup.",
+    provider: "Plan a move from your current provider to Trolleys. Review account terms, checkout setup and support. Existing payments and obligations remain with the previous provider. New payments require approval and a verified checkout.",
   };
   return <figure className={`${styles.art} ${styles[kind]}`} data-attention-art={kind} role="img" aria-label={labels[kind]}>
     <div className={styles.decor} aria-hidden="true"><div className={styles.orbit} /></div>
@@ -56,8 +56,8 @@ export function AttentionArt({ kind }: { kind: "business" | "platform" | "provid
       <div className={styles.platformReview} data-art-record><Mark /><small>Trolleys</small><strong>Merchant<br />services</strong><p>Account setup<br />Checkout<br />Reporting</p></div>
     </div>}
     {kind === "provider" && <div className={styles.scene} aria-hidden="true">
-      <div className={styles.previous} data-art-record><span className={styles.caption}>Previous provider</span><strong>Account decision</strong><p>Existing payments<br />and obligations remain.</p></div>
-      <div className={styles.next} data-art-record><Mark /><span className={styles.caption}>Your next step</span><strong>A new<br />business review.</strong><div>Business activity</div><div>Payment history</div><div>Account requirements</div></div>
+      <div className={styles.previous} data-art-record><span className={styles.caption}>Current provider</span><strong>Existing payments</strong><p>Refunds, disputes<br />and open obligations.</p></div>
+      <div className={styles.next} data-art-record><Mark /><span className={styles.caption}>Your next step</span><strong>Review<br />the fit.</strong><div>Account terms</div><div>Checkout setup</div><div>Support and launch</div></div>
       <div className={styles.legend}>New payments begin after approval and setup.</div>
     </div>}
   </figure>;

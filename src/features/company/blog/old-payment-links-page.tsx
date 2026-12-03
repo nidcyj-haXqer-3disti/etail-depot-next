@@ -18,7 +18,7 @@ export function OldPaymentLinksPage() {
       <h2 id="preserve-one-payment-title">Give the invoice one payment outcome</h2>
     <p>Before issuing a replacement request, verify the original payment status. A customer may have paid while the team was preparing the change. Match the invoice and account reference, including pending results, so the new link does not become a second request for money already collected.</p>
     <p>Explain a replacement through the business’s normal trusted channel. Preserve the invoice number, seller and amount unless there is a legitimate, separately explained change. Staff should be able to confirm the request without asking the customer to send card details by email.</p>
-    <p>For Trolleys merchants, link availability and the handling of earlier payments depend on the approved service. <Link href="/company/legal/merchant-services#termination" prefetch={false}>Ending an account</Link> does not transfer links, credentials or outstanding obligations to a new provider. Establish the transition before withdrawing the old service.</p>
+    <p>For Trolleys merchants, link availability and the handling of earlier payments depend on the approved service. <Link href="/company/legal/merchant-services#termination" prefetch={false}>Ending an account</Link> does not transfer links, credentials or outstanding obligations to a new provider. Establish <Link href="/use-cases/switch-merchant-services#service-section-3" prefetch={false}>the transition</Link> before withdrawing the old service.</p>
     <p>The switch is complete for a customer only when the payment request they hold still leads somewhere sensible. Their inbox does not know your website has moved.</p>
     </section>
   </BlogArticlePage>;

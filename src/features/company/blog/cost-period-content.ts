@@ -8,7 +8,7 @@ export const costPeriodArticle: BlogArticle = {
   "searchTitle": "Which months should you use to compare processing costs?",
   "relatedPaths": [
     "/company/blog/merchant-discount-rate",
-    "/company/blog/fixed-vs-variable-expenses"
+    "/company/blog/payment-processor-switching-break-even"
   ],
   "author": {
     "name": "Etail Depot",

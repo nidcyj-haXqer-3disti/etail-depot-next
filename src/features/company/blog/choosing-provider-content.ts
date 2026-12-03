@@ -7,7 +7,7 @@ export const choosingProviderArticle: BlogArticle = {
   description: "Choose a merchant services provider by checking how its offer fits your business, checkout and daily operations. Compare the full cost, funding terms and support before deciding. A low headline rate cannot resolve an unsupported integration or unclear account conditions.",
   summary: "Compare merchant services providers on total costs, funding terms and the work your team will do after a sale.",
   searchTitle: "How to choose a merchant services provider",
-  relatedPaths: ["/company/blog/merchant-accounts-and-acquiring", "/company/blog/stripe-alternatives"],
+  relatedPaths: ["/company/blog/stripe-alternatives", "/company/blog/switch-payment-processors"],
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [
     { id: "business-needs", title: "Start with how your business works" },

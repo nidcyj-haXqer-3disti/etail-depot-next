@@ -8,7 +8,7 @@ export const ratePerOrderArticle: BlogArticle = {
   "searchTitle": "Lower processing rates and higher cost per order",
   "relatedPaths": [
     "/company/blog/interchange-plus-vs-flat-rate-pricing",
-    "/company/blog/contribution-margin"
+    "/company/blog/payment-processor-switching-break-even"
   ],
   "author": {
     "name": "Etail Depot",

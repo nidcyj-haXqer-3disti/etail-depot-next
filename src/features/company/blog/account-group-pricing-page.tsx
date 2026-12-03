@@ -10,7 +10,7 @@ export function AccountGroupPricingPage() {
     <section id="define-the-group" aria-labelledby="define-the-group-title">
       <h2 id="define-the-group-title">The account list is part of the offer</h2>
     <p>A group-level arrangement needs to identify which accounts count toward the threshold and which receive the resulting price. Those need not be identical questions. It also needs to establish whether new locations join automatically, require a review or begin on separate terms.</p>
-    <p>Legal company names, DBAs and merchant identifiers serve different purposes. A new DBA under an existing company may involve an additional merchant account. A common dashboard does not, on its own, combine the accounts’ contractual pricing. The records must connect the negotiated offer to the accounts that will actually be billed.</p>
+    <p>Legal company names, DBAs and merchant identifiers serve different purposes. A <Link href="/resources/merchant-account-setup#additional-mid" prefetch={false}>new DBA under an existing company</Link> may involve an additional merchant account. A common dashboard does not, on its own, combine the accounts’ contractual pricing. The records must connect the negotiated offer to the accounts that will actually be billed.</p>
     <p>Trolleys’ <Link href="/company/legal/merchant-services#service-order" prefetch={false}>Merchant Service Order</Link> identifies the business and account, while accepted billing variations identify the provision and effective date they change. A group conversation needs that same precision in the account-level record.</p>
     </section>
 

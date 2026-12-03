@@ -39,7 +39,7 @@ export function HighRiskAccountsPage() {
       <h2 id="read-the-difficult-month-title">Read the terms for a difficult month</h2>
       <p>A normal month is the easy test. Try the same offer against a delayed shipment, a cluster of cancellations or a seasonal sales spike. Would the business still have enough available cash for fulfillment and refunds if the applicable restrictions took effect?</p>
       <p>Find the provisions that govern changes to reserves, processing limits and payouts. Ask who makes the decision, what notice or review is available and what information you can provide. A verbal assurance that a hold is temporary does not answer how release is assessed.</p>
-      <p>Read the exit provisions too. Stopping new processing does not make earlier sales disappear. Refunds, disputes and other accepted obligations may remain. Establish how final accounting, any continuing reserve and funds eligible for release will be handled.</p>
+      <p>Read the exit provisions too. Stopping new processing does not make earlier sales disappear. <Link href="/use-cases/switch-merchant-services#service-section-3" prefetch={false}>Refunds, disputes and other accepted obligations</Link> may remain. Establish how final accounting, any continuing reserve and funds eligible for release will be handled.</p>
       <p>Keep the quote, fee schedule and accepted agreement together. If a promise matters to whether the business can operate, identify where it appears in the documents that govern the account. Have unclear guarantees or security obligations explained before agreeing to them.</p>
     </section>
 

@@ -10,7 +10,7 @@ export function FlowAccountabilityPage() {
 
     <section id="label-the-relationship" aria-labelledby="label-the-relationship-title">
       <h2 id="label-the-relationship-title">Label the business relationship before the software.</h2>
-    <p>Identify the buyer and the actual seller. Name the legal business applying for the merchant account and explain how any platform, supplier or additional DBA relates to it. Then identify the account intended to receive the payment activity and the receiving bank arrangement, subject to provider approval.</p>
+    <p>Identify the buyer and the actual seller. Name the legal business applying for the merchant account and explain how any platform, supplier or <Link href="/resources/merchant-account-setup#additional-mid" prefetch={false}>additional DBA</Link> relates to it. Then identify the account intended to receive the payment activity and the receiving bank arrangement, subject to provider approval.</p>
     <p>A platform receiving a payment notification does not mean it receives the customer’s funds. If the same arrow means both “sends a notification” and “receives funds,” the picture can suggest authority the platform does not have. Label the arrows as carefully as the businesses, and distinguish a shared view of merchants from any arrangement to hold their funds.</p>
     <p>Mark proposed arrangements as proposed. Where a provider determines the processing or settlement route, confirm that route rather than drawing the one the software team would prefer.</p>
     </section>

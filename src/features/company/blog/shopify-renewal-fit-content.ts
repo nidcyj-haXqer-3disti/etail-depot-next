@@ -27,6 +27,10 @@ export const shopifyRenewalFitArticle: BlogArticle = {
   ],
   "sources": [
     {
+      "label": "Cybersource: Shopify app subscription support",
+      "href": "https://support.visaacceptance.com/knowledgebase/Knowledgearticle/?code=KA-04247"
+    },
+    {
       "label": "Shopify: Supported subscription gateways and conditions",
       "href": "https://help.shopify.com/en/manual/products/purchase-options/subscriptions/considerations"
     },

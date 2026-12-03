@@ -43,6 +43,7 @@ export function EventPaymentsPage() {
         <li><strong>Escalation.</strong> Give staff one route for payment uncertainty and another for admission problems. Assign someone to check unresolved transactions after a connection returns.</li>
         <li><strong>Cancellation.</strong> Publish the relevant event cancellation and refund terms, consistent with applicable requirements. Plan the funds, records and staff capacity needed to apply them.</li>
       </ul>
+      <p>For a canceled event, identify the complete set of affected orders and what has already been refunded before sending a batch. Eventbrite requires refunds of all orders for a canceled event, including its Ticketing Fees, and tells organizers to confirm their attendee emails were sent before refunding. Those are its platform rules, not a universal promise about another provider’s fees. Your team still needs a monitored reply address, a clear message about the outcome and a record of each refund result. Keep failed or unresolved cases assigned after the main run finishes. An event marked canceled and a batch marked complete do not, by themselves, prove that every buyer received the correct remedy.</p>
       <p>Test what a refund does to admission. Eventbrite distinguishes a fully refunded ticket, which becomes invalid, from a partially refunded ticket, which remains valid. Your platform may handle this differently; verify the payment result and ticket status separately.</p>
     </section>
     <section id="closeout" aria-labelledby="closeout-title">

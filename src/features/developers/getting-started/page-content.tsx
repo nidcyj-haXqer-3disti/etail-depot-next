@@ -91,6 +91,8 @@ function PaymentMethods() {
 
 function BeforeLaunch() {
   return <>
+    <p>Use the confirmed store and gateway details to complete your chosen integration, then work through the checklist below.</p>
+    <Link prefetch={false} className="docs-text-link" href="#checkout">Return to your setup guide<Icon name="arrow" /></Link>
     <dl className={`docs-facts ${styles.handoff}`}>
       <div><dt>Merchant confirms</dt><dd><ul>
         <li>The store, DBA, MID and gateway account match.</li>
@@ -104,7 +106,7 @@ function BeforeLaunch() {
       </ul></dd></div>
       <div><dt>Implementation team confirms</dt><dd><ul>
         <li>The store’s account pairing, required access and payment features are correct.</li>
-        <li>The test plan and any separately authorized live check are agreed with the merchant and web team.</li>
+        <li>The test plan, any separately authorized live check and the final launch decision are agreed with the merchant and web team.</li>
       </ul></dd></div>
     </dl>
     <p>A browser redirect alone does not prove payment. Verify the result before fulfilling an order. If a result is uncertain, check the original attempt in Cybersource before trying another charge. Back Office reports may update later.</p>

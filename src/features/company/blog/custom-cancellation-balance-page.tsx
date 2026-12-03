@@ -1,0 +1,39 @@
+import Link from "next/link";
+import { BlogArticlePage } from "./article-page";
+import { customCancellationBalanceArticle } from "./custom-cancellation-balance-content";
+
+export function CustomCancellationBalancePage() {
+  return <BlogArticlePage article={customCancellationBalanceArticle}>
+    <p>The proof was approved on Monday. On Wednesday, the customer says they no longer need the order. The workshop has already cut the material. Support sees a cancellation request; production sees work that cannot simply be put back on the shelf.</p>
+    <p>Both are real. Neither, on its own, tells the business how much money to return.</p>
+    <p>Custom work makes a cancellation personal. Someone spent time making something for this buyer. But the useful conversation is still about the actual agreement, the stage reached and the amount that can properly be charged or retained. “We already started” leaves all three unanswered.</p>
+
+    <section id="stop-at-the-right-stage" aria-labelledby="stop-at-the-right-stage-title">
+      <h2 id="stop-at-the-right-stage-title">Find the work that existed when the request arrived</h2>
+      <p>Preserve the cancellation message and its time. Then ask the people doing the work what had actually happened: a design delivered, materials ordered, goods cut, assembly begun or an installation slot reserved. An order marked “in production” can mean any of those things. It is too broad a description for a disputed balance.</p>
+      <p>Where appropriate, stop avoidable work while the request is reviewed. A purchase order waiting to be sent is different from a supplier commitment already made. Continuing production because the cancellation has not reached the workshop can create a second problem the customer did not cause.</p>
+      <p>Keep the accepted specification alongside the stage record. Proof approval may establish which design the buyer chose. It does not automatically establish acceptance of every later charge, a waiver of cancellation rights or delivery of a finished product. A later change to the materials, price or completion date also belongs in the history.</p>
+      <p>The reason for stopping matters. A buyer changing plans is different from a merchant unable to deliver what it promised. Do not apply the first explanation to the second. Covered merchandise orders have shipping and refund requirements under the FTC’s order rule; an agreed delay or a missed promise needs its own review. Our article on <Link href="/company/blog/custom-order-lead-times-payment-review" prefetch={false}>custom order lead times</Link> explains why the customer’s clock must remain visible.</p>
+    </section>
+
+    <section id="costs-and-entitlement" aria-labelledby="costs-and-entitlement-title">
+      <h2 id="costs-and-entitlement-title">The cost record is evidence, not the answer</h2>
+      <p>Build the cost record honestly. Connect supplier invoices, time records and completed deliverables to this particular order. Separate a supplier amount already paid from an estimate, and goods that cannot be reused from ordinary stock that can. Record any supplier credit, return or cancellation that changes the actual position.</p>
+      <p>This is useful business evidence. It is not a formula allowing every expense to be deducted from the deposit. The customer agreement and applicable requirements determine what the business may charge or retain. A cost can be genuine without being recoverable from this customer; a delivered service can have an agreed price different from the merchant’s internal cost.</p>
+      <p>Michigan’s Attorney General, for example, distinguishes cancellation rights from a seller’s voluntary agreement to cancel and warns that an unreasonably large fixed cancellation amount may be an invalid penalty. That is Michigan guidance, not a national schedule of permissible deductions. It illustrates why a label such as “nonrefundable” cannot replace checking the particular arrangement.</p>
+      <p>Read what was promised before payment, including any specific cancellation discussion. If the business separately sold a design service, identify what that service covered and what was delivered. If the customer bought only a finished item, do not retrospectively turn internal design time into a separately accepted purchase.</p>
+      <p>Use that distinction when writing the next custom offer, before taking its first payment. Explain the stage at which an ordinary cancellation becomes restricted, the event that establishes that stage and how the customer can send a request. If a permitted amount depends on completed work or a supplier commitment, describe that basis instead of leaving the customer to discover a calculation after canceling. The workshop needs a matching handoff so a timely request reaches the person who can stop avoidable work. Keep changes to the specification or schedule with any agreed change to those conditions. A proof approval or a successful deposit should not be used as a substitute for the cancellation arrangement itself.</p>
+      <p>Suppose, purely as an illustration, a customer paid $600 and the reviewed arrangement lawfully leaves $220 payable for completed work. With no other adjustments, the amount to return is $380. A separate $110 supplier expense does not become another deduction just because a receipt exists. Establish its treatment before changing the balance, and do not count a cost twice if it is already included in the permitted amount.</p>
+      <p>Where the basis is unclear or contested, put the unresolved question to the person authorized to review the agreement. Support should not have to invent a legal answer to make the numbers balance. Explain the part being reviewed and keep any refund obligation that already applies moving within its required timeframe.</p>
+    </section>
+
+    <section id="close-the-right-records" aria-labelledby="close-the-right-records-title">
+      <h2 id="close-the-right-records-title">End the project without losing the payment history</h2>
+      <p>Give the customer a short explanation they can check: what stopped, what work or item they are receiving, the basis and amount of any permitted charge, the amount being returned and any question still open. If the customer disputes a line, keep that disagreement visible rather than describing the entire closeout as agreed.</p>
+      <p>The bookkeeping and payment actions must follow the decision. Canceling a project, changing an invoice and returning money are different operations. Square Invoices illustrates the distinction: its US guidance says a merchant refunding a partial payment on an unfinished invoice must cancel that invoice before managing the refund through the resulting transaction. The actual sequence depends on your system; a canceled document alone does not establish a completed refund.</p>
+      <p>Check the original payment and previous adjustments before carrying out the supported action. Where an amount was only authorized, it needs the appropriate authorization treatment rather than a refund of money never collected. Where a dispute is already open, confirm the permitted route with the provider before issuing another adjustment.</p>
+      <p>For Trolleys merchants, our <Link href="/services/refunds" prefetch={false}>refund support</Link> helps connect an eligible payment action to its original reference and verified result. Your business establishes the customer’s agreement and the work performed. Trolleys, an Etail Depot service, does not decide which part of a custom project has been earned.</p>
+      <p>A canceled order can still end with a fair, understandable account of the work. The strongest explanation does not ask the customer to accept that the business was busy. It shows what their purchase became, what stopped and how the money follows that result.</p>
+    </section>
+  </BlogArticlePage>;
+}

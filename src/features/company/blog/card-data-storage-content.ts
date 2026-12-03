@@ -11,6 +11,8 @@ export const cardDataStorageArticle: BlogArticle = {
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [],
   sources: [
+    { label: "PCI SSC: Cardholder data held on paper", href: "https://www.pcisecuritystandards.org/faqs/1069/" },
+    { label: "FTC: Physical records, equipment inventories and secure disposal", href: "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business" },
     { label: "PCI SSC: Card data received through an unintended channel", href: "https://www.pcisecuritystandards.org/faqs/1157/" },
     { label: "PCI SSC: Why security codes cannot be kept for later payments", href: "https://www.pcisecuritystandards.org/faqs/1280/" },
     { label: "PCI SSC: Masking changes the display, not necessarily the stored data", href: "https://www.pcisecuritystandards.org/faqs/1146/" },

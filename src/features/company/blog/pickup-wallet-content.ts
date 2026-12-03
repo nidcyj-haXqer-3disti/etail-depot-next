@@ -31,6 +31,14 @@ export const pickupWalletArticle: BlogArticle = {
   ],
   "sources": [
     {
+      "label": "Target: What a customer needs to bring for order pickup",
+      "href": "https://www.target.com/help/article/000063719"
+    },
+    {
+      "label": "Target: Adding another pickup person",
+      "href": "https://www.target.com/help/article/000098994"
+    },
+    {
       "label": "Apple: Purchase and payment-sheet guidance",
       "href": "https://developer.apple.com/design/human-interface-guidelines/apple-pay/"
     },

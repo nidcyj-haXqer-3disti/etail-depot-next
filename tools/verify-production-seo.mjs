@@ -215,7 +215,9 @@ function checkCampaignDiscovery(documents) {
   const merchantPath = "/services/merchant-services";
   const setupPath = "/resources/merchant-account-setup";
   const wooPath = "/resources/woocommerce-gateway-integration";
-  for (const route of [landingPath, merchantPath, setupPath, wooPath]) {
+  const connectionPath = "/developers/getting-started";
+  const domainPath = "/company/blog/add-storefront-domain-payment-account";
+  for (const route of [landingPath, merchantPath, setupPath, wooPath, connectionPath]) {
     const html = documents.get(route);
     assert.ok(html, `${route}: campaign destination must be search eligible.`);
     const pages = schemaNodes(html).filter(node => ["WebPage", "TechArticle"].includes(node["@type"]));
@@ -235,13 +237,16 @@ function checkCampaignDiscovery(documents) {
   assert.equal(service.areaServed?.name, "United States");
   for (const key of ["offers", "aggregateRating", "review", "potentialAction"]) assert.equal(key in service, false);
   const hrefs = [...landingHtml.matchAll(/<a\b[^>]*>/gi)].map(match => attributes(match[0]).href);
-  for (const target of [setupPath + "#additional-mid", wooPath, "/developers/getting-started", "/company/contact#account-support", "https://merchantapp.io/etaildepot/UserAccount/Login"]) {
+  for (const target of [setupPath + "#additional-mid", domainPath + "#same-owner", connectionPath + "#integration-access", "/company/contact#account-support", "https://merchantapp.io/etaildepot/UserAccount/Login"]) {
     assert.ok(hrefs.includes(target), `${landingPath}: missing native journey link ${target}.`);
   }
+  assert.ok(documents.has(domainPath), "The additional-domain article must remain search eligible.");
+  const connectionHrefs = [...documents.get(connectionPath).matchAll(/<a\b[^>]*>/gi)].map(match => attributes(match[0]).href);
+  assert.ok(connectionHrefs.includes(wooPath), "Getting started must link to the documented WooCommerce setup.");
   const readable = html => decode(html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ");
-  assert.ok(readable(landingHtml).includes("A new website does not automatically need another merchant ID."), "The account qualification must be available in initial HTML.");
+  assert.ok(readable(landingHtml).includes("Another domain does not automatically need a new merchant ID (MID)."), "The account qualification must be available in initial HTML.");
   for (const term of ["WordPress.com", "Unified Checkout", ".p12"]) assert.ok(readable(documents.get(wooPath)).includes(term), `WooCommerce prerequisites must expose ${term} without JavaScript.`);
-  console.log("Campaign discovery passed: four indexable destinations, factual Trolleys identity, readable prerequisites and native setup/application links.");
+  console.log("Campaign discovery passed: six indexable destinations, factual Trolleys identity, readable prerequisites and native store, DBA and checkout setup links.");
 }
 
 async function verifyResponses() {

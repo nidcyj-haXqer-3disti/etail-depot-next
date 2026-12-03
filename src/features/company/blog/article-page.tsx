@@ -15,7 +15,7 @@ export function BlogArticlePage({ article, children }: ArticleProps) {
   return <Shell>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: articleJsonLd(article) }} />
     <BlogArticleContent article={article}>{children}</BlogArticleContent>
-    {article.sections.length > 0 ? <ResponsiveContentsFocus rootSelector="[data-reading-article]" desktopSelector="[data-article-contents]" mobileSelector="[data-article-mobile-contents]" breakpoint={760} /> : null}
+    <ResponsiveContentsFocus rootSelector="[data-reading-article]" desktopSelector="[data-article-contents]" mobileSelector="[data-article-mobile-contents]" breakpoint={760} />
   </Shell>;
 }
 

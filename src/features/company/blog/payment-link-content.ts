@@ -8,8 +8,8 @@ export const paymentLinkArticle: BlogArticle = {
   summary: "A payment link walkthrough for Trolleys merchants, from account access and link settings to sharing the payment page and matching the result to an order.",
   searchTitle: "How to create and share a payment link",
   relatedPaths: [
-    "/company/blog/what-your-payment-provider-is-really-saying-yes-to",
-    "/company/blog/how-etail-depot-handles-risk",
+    "/company/blog/hosted-payment-pages",
+    "/company/blog/payment-settlement-and-payouts",
   ],
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [

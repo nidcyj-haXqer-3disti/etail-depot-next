@@ -7,7 +7,7 @@ export const mobileCheckoutArticle: BlogArticle = {
   description: "Good mobile checkout helps customers review their purchase, correct a mistake and know whether payment finished. Start by trying the whole journey on a phone.",
   summary: "Improve mobile checkout with clear totals, easier forms, wallet and bank verification checks, and five practical tests for payment errors and recovery.",
   searchTitle: "How to improve a mobile checkout experience",
-  relatedPaths: ["/company/blog/payment-processing-systems", "/company/blog/how-to-create-a-payment-link"],
+  relatedPaths: ["/company/blog/one-page-checkout-vs-multistep-checkout", "/company/blog/cart-abandonment-vs-checkout-abandonment"],
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [
     { id: "walk-the-journey", title: "Start with a phone" },

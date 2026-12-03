@@ -162,6 +162,9 @@ test("approved merchants can choose the correct connection without exposing acco
   const wallet=plain.locator('#payment-methods details');
   await wallet.locator('summary').click();
   await expect(wallet.locator('code')).toBeVisible();
+  await plain.locator('#complete-payment').getByRole('link',{name:'Return to your setup guide',exact:true}).click();
+  await expect(plain).toHaveURL(/\/developers\/getting-started#checkout$/);
+  await expect(plain.locator('#checkout > h2')).toBeInViewport();
   await plain.locator('#complete-payment').getByRole('link',{name:'Review the testing checklist',exact:true}).click();
   await expect(plain).toHaveURL(/\/developers\/testing$/);
  }finally{await context.close();}
@@ -293,6 +296,25 @@ test("Cybersource reference is readable without JavaScript and never loads payme
   await expect(plain.locator('#payment-status')).toContainText('A browser message, redirect or decoded token is not sufficient evidence');
   expect(await plain.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
   await expect(plain.locator('main iframe,main form,main input,script[src*="cybersource"],script[src*="visaacceptance"]')).toHaveCount(0);
+  await plain.getByRole('link',{name:'Switching providers or adding a store? Prepare a brief for your web team.',exact:true}).click();
+  await expect(plain).toHaveURL(/\/developers\/developer-tools#support-handoff$/);
+  await expect(plain.locator('#support-handoff > h2')).toBeInViewport();
+  for(const [label,path,anchor] of [
+   ['Confirm the store and account mapping','/developers/getting-started','integration-access'],
+   ['Plan for existing payment obligations','/use-cases/switch-merchant-services','service-section-3'],
+   ['Agree the live checks and launch decision','/developers/testing','production-readiness'],
+  ]){
+   const brief=plain.locator('#support-handoff details');
+   await expect(brief).not.toHaveAttribute('open','');
+   await brief.locator('summary').focus();await plain.keyboard.press('Enter');
+   await expect(brief.locator('dl > div')).toHaveCount(4);
+   await brief.getByRole('link',{name:label,exact:true}).click();
+   await expect(plain).toHaveURL(url=>url.pathname===path&&url.hash==='#'+anchor);
+   await expect(plain.locator('#'+anchor).getByRole('heading',{level:2}).first()).toBeInViewport();
+   await plain.goto('http://127.0.0.1:3100/developers/developer-tools#support-handoff');
+  }
+  await expect(plain.locator('#support-handoff').getByRole('heading',{name:'Reporting a checkout problem'})).toBeVisible();
+  expect(await plain.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
   expect(vendorRequests).toEqual([]);
  }finally{await context.close();}
 });
@@ -359,7 +381,7 @@ test("documentation distinguishes approval, payment results and bank receipt",as
  await expect(page.locator('#account-readiness')).toContainText('Wait for account approval and confirmation that your payment setup is ready.');
  await page.goto('/developers/getting-started');
  await expect(page.locator('#checkout')).toContainText('a secure server to create checkout sessions and verify payment results');
- await expect(page.locator('#complete-payment')).toContainText('Account approval comes before connection testing.');
+ await expect(page.locator('#complete-payment')).toContainText('Account approval does not turn on website checkout.');
  await expect(page.locator('#complete-payment')).toContainText('A browser redirect alone does not prove payment.');
  await expect(page.locator('#complete-payment')).toContainText('check the original attempt in Cybersource before trying another charge');
  await page.goto('/developers/api-reference');

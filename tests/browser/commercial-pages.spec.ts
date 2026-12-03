@@ -157,8 +157,9 @@ test("online store prospects can book or follow setup without forwarding campaig
   await expect(application).toHaveAttribute("rel", /noreferrer/);
   for (const [name, href] of [
     ["Adding another DBA", "/resources/merchant-account-setup#additional-mid"],
-    ["Connecting WooCommerce", "/resources/woocommerce-gateway-integration"],
-    ["Your account is approved", "/developers/getting-started"],
+    ["Another website", "/company/blog/add-storefront-domain-payment-account#same-owner"],
+    ["Different legal company", "/company/contact#account-support"],
+    ["Match your store and accounts", "/developers/getting-started#integration-access"],
     ["Get account support", "/company/contact#account-support"],
   ]) {
     await page.goto(landing);
@@ -228,7 +229,7 @@ test("a merchant can request a review without submitting an application", async 
   await expect(page).toHaveURL(/\/use-cases\/switch-merchant-services(?:\?merchant=private&reason=private)?$/);
   await expect(page.locator("main")).toContainText("New accounts require review and approval");
   await expect(page.locator("main")).toContainText("A new account does not release funds held by another provider.");
-  await exerciseSalesAction(page, page.locator(".commercial-action").getByRole("link", { name: "Discuss your business", exact: true }), "/company/contact#payment-review");
+  await exerciseSalesAction(page, page.locator(".commercial-action").getByRole("link", { name: "Discuss your switch", exact: true }), "/company/contact#payment-review");
   await expect(page.locator("main form, main input, main textarea")).toHaveCount(0);
   await page.goto("/company/contact#payment-review");
   await expect(page.locator("#payment-review")).toBeInViewport();
@@ -248,11 +249,12 @@ test("contact options remain usable without JavaScript", async ({ browser, baseU
     await expect(actions.getByRole("link", { name: "Talk with our team", exact: true })).toHaveAttribute("href", configuredSalesBooking ?? "/company/contact#payment-review");
     await expect(actions.getByRole("link", { name: "Start now", exact: true })).toHaveAttribute("href", "https://merchantapp.io/etaildepot/UserAccount/Login");
     const setupLinks = page.locator("#plan-your-store").getByRole("link");
-    await expect(setupLinks).toHaveCount(4);
+    await expect(setupLinks).toHaveCount(5);
     for (const [name, href] of [
       ["Adding another DBA", "/resources/merchant-account-setup#additional-mid"],
-      ["Connecting WooCommerce", "/resources/woocommerce-gateway-integration"],
-      ["Your account is approved", "/developers/getting-started"],
+      ["Another website", "/company/blog/add-storefront-domain-payment-account#same-owner"],
+      ["Different legal company", "/company/contact#account-support"],
+      ["Match your store and accounts", "/developers/getting-started#integration-access"],
       ["Get account support", "/company/contact#account-support"],
     ]) await expect(page.locator("#plan-your-store").getByRole("link", {name, exact: true})).toHaveAttribute("href", href);
     await expect(page.locator("iframe")).toHaveCount(0);

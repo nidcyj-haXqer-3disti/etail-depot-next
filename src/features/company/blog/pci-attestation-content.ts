@@ -11,6 +11,8 @@ export const pciAttestationArticle: BlogArticle = {
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [],
   sources: [
+    { label: "PCI SSC: Provider evidence and the division of PCI responsibilities", href: "https://www.pcisecuritystandards.org/faqs/1576/" },
+    { label: "PCI SSC: Checking a Qualified Security Assessor’s status", href: "https://www.pcisecuritystandards.org/assessors_and_solutions/qualified_security_assessors/" },
     { label: "PCI SSC: Official validation forms, not unofficial certificates", href: "https://www.pcisecuritystandards.org/faqs/1220/" },
     { label: "PCI SSC: Evidence for a third-party service provider’s actual services", href: "https://www.pcisecuritystandards.org/faqs/1065/" },
     { label: "PCI SSC: Assessment completion dates and later signatures", href: "https://www.pcisecuritystandards.org/faqs/1583/" },

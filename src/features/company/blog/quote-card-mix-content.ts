@@ -8,7 +8,7 @@ export const quoteCardMixArticle: BlogArticle = {
   "searchTitle": "Does your processing quote reflect your actual card mix?",
   "relatedPaths": [
     "/company/blog/interchange-plus-vs-flat-rate-pricing",
-    "/company/blog/interchange-fees"
+    "/company/blog/choose-a-merchant-services-provider"
   ],
   "author": {
     "name": "Etail Depot",

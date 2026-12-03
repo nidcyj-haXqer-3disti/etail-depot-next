@@ -1,0 +1,33 @@
+import Link from "next/link";
+import { BlogArticlePage } from "./article-page";
+import { forgottenPaymentEntryArticle } from "./forgotten-payment-entry-content";
+
+export function ForgottenPaymentEntryPage() {
+  return <BlogArticlePage article={forgottenPaymentEntryArticle}>
+    <p>The main checkout gets the attention. It appears in the redesign, the launch test and the weekly sales discussion. Elsewhere, a payment form built for last year’s campaign still works.</p>
+    <p>Nobody promotes it now. A few customers have the link, so it was left online. The person who commissioned it has moved on, and the current web team assumes the payment provider looks after it.</p>
+    <p>That is an ownership problem before it becomes a fraud problem. The business is still allowing a payment interaction without being able to say who maintains it, why it remains necessary or where a warning would go.</p>
+
+    <section id="outside-main-checkout" aria-labelledby="outside-main-checkout-title">
+      <h2 id="outside-main-checkout-title">The payment account extends beyond the main checkout</h2>
+      <p>OWASP’s application security guidance considers the paths into and out of a system, their protections and the people permitted to use them. It specifically warns that unused features and older deployed versions increase exposure. For a merchant, the useful translation is straightforward: review what can still reach the payment account, not only what appears in the website menu.</p>
+      <p>An occasional invoice form, a campaign page and a saved-card feature can serve different customers while relying on related payment access. Stripe identifies both payment creation and card saving as targets for card testing. Low sales volume is not evidence that a route needs no protection.</p>
+      <p>Have the web team identify the active customer entry points and the account each uses. For each one, establish its current purpose and who can maintain or restrict it. A short, accurate record is more useful than an impressive diagram that omits the form support still sends to customers.</p>
+      <p>The hosting arrangement changes the work. A page operated by the payment provider has a different maintenance boundary from a custom form on the merchant’s website. The merchant still needs to understand the enabled settings, account permissions and support route. Do not assume a security change to the main store automatically reaches either arrangement.</p>
+      <p>A donation page makes the distinction particularly visible. There may be no product, delivery address or ordinary cart to help explain the transaction. A small gift can be entirely legitimate. The owner should review the page’s actual donation flow with the provider and maintainer, including how attempts are monitored and abuse is restricted. Simply increasing the minimum gift does not establish that the form is protected.</p>
+      <p>The fundraising purpose also needs its own approval. Trolleys requires specific written approval for charitable fundraising and relevant collections for another beneficiary. A working form or an existing merchant account does not provide that approval. Our <Link href="/company/blog/charity-registration-payment-account" prefetch={false}>charity account article</Link> explains why the named organization, campaign and approved activity must remain aligned.</p>
+      <p>Staff payment access belongs in the review too, but it is a different route. A Virtual Terminal is used by an authorized person to enter a payment; it is not the store’s public checkout. If staff access is compromised, the permissions attached to that access matter. A shared login makes it harder to distinguish individual responsibility.</p>
+      <p>Review the actual users, their permitted functions and the provider’s supported access protections. Cybersource documents settings that restrict Business Center and Virtual Terminal access by approved internet addresses or ranges. That is an account administration option to discuss with the responsible team, not a reason to copy an office address into every setting or a guarantee against misuse. Keep recovery access and the staff’s real working arrangements in the decision.</p>
+    </section>
+
+    <section id="ownership-has-a-cost" aria-labelledby="ownership-has-a-cost-title">
+      <h2 id="ownership-has-a-cost-title">The software fee does not buy someone’s attention</h2>
+      <p>The inexpensive form can become expensive to keep responsibly. Someone must maintain its integration, check that the protections still work after changes and respond when its activity no longer makes sense. Those responsibilities remain even if the software subscription costs very little.</p>
+      <p>Compare the cost of keeping the route with the customer need it serves. Include maintenance time, alert review, support coverage and accessible recovery for genuine customers. If an incident occurs, there may also be affected payments to resolve, disputes to handle and charges under the account’s actual terms. Those are possible costs to evaluate, not a universal fee schedule or a forecast that every form will be attacked.</p>
+      <p>A merchant does not need to buy every advertised security product. It does need to know which protections are present and which party is responsible for the gaps. An arrangement that depends on a developer answering a personal message at midnight is a different service from an agreed response commitment. Price the arrangement that actually exists.</p>
+      <p>When the route is no longer needed, retirement deserves a deliberate decision. Stop directing new customers to it through the supported process, while preserving the records and capabilities required for existing payments. A payment page can disappear while refunds or notifications still need its old integration. The <Link href="/company/blog/retire-old-checkout-code-pending-payments" prefetch={false}>checkout retirement article</Link> follows those remaining obligations.</p>
+      <p>If the route must remain, give it an owner who can answer for its current condition. Confirm the right account contact for payment concerns and the maintainer for the website or form. For Trolleys merchants, our <Link href="/developers/developer-tools#support-handoff" prefetch={false}>support handoff guidance</Link> helps those teams investigate the same account and event without exchanging private credentials.</p>
+      <p>The useful question is not how many payment pages the business has. It is whether every one that still works has a reason to exist and someone responsible for keeping it safe to use.</p>
+    </section>
+  </BlogArticlePage>;
+}

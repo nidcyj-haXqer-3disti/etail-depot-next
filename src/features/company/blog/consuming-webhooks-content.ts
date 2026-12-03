@@ -7,7 +7,7 @@ export const consumingWebhooksArticle: BlogArticle = {
   description: "When a paid order gets stuck, trace the original payment before asking the customer to pay again. See how Trolleys account records, integration guidance and support fit together.",
   summary: "A missing order update should not become a second charge. Follow the store, payment and order references, then involve the team that can resolve the gap.",
   searchTitle: "Payment webhooks: when paid orders get stuck",
-  relatedPaths: ["/company/blog/payment-capture", "/company/blog/ecommerce-shipping-efficiency"],
+  relatedPaths: ["/company/blog/payment-capture", "/company/blog/payment-api-retries"],
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [],
   sources: [

@@ -7,10 +7,11 @@ export const cardPresenceArticle: BlogArticle = {
   description: "Card present depends on how a payment is taken. A phone checkout, an online deposit and a tap at collection can leave very different records for one order.",
   summary: "A customer can stand at your counter and make an online payment. Why that distinction matters for collection, deposits and the record you keep afterward.",
   searchTitle: "Card-present vs. card-not-present: more than a location",
-  relatedPaths: ["/company/blog/ecommerce-vs-retail", "/company/blog/credit-cards-and-digital-wallets"],
+  relatedPaths: ["/company/blog/accept-payments-online-and-in-person", "/company/blog/credit-cards-and-digital-wallets"],
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [],
   sources: [
+    { label: "Mastercard: Cardholder verification and receipt signatures", href: "https://www.mastercard.com/content/dam/mccom/shared/business/support/rules-pdfs/transaction-processing-rules.pdf" },
     { label: "Stripe: Card-present and card-not-present payments", href: "https://stripe.com/resources/more/card-present-vs-card-not-present-transactions" },
     { label: "Apple: Paying at a reader, in apps and on the web", href: "https://support.apple.com/en-us/102626" },
     { label: "EMVCo: Contactless payments and transaction security", href: "https://www.emvco.com/emv-technologies/emv-contactless-chip/" },

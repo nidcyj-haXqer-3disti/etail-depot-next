@@ -15,6 +15,7 @@ export function PaymentAnalyticsPage() {
     <section id="define-measures" aria-labelledby="define-measures-title">
       <h2 id="define-measures-title">Know what each number counts</h2>
       <p>Write down the question before choosing the chart. An order, a payment attempt and an approved authorization are different records.</p>
+      <p>Item counts answer another question. One order containing three units and paid with one card can represent three units, one order and one completed payment. A later refund is another operation, not another purchase. Count the record type the measure names, rather than treating every row in an export organized by item as a separate payment.</p>
       <table className={s.comparison}>
         <caption>Three measures that answer different questions</caption>
         <thead><tr><th scope="col">Measure</th><th scope="col">What to check</th></tr></thead>
@@ -25,6 +26,7 @@ export function PaymentAnalyticsPage() {
       </table>
       <p>For a rate, record what is being divided by what. Also record the period, date field, time zone and exclusions. If there are no eligible records, show that there is no data rather than reporting a success rate.</p>
       <p>Provider definitions matter. Stripe’s network authorization rate excludes attempts stopped before reaching the network, while its broader payment success rate includes authentication failures and blocked payments. Neither measure establishes that an approved payment was captured.</p>
+      <p>An average also needs a defined amount. Two captured payments of $100 and $50 average $75. A later $30 refund against those payments leaves $120, or $60 per original payment, before other adjustments. That second figure measures retained value; it does not change the original charge average. Refunds against older purchases need their own date context. Shopify’s sales AOV excludes later order adjustments, so it should not be treated as an average of payment values after refunds.</p>
       <p>For checkout measurement, use the same starting event and completion rule throughout your comparison. The <Link href="/company/blog/cart-abandonment-vs-checkout-abandonment" prefetch={false}>cart and checkout abandonment guide</Link> explains why changing the starting point changes the result.</p>
     </section>
     <section id="orders-and-retries" aria-labelledby="orders-and-retries-title">
@@ -43,6 +45,7 @@ export function PaymentAnalyticsPage() {
         <li><strong>Time and completeness.</strong> Use comparable periods, the same time zone and the same reporting delay. Show the record count alongside the percentage.</li>
         <li><strong>Tests and exclusions.</strong> Identify test activity, invalid requests and duplicate records consistently. Record what you exclude and why.</li>
       </ul>
+      <p>Check the card grouping before comparing amounts or counts. Visa and Mastercard are card brands; credit and debit are card types. A report can also distinguish how the customer paid, such as a wallet, so these labels are not interchangeable. An export limited to selected brands covers a different group of payments from one covering all accepted brands. Match the included brands and methods using the report definitions, compare refunds separately and keep missing or uncertain classifications visible. Explain their effect instead of removing them to make totals agree. Available fields depend on the report and account; one provider’s categories should not be assumed to match another’s.</p>
       <p>Refunds and disputes require another date check. A dispute opened this week can relate to an older sale. Stripe’s dispute reporting distinguishes dispute date from original payment date and warns that recent sales have had less time to develop disputes.</p>
       <p>Use activity dates to track current workload. To assess a checkout change, also follow the later outcomes of the affected sales. Keep that internal analysis separate from any network monitoring calculation your provider requires.</p>
     </section>

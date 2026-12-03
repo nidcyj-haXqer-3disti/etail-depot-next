@@ -1,27 +1,40 @@
 import type { CommercialPage } from "@/shared/ui/page-content-types";
 
 export const switchMerchantServicesContent = {
-    label: "Switch merchant services", title: "Switch Merchant Services Providers",
-    description: "Stripe application declined or account closed? Discuss Trolleys merchant services and credit card processing with our team. New accounts require review and approval.",
-    heading: "Declined by Stripe? Let’s look at your business.",
-    intro: "Merchant services for businesses declined, restricted or no longer supported by their provider.",
-    action: { label: "Discuss your business", href: "/company/contact#payment-review" },
-    note: "New accounts require review and approval. Etail Depot is independent of Stripe.",
-    art: { layout: "transition", title: "Your next payment setup starts with a review.", caption: "Changing providers does not transfer an existing account, release held funds or close outstanding refunds and disputes.", steps: [
+  label: "Switch merchant services",
+  title: "Switch Payment Providers for Your Online Business",
+  description: "Explore Trolleys as an alternative to Stripe or your current payment provider. Compare costs, checkout setup and support for your US online business.",
+  heading: "Switch payment providers. With a clear plan.",
+  intro: "Moving from Stripe or another provider? Find out whether Trolleys, an Etail Depot service, fits your US online business. Review costs, checkout setup and support before you move.",
+  action: { label: "Discuss your switch", href: "/company/contact#payment-review" },
+  note: "New accounts require review and approval. Etail Depot is independent of Stripe.",
+  art: {
+    layout: "transition",
+    title: "Plan your move to Trolleys.",
+    caption: "Connect and test your new checkout after approval. Keep access to previous payments and outstanding obligations.",
+    steps: [
       { title: "Current provider", detail: "Existing payments and open obligations" },
-      { title: "Business review", detail: "Your activity, account needs and integration" },
-      { title: "Trolleys payment setup", detail: "New payments after approval and setup" },
-    ] },
-    sections: [
-      { title: "Before you switch.", items: [
-        { title: "Your business", text: "Share your website, delivery terms, monthly volume, processing history and any provider notice." },
-        { title: "Account terms", text: "Confirm account eligibility, card and ACH options, fees, payout timing, reserves and holds." },
-        { title: "Your setup", text: "Confirm checkout, reporting, access and launch timing. Submit application documents securely." },
-      ] },
-      { id: "service-section-3", title: "New payments. Existing obligations.", items: [
-        { title: "Saved payment methods", text: "Ask both providers about secure transfers. Tokens, wallet credentials and consent records do not move automatically." },
-        { title: "Existing payments", text: "Previous provider terms still apply to refunds, disputes, reserves and unsettled payments. A new account does not release funds held by another provider." },
-        { title: "Start with your new account", text: "After approval, verify checkout, payment updates, refunds and recurring payments. Keep both providers’ records for reconciliation." },
-      ] },
+      { title: "Review the fit", detail: "Account terms, checkout and support" },
+      { title: "Connect and test", detail: "New payments after approval and setup" },
     ],
-  } as const satisfies CommercialPage;
+  },
+  sections: [
+    {
+      title: "Before you switch.",
+      items: [
+        { title: "Your business", text: "Share your website, what you sell, monthly volume and your reason for moving. Bring recent processing statements and current provider terms. If your account was declined or restricted, include the provider’s notice." },
+        { title: "Costs and account terms", href: "/pricing", text: "Compare total fees, payment methods, payout timing, reserves and holds. Include any notice period or exit costs with your current provider, and confirm who will support your account." },
+        { title: "Your website and checkout", href: "/developers/getting-started#checkout", text: "Confirm whether your current store can connect to Trolleys and what needs to change. Agree who handles setup, what your web team needs to do and when testing can begin." },
+      ],
+    },
+    {
+      id: "service-section-3",
+      title: "New payments. Existing obligations.",
+      items: [
+        { title: "Saved cards and subscriptions", text: "Ask both providers what can transfer and whether customers need to update their payment details. Tokens, wallet credentials, subscription arrangements and consent records do not move automatically." },
+        { title: "Earlier orders and funds", text: "Keep access to previous orders and payment records. Your previous provider’s terms still apply to refunds, disputes, reserves and unsettled payments. A new account does not release funds held by another provider." },
+        { title: "Test before moving new payments", href: "/developers/testing#production-readiness", text: "After approval, verify checkout, order updates, refunds and any recurring payments. Agree when new payments will switch and how earlier obligations will be handled before closing the previous account." },
+      ],
+    },
+  ],
+} as const satisfies CommercialPage;

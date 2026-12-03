@@ -11,6 +11,10 @@ export const fraudRulesArticle: BlogArticle = {
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [],
   sources: [
+    { label: "FTC: Security expectations and oversight of service providers", href: "https://www.ftc.gov/business-guidance/resources/start-security-guide-business" },
+    { label: "FTC: Privacy promises and customer information", href: "https://www.ftc.gov/business-guidance/privacy-security" },
+    { label: "Stripe: Review queues and already processed payments", href: "https://docs.stripe.com/radar/transaction-reviews" },
+    { label: "Stripe: Lists used in fraud rules", href: "https://docs.stripe.com/radar/lists" },
     { label: "Google: Precision, recall and the cost of classification mistakes", href: "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall" },
     { label: "Stripe: Fraud rules, estimated outcomes and review queues", href: "https://docs.stripe.com/radar/rules" },
     { label: "Stripe: Payment dates, fraud arrival dates and repeat attempts", href: "https://docs.stripe.com/radar/analytics" },

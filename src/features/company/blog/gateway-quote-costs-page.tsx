@@ -10,7 +10,7 @@ export function GatewayQuoteCostsPage() {
 
     <section id="what-stays" aria-labelledby="what-stays-title">
       <h2 id="what-stays-title">Continuity can be worth paying for</h2>
-    <p>Keeping a compatible gateway can preserve useful parts of an existing integration. It may reduce the work involved in changing providers. The value depends on the store’s setup, supported processors, saved payment arrangements and the capabilities approved for the new account.</p>
+    <p>Keeping a compatible gateway can preserve useful parts of an existing integration. It may reduce the <Link href="/use-cases/switch-merchant-services" prefetch={false}>work involved in changing providers</Link>. The value depends on the store’s setup, supported processors, saved payment arrangements and the capabilities approved for the new account.</p>
     <p>That continuity is a commercial benefit even when the gateway has a separate cost. A zero-fee replacement is not automatically the cheaper project if it requires rebuilding recurring billing, changing plugins or asking customers to update payment details. Those costs belong in the decision before the old arrangement is canceled.</p>
     <p>Equally, a gateway should not survive indefinitely just because nobody knows what depends on it. An unused service can remain on a bill after its original purpose has disappeared. The merchant needs a clear account of which checkout, stores and processes still use it.</p>
     </section>

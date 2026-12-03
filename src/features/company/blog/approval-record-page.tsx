@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BlogArticlePage } from "./article-page";
 import { approvalRecordArticle } from "./approval-record-content";
 
@@ -10,7 +11,7 @@ export function ApprovalRecordPage() {
     <section id="the-operating-record" aria-labelledby="the-operating-record-title">
       <h2 id="the-operating-record-title">Keep the decision and the documents it relies on together.</h2>
     <p>The accepted Service Order, agreement, fee schedule and activation conditions answer questions that memory cannot reliably settle. Their versions and effective dates matter when a later amendment changes the arrangement. Without that history, the newest employee can mistake an old fee schedule for the current one or miss a condition that still applies.</p>
-    <p>Record the approved legal business, trading names, websites, methods and account references. Map each store to its merchant and gateway account where the arrangement uses separate identifiers. Staff need enough context to find the right order, notice or report without guessing from a familiar brand name.</p>
+    <p>Record the approved legal business, trading names, websites, methods and account references. <Link href="/developers/getting-started#integration-access" prefetch={false}>Map each store to its merchant and gateway account</Link> where the arrangement uses separate identifiers. Staff need enough context to find the right order, notice or report without guessing from a familiar brand name.</p>
     <p>Keep the relevant scope and limits, any reserve notice and the contact route for account questions accessible to the people responsible for them. A welcome email can introduce the relationship without containing every governing condition. A screenshot of a successful payment proves even less about the agreement.</p>
     <p>The useful record connects a decision to its evidence. For a proposed store, a colleague should be able to find the relevant approved scope, see whether it was later amended and identify the unanswered question. A folder containing every email can still fail that test. Its volume says little about whether the business can distinguish a proposal, a condition and an accepted change.</p>
     </section>

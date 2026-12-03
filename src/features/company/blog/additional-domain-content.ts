@@ -8,7 +8,7 @@ export const additionalDomainArticle: BlogArticle = {
   "searchTitle": "Adding a Storefront Domain to Your Merchant Account",
   "relatedPaths": [
     "/company/blog/payment-provider-separate-brands",
-    "/company/blog/website-unfinished-merchant-application"
+    "/company/blog/integrate-a-payment-gateway-into-a-website"
   ],
   "author": {
     "name": "Etail Depot",

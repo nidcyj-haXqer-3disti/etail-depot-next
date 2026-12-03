@@ -11,6 +11,7 @@ export const accountTakeoverArticle: BlogArticle = {
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [],
   sources: [
+    { label: "NIST: Incident containment and using unaffected recovery access", href: "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.50.pdf" },
     { label: "New York Attorney General: Credential stuffing and customer reports", href: "https://ag.ny.gov/publications/business-guide-credential-stuffing-attacks" },
     { label: "OWASP: Authentication and sensitive account changes", href: "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html" },
     { label: "OWASP: Recovering an account after suspected compromise", href: "https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html" },

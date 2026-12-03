@@ -14,6 +14,7 @@ export const cardRefundsArticle: BlogArticle = {
     { label: "Stripe: Card refund destinations, reversals and processing", href: "https://docs.stripe.com/refunds" },
     { label: "Adyen: Refund confirmation and later failures", href: "https://docs.adyen.com/online-payments/refund/" },
     { label: "Cybersource: Checking status after a transaction timeout", href: "https://developer.cybersource.com/docs/cybs/en-us/payments/developer/ctv/rest/payments/payments-intro/timeouts-intro.html" },
+    { label: "Stripe: Receipt delivery, settings and recipient addresses", href: "https://docs.stripe.com/receipts" },
     { label: "Stripe: Tracing a refund with bank reference numbers", href: "https://support.stripe.com/questions/how-to-trace-a-refund-using-reference-numbers" },
   ],
 };

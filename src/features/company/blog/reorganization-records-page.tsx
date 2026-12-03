@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BlogArticlePage } from "./article-page";
 import { reorganizationRecordsArticle } from "./reorganization-records-content";
 
@@ -11,7 +12,7 @@ export function ReorganizationRecordsPage() {
       <h2 id="new-structure-old-records-title">The new organization chart is only the starting point.</h2>
     <p>Record which legal entities continue, which are newly formed and which businesses will sell each product after the effective date. Have the responsible advisers establish the structure and dates. Keep proposed arrangements identifiable until they take effect.</p>
     <p>Even the tax-identifier answer varies. The IRS distinguishes a surviving corporation after a merger from a merger that creates a new corporation. That distinction does not decide whether a merchant account can continue, but it shows why the word merger is too broad to answer the question.</p>
-    <p>For a division becoming independent, identify when it stops selling as part of the original company and begins selling as its own entity. Shared branding, staff or premises do not make the new company the same merchant. Trolleys’ additional-location process for another DBA under the same LLC or corporation should not be assumed to cover a separate legal company.</p>
+    <p>For a division becoming independent, identify when it stops selling as part of the original company and begins selling as its own entity. Shared branding, staff or premises do not make the new company the same merchant. Trolleys’ <Link href="/resources/merchant-account-setup#additional-mid" prefetch={false}>additional-location process for another DBA under the same LLC or corporation</Link> should not be assumed to cover a separate legal company.</p>
     <p>Present the proposed seller, website, bank destination and account relationships to Trolleys. Confirm the necessary applications, consents and effective dates before moving payment activity between them.</p>
     </section>
 

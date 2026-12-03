@@ -18,6 +18,7 @@ export function BookingDateChangePage() {
       <h2 id="agreement-to-change-title">Give the customer a usable way to respond.</h2>
     <p>A message announcing a new date does not by itself establish acceptance. Explain the options available under the agreement and applicable customer rights, and record the choice through the supported process.</p>
     <p>Where a refund is owed, money already spent on a venue or instructor does not determine the customer’s remedy. Plan how the business would meet those obligations if a whole session were affected. Do not make the customer responsible for the merchant’s supplier dispute.</p>
+    <p>If the provider cancels the appointment outright, assign someone to contact the customer and own the resulting choice or refund. A contractor telling your scheduler they cannot attend is not a customer notification. Keep the original appointment, notice sent, reply and payment decision together. Do not leave an automated reminder inviting the customer to attend a service your team already knows will not happen.</p>
     <p>If the buyer chooses a replacement date or a credit, keep that agreement clear. Do not record silence as acceptance unless the applicable arrangement and rules actually permit it. The operational record should reflect what the customer chose.</p>
     </section>
 

@@ -11,9 +11,11 @@ export const deliveryEvidenceArticle: BlogArticle = {
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [],
   sources: [
+    { label: "Shopify: Shipping address changes and separate billing details", href: "https://help.shopify.com/en/manual/fulfillment/managing-orders/editing-orders/customer-details" },
     { label: "Visa: Responding to disputes and communicating delivery delays", href: "https://www.visa.com/en-us/support/business/dispute-resolution" },
     { label: "Stripe: Goods-not-received claims and split shipments", href: "https://docs.stripe.com/disputes/categories#product-not-received" },
     { label: "FedEx: Delivery signatures and proof of delivery", href: "https://www.fedex.com/en-us/delivery-options/signature-services.html" },
+    { label: "FedEx: Refusing delivery and the separate return process", href: "https://www.fedex.com/en-us/faq/delivery-manager.html" },
     { label: "Stripe: Presenting relevant, readable dispute evidence", href: "https://docs.stripe.com/disputes/best-practices" },
   ],
 };

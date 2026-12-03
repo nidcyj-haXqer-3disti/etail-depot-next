@@ -21,6 +21,7 @@ function Detail({ title, children }: { title: string; children: React.ReactNode 
 function Credentials() {
   return <>
     <p>First complete <Link prefetch={false} href="/developers/getting-started">Getting started</Link> and confirm Unified Checkout is enabled for the store. This page documents the Cybersource connection for your website. It is not an Etail API.</p>
+    <Link prefetch={false} className="docs-text-link" href="/developers/developer-tools#support-handoff">Switching providers or adding a store? Prepare a brief for your web team.</Link>
     <figure className="docs-diagram" aria-label="Four parts of a custom checkout">
       <div className="docs-diagram-heading"><Icon name="layers" /><span>Four parts of your checkout</span></div>
       <ol>

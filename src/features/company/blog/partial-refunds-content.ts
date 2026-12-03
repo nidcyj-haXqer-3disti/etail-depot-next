@@ -15,6 +15,7 @@ export const partialRefundsArticle: BlogArticle = {
     { label: "Stripe: Multiple refunds and the original charge limit", href: "https://docs.stripe.com/refunds" },
     { label: "Square: Partial refund records and pending outcomes", href: "https://developer.squareup.com/docs/payments-api/refund-payments" },
     { label: "Cybersource: Check an uncertain refund before retrying", href: "https://developer.cybersource.com/docs/cybs/en-us/payments/developer/ctv/rest/payments/payments-intro/timeouts-intro.html" },
+    { label: "Shopify: Shipping refund amounts and order records", href: "https://help.shopify.com/en/manual/fulfillment/managing-orders/refunding-orders" },
     { label: "Etail Depot: Refund treatment in the fee schedule", href: "/company/legal/fees" },
   ],
 };

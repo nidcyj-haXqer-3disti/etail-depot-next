@@ -7,7 +7,7 @@ export const switchingProcessorsArticle: BlogArticle = {
   description: "Switching payment processors means moving new payments while keeping earlier transactions manageable. Confirm your new account, plan what can transfer and test the complete payment journey. Keep a clear route for refunds, disputes and funds still with the previous provider.",
   summary: "Plan a payment processor switch, including saved cards, subscriptions, checkout testing, old transactions and account closure.",
   searchTitle: "How to switch payment processors",
-  relatedPaths: ["/company/blog/choose-a-merchant-services-provider", "/company/blog/evaluate-and-manage-multiple-payment-processors"],
+  relatedPaths: ["/company/blog/choose-a-merchant-services-provider", "/company/blog/cancel-processing-and-gateway"],
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [
     { id: "plan-the-switch", title: "Confirm the new setup before setting a date" },

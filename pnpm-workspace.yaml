@@ -10,8 +10,10 @@ overrides:
   fast-uri@3.1.8: 3.1.9
   # Compatible v7 fix for Windows command injection in build tooling.
   cross-spawn@7.0.6: 7.1.2
-  # Resolve GHSA-g3hv-75wg-m249 in the TypeScript ESLint dependency only.
-  '@typescript-eslint/typescript-estree>minimatch': 11.0.1
+  # Resolve minimatch denial-of-service and escaping advisories in lint tooling.
+  '@typescript-eslint/typescript-estree>minimatch': 11.0.8
+  # Patched archive implementation; Node 24 and eszip2 packaging remain pinned.
+  '@netlify/edge-bundler@16.0.4>tar': 8.0.5
   # This single-root lint plugin uses the pinned Node glob API instead.
   '@next/eslint-plugin-next@16.4.5>fast-glob': '-'
 patchedDependencies:

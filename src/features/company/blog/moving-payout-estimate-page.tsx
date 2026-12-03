@@ -1,0 +1,33 @@
+import Link from "next/link";
+import { BlogArticlePage } from "./article-page";
+import { movingPayoutEstimateArticle } from "./moving-payout-estimate-content";
+
+export function MovingPayoutEstimatePage() {
+  return <BlogArticlePage article={movingPayoutEstimateArticle}>
+    <p>On Monday, the payout screen says Wednesday. On Wednesday, it says Friday. The supplier still expects payment on Thursday.</p>
+    <p>The new date may be a reasonable estimate. It may reflect an unfinished account requirement, a processing change or information that has not yet reached the merchant. Refreshing the screen cannot establish which explanation is correct.</p>
+    <p>The immediate problem is the commitment already made against that money. A revised forecast helps only when the person relying on it understands what changed and what is still uncertain.</p>
+
+    <section id="a-date-needs-a-fact" aria-labelledby="a-date-needs-a-fact-title">
+      <h2 id="a-date-needs-a-fact-title">A new date needs a new fact</h2>
+      <p>First check that both dates concern the same thing. An estimate for the next available balance, a planned payout and an initiated transfer can appear near each other in an account. One updated total may include new sales that were not in the earlier view. Keep the payout reference, merchant account, amount and currency attached to the question.</p>
+      <p>Then establish which event the date describes. When funds become available, when the provider sends them and when the bank credits them are separate stages. Stripe’s scheduling guidance explicitly distinguishes estimated upcoming payouts from the time pending funds take to become available. That distinction matters even when a dashboard makes the journey look like one date.</p>
+      <p>A changed estimate also needs a reason. Stripe, for example, identifies an incomplete verification requirement as one possible explanation for repeated postponements. That is a reason to check the actual account notice, not evidence that every delayed payout is under review. Ask whether there is an action required from the merchant, a change in processing expectations or an unresolved transfer investigation.</p>
+      <p>If the provider needs a document, establish what it needs and who will supply it through the approved channel. Submission and acceptance remain separate events. If funds have already been sent, the relevant evidence is the transfer status and bank inquiry. Asking for another verification review will not trace a completed sending instruction.</p>
+      <p>For Trolleys, an Etail Depot service, the <Link href="/company/legal/payouts-and-reserves#funding-record" prefetch={false}>accepted funding record</Link> identifies the responsible provider, applicable timing and support route. The <Link href="/company/blog/payment-settlement-and-payouts" prefetch={false}>settlement and payouts article</Link> explains how to locate the last confirmed stage. A different date on a screen does not, by itself, establish a change to the account agreement or authorize a replacement transfer.</p>
+      <p>Keep the supplier obligation visible while that answer is pending. Moving the expected receipt in a forecast does not move the supplier’s deadline. Finance needs to know which commitment depends on the payout, what cash is already available and what discussion must happen before the deadline. Our <Link href="/company/blog/forecast-accounts-payable" prefetch={false}>supplier payment forecast article</Link> covers that comparison.</p>
+      <p>Record the revised expectation with its source and remaining conditions. If nobody can confirm bank receipt by the required date, leave that uncertainty in the plan. Replacing Wednesday with Friday without retaining the explanation makes the forecast look current while hiding why the business can no longer rely on it.</p>
+    </section>
+
+    <section id="one-unfinished-case" aria-labelledby="one-unfinished-case-title">
+      <h2 id="one-unfinished-case-title">Keep one unfinished case through every handoff</h2>
+      <p>The overdue payout needs a short history, not a fresh story with every reply. Retain the original estimate, later changes, when each was observed and the source of the update. Include time zones where they affect interpretation. Distinguish a status you saw at a particular time from the time the underlying event actually happened.</p>
+      <p>Keep the original notice or authorized report in its approved location and connect it to the case. A later screenshot can show the current position without preserving the earlier request or deadline. The article on <Link href="/company/blog/retain-merchant-approval-records" prefetch={false}>keeping account records usable</Link> explains how to retain versions and retrieval routes without circulating unnecessary private documents.</p>
+      <p>Assign someone inside the business to own the unresolved item. That person may need answers from the funding provider, the receiving bank and a colleague supplying account information. Ownership means connecting those answers and following the next action. It does not give the person authority to change a bank account or promise a release.</p>
+      <p>Ask each team a question it can actually resolve. Has the provider initiated this payout? Can the bank identify this incoming transfer? Has the requested information been accepted? Keep the case and transfer references together when another team takes over. A support ticket being referred or closed does not establish that the deposit arrived.</p>
+      <p>Agree how the next update will happen, even if the outcome remains unknown. An update appointment is not a new deposit promise. Share the last confirmed event, the unanswered question and the next responsible team with the colleague managing the cash commitment.</p>
+      <p>Use the approved <Link href="/company/contact#account-support" prefetch={false}>account support route</Link> and provide only the records needed for the investigation. Keep full bank details, credentials and unrelated customer information out of ordinary correspondence. The FTC recommends limiting collected information to a legitimate business need and controlling access to retained records. A growing email chain should not become an unrestricted copy of the company’s banking history.</p>
+      <p>Close the issue against the actual result: the matching bank credit, an explained return and subsequent resolution, or another documented outcome. Preserve that result beside the earlier estimates. The next cash decision deserves more than the most recent date somebody saw on a screen.</p>
+    </section>
+  </BlogArticlePage>;
+}

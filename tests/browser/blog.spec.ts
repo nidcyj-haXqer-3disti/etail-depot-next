@@ -27,7 +27,7 @@ for (const { entry, count, digest } of fixtures) {
     await company.getByRole("link", { name: "Blog", exact: true }).click();
     await expect(page).toHaveURL(/\/company\/blog$/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Etail Depot Blog");
-    await expect(page.locator("main article")).toHaveCount(392);
+    await expect(page.locator("main article")).toHaveCount(607);
     await expect(page.locator("main")).toContainText("By Etail Depot");
     await expect(page.locator("main img")).toHaveCount(0);
     const publishedDates = blogArticles.flatMap(article => article.publishedAt ? [article.publishedAt] : []);
@@ -403,7 +403,7 @@ test("payment link article uses the existing Blog flow without categories or a l
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
   await page.goto("/company/blog");
-  await expect(page.locator("main article")).toHaveCount(392);
+  await expect(page.locator("main article")).toHaveCount(607);
   await expect(page.locator('main [class*="articleMeta"] span')).toHaveCount(0);
   await page.getByRole("link", { name: paymentLinkArticle.title, exact: true }).click();
   const article = page.locator("article[data-reading-article]");
@@ -534,3 +534,26 @@ for (const javaScriptEnabled of [true, false]) {
     } finally { await context.close(); }
   });
 }
+
+
+test("Blog saved-section reload also works without a contents menu", async ({ page, browserName, isMobile }) => {
+  await page.setViewportSize({ width: 390, height: 960 });
+  await page.goto("/company/blog/card-payment-refunds");
+  await expect(page.locator("[data-article-contents], [data-article-mobile-contents]")).toHaveCount(0);
+  await page.goto("/company/blog/card-payment-refunds#what-refunded-means");
+  const heading = page.locator("#what-refunded-means h2");
+  await expect(heading).toBeInViewport();
+  for (let attempt = 0; attempt < 3; attempt++) {
+    await page.reload({ waitUntil: "networkidle" });
+    await expect(heading).toBeInViewport();
+  }
+  const initialPosition = await page.evaluate(() => scrollY);
+  if (browserName === "webkit" && isMobile) await page.evaluate(() => window.scrollBy({ top: 350, behavior: "instant" }));
+  else await page.mouse.wheel(0, 350);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(initialPosition + 100);
+  await page.waitForTimeout(700);
+  const readingPosition = await page.evaluate(() => scrollY);
+  await page.goto("/company/blog");
+  await page.goBack({ waitUntil: "networkidle" });
+  await expect.poll(async () => Math.abs(await page.evaluate(() => scrollY) - readingPosition)).toBeLessThanOrEqual(2);
+});

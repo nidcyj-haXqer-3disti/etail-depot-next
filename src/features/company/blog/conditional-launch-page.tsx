@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BlogArticlePage } from "./article-page";
 import { conditionalLaunchArticle } from "./conditional-launch-content";
 
@@ -12,7 +13,7 @@ export function ConditionalLaunchPage() {
     <p>Ask whether the decision permits live processing now, permits it only after a stated requirement is satisfied or covers a narrower activity than the planned launch. A conditional approval is not a universal status with one meaning across providers. Follow the actual notice and obtain clarification where its effect is unclear.</p>
     <p>For Trolleys, activation confirmation must identify the approved business, websites, methods, currencies and territories. Where specific written approval is required, its scope also matters: the activity, channels, limits, conditions and any expiry. A developer credential or successful transaction does not expand it.</p>
     <p>This is especially relevant when the launch adds something late. Card approval does not, by itself, establish that ACH or another method is enabled for the account. A wallet may need its own domain setup even when the underlying card arrangement is ready. Ask which commercial requirements, additional information and technical setup apply to the method you actually intend to offer.</p>
-    <p>For each remaining condition, record what would establish that it has been satisfied. Sending requested information and receiving confirmation that a restriction has been cleared are different events. An internal launch board should preserve that distinction instead of turning “submitted” into “ready.” Resolve it before advertising an option customers cannot yet use.</p>
+    <p>For each remaining condition, record what would establish that it has been satisfied. Sending requested information and receiving confirmation that a restriction has been cleared are different events. An internal launch board should preserve that distinction instead of turning “submitted” into “ready.” Resolve it before advertising an option customers cannot yet use. For Trolleys, use the <Link href="/developers/getting-started#complete-payment" prefetch={false}>checkout launch handoff</Link> to agree what the merchant, web team and implementation contact must confirm.</p>
     </section>
 
     <section id="permission-and-funding" aria-labelledby="permission-and-funding-title">
