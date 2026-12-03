@@ -538,13 +538,17 @@ for (const javaScriptEnabled of [true, false]) {
 
 test("Blog saved-section reload also works without a contents menu", async ({ page, browserName, isMobile }) => {
   await page.setViewportSize({ width: 390, height: 960 });
-  await page.goto("/company/blog/card-payment-refunds");
+  // Open the bookmark directly. A second same-document goto during initial
+  // hydration can lose its fragment before this reload regression even begins.
+  const bookmarkedArticle = "/company/blog/card-payment-refunds#what-refunded-means";
+  await page.goto(bookmarkedArticle);
   await expect(page.locator("[data-article-contents], [data-article-mobile-contents]")).toHaveCount(0);
-  await page.goto("/company/blog/card-payment-refunds#what-refunded-means");
+  await expect(page).toHaveURL(bookmarkedArticle);
   const heading = page.locator("#what-refunded-means h2");
   await expect(heading).toBeInViewport();
   for (let attempt = 0; attempt < 3; attempt++) {
     await page.reload({ waitUntil: "networkidle" });
+    await expect(page).toHaveURL(bookmarkedArticle);
     await expect(heading).toBeInViewport();
   }
   const initialPosition = await page.evaluate(() => scrollY);

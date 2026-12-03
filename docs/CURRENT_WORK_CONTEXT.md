@@ -2,6 +2,10 @@
 
 Updated 3 December 2026. This is the public contributor summary. Supplied documents, research, captures and detailed verification receipts remain in the ignored private workspace. Git history preserves earlier status records.
 
+## Saved-section test setup correction, 3 December 2026
+
+The next hosted run exposed a timing-dependent setup race in the Blog reload test without a contents menu. The test opened an article, immediately navigated within the same document, then refreshed. Event traces show initial router hydration removed the newly added fragment before refresh. The test now opens the complete bookmarked URL directly and verifies that URL before and after each of its three reloads. Viewport, reading-position and Back checks remain intact. Forty-five direct-bookmark reloads passed locally. Website scrolling code is unchanged; the observed early same-document navigation race is recorded separately in private evidence. Fresh full local and hosted checks are required for this candidate before merge or deployment.
+
 ## Hosted check time limit correction, 3 December 2026
 
 PR #82 reached the existing 60-minute GitHub job limit after the full website suite passed. The log confirms 1,984 accessibility cases and a clean dependency audit, followed by successful production SEO assertions; cancellation interrupted the SEO command before the packaging steps could run. That run is incomplete and is not release approval. The workflow time limit is raised to 90 minutes while preserving every check, pinned action, permission and runtime. The four local release gates and upstream checks are being rerun for the corrected candidate. Website content, design, pricing and indexing policy are unchanged. No merge or deployment has occurred.
