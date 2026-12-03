@@ -18,12 +18,12 @@ export const accountDetails = [
 
 export const connectionOptions = [
   { title: "Shopify", owner: "Merchant", text: "Use the approved payment app. The store owner connects the account and activates the provider.", label: "Shopify integration", href: "/resources/shopify-gateway-integration" },
-  { title: "WooCommerce", owner: "Merchant or web team", text: "Follow the guide for the documented plugin. Check your hosting and plugin requirements first.", label: "WooCommerce integration", href: "/resources/woocommerce-gateway-integration" },
+  { title: "WooCommerce", owner: "Merchant or web team", text: "Use the Visa Acceptance Solutions plugin. This walkthrough covers WordPress.com. Confirm the hosting and plugin requirements with your web team before setup.", label: "WooCommerce integration", href: "/resources/woocommerce-gateway-integration" },
   { title: "Custom website", owner: "Developer", text: "Connect Cybersource Unified Checkout. Your website needs a secure server to create checkout sessions and verify payment results.", label: "Checkout integration", href: "/developers/api-reference" },
 ] as const;
 
 export const gettingStartedArticle: DocArticle = {
-  introduction: "Set up checkout for your approved Trolleys merchant account. Choose your website, check your account details and prepare your team for testing.",
+  introduction: "Connect your approved Trolleys merchant account to online checkout. Choose Shopify, WooCommerce or a custom website, confirm your account details, then connect and test before launch.",
   prerequisites: [],
   sections: [
     {
@@ -56,9 +56,9 @@ export const gettingStartedArticle: DocArticle = {
     },
     {
       id: "complete-payment",
-      title: "5. Agree the testing and launch handoff",
-      paragraphs: ["Account approval comes before connection testing. Confirm your payment setup is ready before taking customer payments."],
-      outcome: "Your team has an agreed test plan, clear owners and a separate decision on live launch readiness.",
+      title: "5. Connect, test and confirm launch",
+      paragraphs: ["Account approval does not turn on website checkout. Testing and live launch are separate steps."],
+      outcome: "Your team has completed the agreed checks and recorded its decision on live launch readiness.",
       aliases: ["implementation-handoff", "credentials", "completion-policy", "checkout-recovery", "checkout-validation"],
     },
   ],
@@ -69,7 +69,7 @@ export const gettingStartedContents = [
   { id: "integration-access", title: "Match your accounts" },
   { id: "portal-access", title: "Portal access" },
   { id: "payment-methods", title: "Payment methods" },
-  { id: "complete-payment", title: "Before launch" },
+  { id: "complete-payment", title: "Connect and launch" },
 ];
 
 /** Review dependencies, not a second copy of the guide. Consumed only by engineering tools. */

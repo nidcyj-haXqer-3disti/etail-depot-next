@@ -8,7 +8,7 @@ export const brandAccountRecordsArticle: BlogArticle = {
   "searchTitle": "Payment accounts for separate brands and DBAs",
   "relatedPaths": [
     "/company/blog/merchant-id",
-    "/company/blog/processing-discounts-multiple-merchant-accounts"
+    "/company/blog/add-storefront-domain-payment-account"
   ],
   "author": {
     "name": "Etail Depot",

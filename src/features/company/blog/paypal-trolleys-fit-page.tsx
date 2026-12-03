@@ -4,7 +4,7 @@ import { paypalTrolleysFitArticle } from "./paypal-trolleys-fit-content";
 
 export function PaypalTrolleysFitPage() {
   return <BlogArticlePage article={paypalTrolleysFitArticle}>
-    <p>The payment service chosen at launch can remain a good fit for years. Growth does not automatically make it obsolete. But a store with staff, repeat customers and several brands has different questions from a business collecting its first payment.</p>
+    <p>The payment service chosen at launch can remain a good fit for years. Growth does not automatically make it obsolete. But a store with staff, repeat customers and <Link href="/use-cases/online-businesses#plan-your-store" prefetch={false}>several brands</Link> has different questions from a business collecting its first payment.</p>
     <p>The useful comparison is between the arrangements those businesses can actually use. “PayPal versus Trolleys” is too broad until the merchant identifies the checkout product, account scope and work it wants the provider to support.</p>
 
     <section id="compare-the-arrangements" aria-labelledby="compare-the-arrangements-title">

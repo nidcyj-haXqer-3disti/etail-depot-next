@@ -17,6 +17,9 @@ export const creditDebitArticle: BlogArticle = {
     { id: "checkout-checks", title: "Make both work at checkout" },
   ],
   sources: [
+    { label: "Mastercard: Identification conditions and U.S. qualifications", href: "https://www.mastercard.com/content/dam/mccom/shared/business/support/rules-pdfs/mastercard-rules.pdf" },
+    { label: "Visa: Identification and merchant cash-disbursement rules", href: "https://usa.visa.com/dam/VCOM/download/about-visa/visa-rules-public.pdf" },
+    { label: "Visa: Conditional cash-back acceptance", href: "https://www.visa.com/en-us/support/visa-rules" },
     { label: "CFPB: Credit, debit and prepaid card differences", href: "https://www.consumerfinance.gov/ask-cfpb/how-are-prepaid-cards-debit-cards-and-credit-cards-different-en-433/" },
     { label: "Visa: Merchant pricing and interchange", href: "https://www.visa.com/en-us/support/business/regulation-fees" },
     { label: "Federal Reserve: Debit interchange and routing", href: "https://www.federalreserve.gov/paymentsystems/regii-about.htm" },

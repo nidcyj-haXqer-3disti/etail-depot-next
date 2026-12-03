@@ -14,6 +14,7 @@ export const refundAbuseArticle: BlogArticle = {
     { label: "Stripe: Refund abuse, review and legitimate customers", href: "https://stripe.com/resources/more/refund-abuse" },
     { label: "Stripe: Refund history, destinations and outcomes", href: "https://docs.stripe.com/refunds" },
     { label: "Stripe: Responding to the actual dispute claim", href: "https://docs.stripe.com/disputes/responding" },
+    { label: "USPS: Insured domestic claims and retaining damaged package evidence", href: "https://www.usps.com/help/claims.htm" },
     { label: "Etail Depot: Customer remedies, refunds and dispute responsibilities", href: "/company/legal/merchant-services" },
   ],
 };

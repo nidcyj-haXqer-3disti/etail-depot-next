@@ -43,7 +43,7 @@ export function MerchantAccountsPage() {
       <h2 id="after-approval-title">Connect the approved account</h2>
       <p>Account approval does not by itself connect a website checkout. Confirm the store, approved payment methods and gateway configuration before accepting payments.</p>
       <p>With Trolleys, the <strong>Back Office Operations Portal</strong> provides merchant account activity and funding records. The <strong>Cybersource Business Center</strong> provides gateway settings and transaction records for the relevant account. Use the account mapping in your welcome information: a merchant ID, gateway organization ID and user login are different identifiers.</p>
-      <p>If you operate several stores or DBAs, check which merchant account and gateway belong to each one. A DBA is a trading name, not automatically a separate legal company. An additional merchant account needs the applicable setup and approval; adding a name to a website does not create it.</p>
+      <p>If you operate several stores or DBAs, <Link href="/developers/getting-started#integration-access" prefetch={false}>check which merchant account and gateway belong to each one</Link>. A DBA is a trading name, not automatically a separate legal company. An additional merchant account needs the applicable setup and approval; adding a name to a website does not create it.</p>
       <p>Once access is ready, follow the <Link href="/developers/getting-started" prefetch={false}>steps after merchant account approval</Link> for your connection. Check a complete payment journey in the approved test environment before arranging any separately authorized live validation.</p>
     </section>
     <section id="follow-your-funds" aria-labelledby="follow-your-funds-title">

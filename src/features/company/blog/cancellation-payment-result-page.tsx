@@ -1,0 +1,35 @@
+import Link from "next/link";
+import { BlogArticlePage } from "./article-page";
+import { cancellationPaymentResultArticle } from "./cancellation-payment-result-content";
+
+export function CancellationPaymentResultPage() {
+  return <BlogArticlePage article={cancellationPaymentResultArticle}>
+    <p>The customer asks to cancel. Support replies promptly. A few minutes later, the warehouse releases the order and the store captures its payment.</p>
+    <p>No one had to ignore the request deliberately. Support could be working from a message, the warehouse from an earlier picking list and the payment integration from a scheduled instruction. The merchant has a coordination problem before it has a refund problem.</p>
+    <section id="stop-the-next-action" aria-labelledby="stop-the-next-action-title">
+      <h2 id="stop-the-next-action-title">The request must reach whoever acts next</h2>
+      <p>Where a cancellation is still being reviewed, make that state visible to the people and systems that could release goods or capture the payment. Decide which actions pause during the review and who can resolve it. A note that only the support team reads is not an effective hold.</p>
+      <p>Ask what happens if a capture is already queued when the cancellation arrives. Does the responsible process check the current order state before acting? Can staff see a capture already in progress? If someone rejects the cancellation under the applicable terms, who releases the hold? These questions belong in the operating arrangement, not in an improvised exchange after the customer has been charged.</p>
+      <p>Do not assume the storefront controls every participant. Shopify warns that a third party fulfillment service may need a cancellation through its own system. A warehouse acknowledgment and a payment result answer different questions; the business needs both when both processes have begun.</p>
+      <p>Packing started, a label printed and a parcel handed to the carrier are different facts. Find the last confirmed event and get a direct answer from the team controlling the parcel before saying it can no longer be stopped. If a canceled order nevertheless ships, retain the cancellation and dispatch times, tell the customer what happened and arrange the next permitted action. A requested carrier stop is not a confirmed recovery. Do not quietly reinstate a charge because the goods left by mistake; establish the customer agreement and supported remedy instead.</p>
+      <p>For a split order, identify the items the customer wants canceled and the status of each fulfillment. One parcel may already be on its way while another is still on the shelf. Shopify documents that a partially fulfilled order cannot simply be canceled as a whole through its ordinary cancellation action; the appropriate follow-up depends on its actual state. Keep the affected items, allocated amounts and individual warehouse acknowledgments together. Stopping the unfinished shipment does not automatically cancel the delivered items or return money already collected for them.</p>
+      <p>An initial customer reply can acknowledge the request without claiming everything has stopped. Once the team knows the outcome, it can explain whether the order was stopped, whether goods had already left and what happened to the payment. That is more useful than a quick confirmation which later has to be withdrawn.</p>
+    </section>
+    <section id="establish-the-payment-result" aria-labelledby="establish-the-payment-result-title">
+      <h2 id="establish-the-payment-result-title">Find out what happened to the payment</h2>
+      <p>Start with the current gateway record for the correct merchant account and original operation. A local cancellation label does not tell you whether the card was only authorized, whether capture occurred or whether a correction has already been attempted.</p>
+      <p>An uncaptured authorization may need a supported reversal. A submitted capture may qualify for a void while it remains eligible. A payment that has progressed beyond that point may need a refund. The supported action depends on the processor, account and actual state, not simply how recently the customer ordered.</p>
+      <p>Cybersource’s void documentation makes an important boundary clear: a capture cannot be voided through that process after it has already been sent to the processor. It also explains that voiding a capture can leave the authorization hold in place. Releasing that unused authorization is a separate supported action, where available.</p>
+      <p>That distinction prevents a common misunderstanding. “The capture was voided” does not necessarily mean “the customer’s available balance has already returned.” The explanation to the customer should describe the confirmed action without inventing a bank release time.</p>
+    </section>
+    <section id="confirm-the-correction" aria-labelledby="confirm-the-correction-title">
+      <h2 id="confirm-the-correction-title">A correction also needs a confirmed result</h2>
+      <p>A void or reversal can lose its response, just as a capture can. Cybersource’s recovery guidance requires checking the correction’s outcome. An error on the merchant’s screen is not enough to conclude it failed and issue a different correction immediately.</p>
+      <p>Keep the original payment reference, the correction reference and the last verified status together. Give unresolved cases one owner. If the team cannot establish the outcome through the supported lookup and reporting process, escalate that specific operation rather than trying another payment action to see what happens.</p>
+      <p>For Trolleys merchants, the <Link href="/developers/developer-tools#support-handoff" prefetch={false}>support handoff</Link> identifies the account, references and details safe to share for investigation. Merchant account and gateway records help establish the activity; a customer’s banking screenshot alone does not tell your team which operation it should send next.</p>
+      <p>Keep the canceled order’s original items, agreed total and payment references available, even when nothing shipped. Record the cancellation request, any warehouse acknowledgment and each financial action as later events. Shopify distinguishes canceling an order from deleting it, and retains restocking and refund details in the order timeline. Clearing an order from the open list should not remove the history needed to explain a remaining hold, a later refund or a customer complaint.</p>
+      <p>Close the case when the order treatment and payment treatment are both established, and the customer has the appropriate confirmation. A refund submitted for processing still needs its status tracked. An unresolved payment should remain visible even if nothing will ship.</p>
+      <p>The best cancellation process prevents avoidable collection while the request is pending and can account for a payment already in motion. Speed matters, but a reassuring reply is only useful when the business can follow through on it.</p>
+    </section>
+  </BlogArticlePage>;
+}

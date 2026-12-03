@@ -11,6 +11,8 @@ export const erpPaymentsArticle: BlogArticle = {
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [],
   sources: [
+    { label: "Microsoft: CSV separators and import preview", href: "https://support.microsoft.com/en-us/excel/get-started/import-or-export-text-txt-or-csv-files" },
+    { label: "Microsoft: Source column changes and query errors", href: "https://learn.microsoft.com/en-us/power-query/dealing-with-errors" },
     { label: "Microsoft: Applying payments and reconciling bank entries", href: "https://learn.microsoft.com/en-us/dynamics365/business-central/receivables-how-reconcile-payments-auto-application" },
     { label: "Oracle: Applying receipts across open invoices", href: "https://docs.oracle.com/en/cloud/saas/financials/26a/faofc/guidelines-for-applying-receipts-and-on-account-credit-memos.html" },
     { label: "Stripe: Payout composition and reporting limits", href: "https://docs.stripe.com/reports/payout-reconciliation" },

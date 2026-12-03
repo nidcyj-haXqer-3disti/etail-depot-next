@@ -15,8 +15,8 @@ const fixture: Inputs = {
 describe("source search review", () => {
   it("accounts for the exact approved inventory without declaring Google indexing", () => {
     const report = reviewSearchPolicy();
-    expect(report.totals).toEqual({ contentPages: 4146, eligiblePages: 4130, excludedPages: 16 });
-    expect(report.blog).toEqual({ articles: 392, eligibleArticles: 392, heldArticles: 0 });
+    expect(report.totals).toEqual({ contentPages: 4361, eligiblePages: 4130, excludedPages: 231 });
+    expect(report.blog).toEqual({ articles: 607, eligibleArticles: 392, heldArticles: 215 });
     expect(report.developers).toEqual({ pages: 8, eligiblePages: 5 });
     expect(report.pages.map(row => row.path)).toEqual(PUBLIC_CONTENT_PATHS);
     expect(report.pages.filter(row => row.eligibility === "eligible").map(row => row.path)).toEqual(INDEXABLE_PUBLIC_PATHS);

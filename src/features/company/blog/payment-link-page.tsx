@@ -14,7 +14,7 @@ export function PaymentLinkPage() {
     </section>
     <section id="create-the-request" aria-labelledby="create-the-request-title">
       <h2 id="create-the-request-title">Create the request</h2>
-      <p>Once access is confirmed, sign in to the Cybersource Business Center for the correct store and open <strong>Pay by Link</strong>. This is your payment gateway account, separate from the Back Office Operations Portal.</p>
+      <p>Once access is confirmed, sign in to the <Link href="/developers/getting-started#portal-access" prefetch={false}>Cybersource Business Center for the correct store</Link> and open <strong>Pay by Link</strong>. This is your payment gateway account, separate from the Back Office Operations Portal.</p>
       <p>Create a request with a description the customer will recognize and the agreed amount. Use a fixed price when the purchase has a set total. Check the available currency, quantity, shipping and expiry options in your account. The Business Center’s <strong>Support → Help</strong> section has instructions for its current screens.</p>
       <p>A payment link is not necessarily limited to one customer or one payment. Cybersource describes Pay by Link as suitable for sharing the same link with multiple customers. Confirm its expiry and whether it remains usable after a payment before sending it for a single agreed order. Keep the order reference in your records and the accompanying message so each completed payment can be matched to the right purchase.</p>
     </section>

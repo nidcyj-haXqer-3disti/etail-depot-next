@@ -24,9 +24,9 @@ export default function OnlineBusinessesPage() {
       <CommercialStructuredData path="/use-cases/online-businesses" page={pageDetails} />
       <section className="online-business-hero" aria-labelledby="online-business-title">
         <div className="page-container online-business-intro">
-          <div><p className="eyebrow">Online businesses</p><h1 id="online-business-title">Payments for your{" "}<br /><span>next online store.</span></h1></div>
+          <div><p className="eyebrow">Online businesses</p><h1 id="online-business-title">Payments for your{" "}<br /><span>online stores.</span></h1></div>
           <div className="online-business-copy">
-            <p>Connect your store with Trolleys, an Etail Depot service. Get guidance on your merchant account and checkout setup.</p>
+            <p>One store or several brands, connect each checkout to the right merchant account. Trolleys, an Etail Depot service, helps you plan setup and keep payment records organized.</p>
             <div className="online-business-actions">
               <PaymentPortalLink intent="register" />
               <SalesContactLink className="consumer-text-link">Talk with our team</SalesContactLink>
@@ -44,21 +44,21 @@ export default function OnlineBusinessesPage() {
           <div>
             <p className="eyebrow">Before you connect</p>
             <h2 id="store-setup-title">Another store or brand?</h2>
-            <p>A new website does not automatically need another merchant ID. We can help you confirm the account setup for your store and trading name.</p>
-            <p className="online-store-support">Already use Trolleys? <Link prefetch={false} href="/company/contact#account-support">Get account support</Link>.</p>
+            <p>Keep sales, refunds and payouts tied to the right store. Start with the legal company, the name customers know and the website where they pay.</p>
+            <p className="online-store-support">Already approved? <Link prefetch={false} href="/developers/getting-started#integration-access">Match your store and accounts</Link>. Need help? <Link prefetch={false} href="/company/contact#account-support">Get account support</Link>.</p>
           </div>
           <ul className="online-store-paths">
             <li>
+              <h3><Link prefetch={false} href="/company/blog/add-storefront-domain-payment-account#same-owner">Another website</Link></h3>
+              <p>Another domain does not automatically need a new merchant ID (MID). Confirm that the existing account covers the website, products and customer terms before connecting checkout.</p>
+            </li>
+            <li>
               <h3><Link prefetch={false} href="/resources/merchant-account-setup#additional-mid">Adding another DBA</Link></h3>
-              <p>See how to request another merchant account under the same company. Account approval is required.</p>
+              <p>DBA means doing business as: the name customers know. Under the same LLC or corporation, you can request another MID for a new DBA. Approval and setup are required.</p>
             </li>
             <li>
-              <h3><Link prefetch={false} href="/resources/woocommerce-gateway-integration">Connecting WooCommerce</Link></h3>
-              <p>Follow the WordPress.com setup guide. Other hosts need a setup check.</p>
-            </li>
-            <li>
-              <h3><Link prefetch={false} href="/developers/getting-started">Your account is approved</Link></h3>
-              <p>Match your store to the account details in your welcome email, then choose your checkout connection.</p>
+              <h3><Link prefetch={false} href="/company/contact#account-support">Different legal company</Link></h3>
+              <p>A company with a different legal identity needs an account review, even if the owners are the same. Ask our team which application to use.</p>
             </li>
           </ul>
         </section>

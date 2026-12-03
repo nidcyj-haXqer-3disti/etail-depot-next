@@ -50,6 +50,8 @@ export function CreditDebitPage() {
     </section>
     <section id="checkout-checks" aria-labelledby="checkout-checks-title">
       <h2 id="checkout-checks-title">Make both work at checkout</h2>
+      <p>A request for customer identification needs a defined purpose too. Mastercard’s rules generally allow requesting additional identification but prohibit making it a condition of acceptance unless the information is needed to complete the transaction or another applicable rule permits or requires it. Visa has its own conditions, including a face-to-face suspected-fraud exception in the U.S. Do not turn that exception into an automatic demand for an identity-document upload on every online order. Confirm the applicable rule and use the provider’s approved verification process, collecting only what the legitimate task needs.</p>
+      <p>Cash back at a physical checkout is another separate capability. Visa describes it as conditional on the country, card type and issuer location. Before offering it, confirm account eligibility, device and authentication support, amount limits, cash handling and the required records with your provider. It is not a refund, a payout to your business or an instruction to increase an ordinary online sale and hand over the difference. Card acceptance alone does not establish cash-back support for a Trolleys account.</p>
       <p>Most customers want to pay and receive a clear result. Keep the card choice simple while preparing your team for the differences behind it.</p>
       <ol>
         <li><strong>Confirm acceptance.</strong> Ask which credit, debit and prepaid cards your account and checkout support. A logo on your website does not activate a payment method.</li>

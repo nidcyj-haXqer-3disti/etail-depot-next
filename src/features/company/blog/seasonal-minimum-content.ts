@@ -8,7 +8,7 @@ export const seasonalMinimumArticle: BlogArticle = {
   "searchTitle": "Monthly processing minimums for seasonal businesses",
   "relatedPaths": [
     "/company/blog/fixed-vs-variable-expenses",
-    "/company/blog/cash-flow-statement"
+    "/company/blog/how-many-months-for-processing-cost-comparison"
   ],
   "author": {
     "name": "Etail Depot",

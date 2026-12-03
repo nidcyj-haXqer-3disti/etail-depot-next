@@ -12,7 +12,7 @@ export function ReopeningAccountPage() {
       <h2 id="status-title">First establish what the account is allowed to do.</h2>
     <p>Distinguish an open but quiet account from one that was restricted, formally paused under a supported arrangement or closed. Ask the provider to confirm the current status and any steps required before new processing. Do not infer permission from the presence of a login screen or an old API key.</p>
     <p>If the account remains open, compare the proposed reopening with its approved business, websites, methods and conditions. New products, longer delivery times or a different seller may require more than a routine restart. Tell Trolleys what the business now intends to do and obtain required approval before accepting the changed activity.</p>
-    <p>Do not try to discover the account’s status by submitting repeated live charges. Use the provider’s approved verification and testing process after the account path is clear.</p>
+    <p>Do not try to discover the account’s status by submitting repeated live charges. Use the provider’s <Link href="/developers/testing" prefetch={false}>approved verification and testing process</Link> after the account path is clear.</p>
     </section>
 
     <section id="operating-memory" aria-labelledby="operating-memory-title">

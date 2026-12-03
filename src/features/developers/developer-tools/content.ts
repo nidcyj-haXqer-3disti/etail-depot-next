@@ -32,7 +32,7 @@ export const developerToolsArticle: DocArticle = {
         { title: "What you checked", text: "Whether the original operation appears in Cybersource, whether its result was verified, and what recovery has already run. Describe any reporting delay or unresolved attempt." },
       ],
       note: { title: "Share references, not secrets", text: "Use the approved support channel. Remove card numbers, security codes, passwords, API secrets, private certificates, complete tokens, cookies and authorization headers. Share only necessary redacted diagnostics, not a full network or HAR export. Do not post customer records in a public issue or chat." },
-      outcome: "Support can identify the original attempt, understand the problem and see what has already been checked without receiving secrets.",
+      outcome: "For a planned change, the account setup, responsibilities and test scope are clear. For an issue, support can identify the original attempt and what has already been checked without receiving secrets.",
       link: { label: "Contact integration support", href: "/company/contact#integration" },
     },
   ],

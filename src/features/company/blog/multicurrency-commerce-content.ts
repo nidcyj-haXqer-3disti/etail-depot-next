@@ -11,6 +11,7 @@ export const multicurrencyCommerceArticle: BlogArticle = {
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [],
   sources: [
+    { label: "Chase: Currency conversion for returned purchases", href: "https://www.chase.com/content/dam/chase-ux/feed/cmaonline/Chase/COL00067.pdf" },
     { label: "Stripe: Charge currencies, settlement currencies and issuer conversion", href: "https://docs.stripe.com/currencies" },
     { label: "Shopify: Local pricing and exchange-rate exposure", href: "https://help.shopify.com/en/manual/international/pricing/exchange-rates" },
     { label: "Shopify: Local-currency refunds and conversion differences", href: "https://help.shopify.com/en/manual/international/pricing/refunds" },

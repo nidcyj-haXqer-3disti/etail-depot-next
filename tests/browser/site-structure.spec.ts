@@ -128,7 +128,7 @@ test("online business use case owns the merchant walkthrough and preserves navig
   if (await navigation.locator(".public-domain-use-cases").getAttribute("open") === null) await navigation.locator("summary").filter({hasText:/^Use cases$/}).click();
   await navigation.getByRole("link", { name: "Online businesses", exact: true }).click();
   await expect(page).toHaveURL(/\/use-cases\/online-businesses$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Payments for your\s*next online store\./);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Payments for your\s*online stores\./);
   await expect(page.locator(".payment-service-explorer")).toHaveCount(1);
   await expect(page.locator("#payment-channels")).toContainText("Payment requests");
   await expect(page.locator("#fees, #payment-operations")).toHaveCount(0);

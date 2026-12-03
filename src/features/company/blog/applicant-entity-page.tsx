@@ -12,7 +12,7 @@ export function ApplicantEntityPage() {
       <h2 id="seller-first-title">Start with the seller customers are buying from.</h2>
     <p>Identify the business responsible for the sale, its contractual obligations and the approved arrangement for receiving funds. Follow that identity through the storefront terms, invoices, bank records and intended merchant agreement. Imagine a customer asking for a refund after the new store opens. If finance must first decide whether the parent or subsidiary made the sale, the application left a business decision unresolved.</p>
     <p>If the new store is another DBA of the same company, the discussion concerns an additional trading name and the appropriate account scope. If a subsidiary is the seller, another legal entity is involved. A parent’s existing merchant approval should not be assumed to cover it.</p>
-    <p>Trolleys’ <Link href="/resources/merchant-account-setup" prefetch={false}>additional location process</Link> is described for another DBA under the same LLC or corporation. A different legal company requires confirmation of the correct application. Using one login to view authorized accounts does not make the underlying companies interchangeable.</p>
+    <p>Trolleys’ <Link href="/resources/merchant-account-setup#additional-mid" prefetch={false}>additional location process</Link> is described for another DBA under the same LLC or corporation. A different legal company requires confirmation of the correct application. Using one login to view authorized accounts does not make the underlying companies interchangeable.</p>
     </section>
 
     <section id="new-subsidiary" aria-labelledby="new-subsidiary-title">

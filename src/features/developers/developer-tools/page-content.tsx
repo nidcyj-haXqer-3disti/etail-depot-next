@@ -92,9 +92,25 @@ function HostedTools() {
   </details></div></>;
 }
 
+function ChangeBrief() {
+  return <>
+    <div className="docs-details"><details>
+      <summary>Planning a checkout change?<span aria-hidden="true">+</span></summary>
+      <p>Share these four details with your web team and Trolleys implementation contact before development begins.</p>
+      <dl className="docs-facts">
+        <div><dt>What is changing</dt><dd>Name the current and planned checkout connection, your platform or custom stack, and the affected domains. State whether you are switching providers, adding a website or DBA, or setting up a different legal company.</dd></div>
+        <div><dt>Accounts and access</dt><dd>Match each store and DBA to its approved processing MID, gateway account and test or production environment. Flag missing approval, access or wallet setup before implementation.<br /><Link prefetch={false} className="docs-text-link" href="/developers/getting-started#integration-access">Confirm the store and account mapping</Link></dd></div>
+        <div><dt>Earlier payments</dt><dd>Identify who will handle earlier orders, refunds, disputes and any recurring payments. Keep the access they need. Saved payment details and subscriptions do not move automatically.<br /><Link prefetch={false} className="docs-text-link" href="/use-cases/switch-merchant-services#service-section-3">Plan for existing payment obligations</Link></dd></div>
+        <div><dt>Owners and launch</dt><dd>Name the merchant contact, web developer and implementation contact. Agree who will build, test, approve launch and monitor the connection. Confirm the scope and authorization for live checks before moving new payments.<br /><Link prefetch={false} className="docs-text-link" href="/developers/testing#production-readiness">Agree the live checks and launch decision</Link></dd></div>
+      </dl>
+    </details></div>
+    <h3>Reporting a checkout problem</h3>
+  </>;
+}
+
 export function DeveloperToolsPage() {
   return <ReadingGuide title="Tools" article={developerToolsArticle} jsonLd={developerJsonLd("developer-tools")}
     navigation={<DeveloperNavigation current="developer-tools" />} contents={developerToolsContents}
     heading={<span className="docs-audience">Cybersource resources · Merchant account tools</span>}
-    sectionContent={{ "integration-tools": <IntegrationTools />, "sandbox-tools": <SandboxTools />, "troubleshooting": <Troubleshooting />, "account-records": <AccountRecords />, "payment-requests": <HostedTools /> }} />;
+    sectionContent={{ "integration-tools": <IntegrationTools />, "sandbox-tools": <SandboxTools />, "troubleshooting": <Troubleshooting />, "account-records": <AccountRecords />, "payment-requests": <HostedTools />, "support-handoff": <ChangeBrief /> }} />;
 }

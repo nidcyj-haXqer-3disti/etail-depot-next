@@ -43,7 +43,8 @@ describe("Search presentation matches the page purpose", () => {
   it("distinguishes documentation from service pages without changing navigation labels or URLs", () => {
     for (const page of DEVELOPER_NAVIGATION) {
       const metadata = servicePageMetadata(page.href);
-      expect(metadata.title).toEqual({ absolute: `${page.label} | Etail Depot` });
+      const searchTitle = page.slug === "getting-started" ? "Connect Your Merchant Account to Online Checkout" : page.label;
+      expect(metadata.title).toEqual({ absolute: `${searchTitle} | Etail Depot` });
       expect(metadata.alternates).toEqual({ canonical: `${canonicalOrigin}${page.href}` });
       expect(metadata.description).toBe(developerPageDetails[page.href].description);
       expect(page.label).not.toContain("Documentation");

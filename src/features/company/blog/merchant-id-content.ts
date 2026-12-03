@@ -7,7 +7,7 @@ export const merchantIdArticle: BlogArticle = {
   description: "A merchant ID, or MID, identifies a merchant within a payment processing arrangement. It helps your provider locate the account behind a payment. When someone asks for your MID, check which provider and account they mean before sending a number.",
   summary: "Find your merchant ID, distinguish it from gateway and payment references, and keep the right account details together for support.",
   searchTitle: "What is a merchant ID (MID)? How to find yours",
-  relatedPaths: ["/company/blog/merchant-category-codes", "/company/blog/merchant-accounts-and-acquiring"],
+  relatedPaths: ["/company/blog/payment-provider-separate-brands", "/company/blog/merchant-accounts-and-acquiring"],
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [
     { id: "what-mid-identifies", title: "What your merchant ID identifies" },

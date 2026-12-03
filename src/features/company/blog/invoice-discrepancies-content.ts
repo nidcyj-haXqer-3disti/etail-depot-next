@@ -11,6 +11,7 @@ export const invoiceDiscrepanciesArticle: BlogArticle = {
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [],
   sources: [
+    { label: "Visa: Agreed amounts, tips and payment adjustments", href: "https://usa.visa.com/dam/VCOM/global/support-legal/documents/merchants-dispute-management-guidelines.pdf" },
     { label: "BILL: Invoice discrepancies and their causes", href: "https://www.bill.com/blog/how-to-resolve-invoice-discrepancies" },
     { label: "Microsoft: Matching invoice prices and received quantities", href: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/accounts-payable-invoice-matching" },
     { label: "Stripe: Credit notes, invoice balances and refunds", href: "https://docs.stripe.com/invoicing/dashboard/credit-notes" },

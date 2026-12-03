@@ -12,7 +12,7 @@ export function FailedAttemptCostsPage() {
       <h2 id="read-the-failed-attempts-title">The fee may be a symptom</h2>
     <p>A customer retrying after an understandable decline is one situation. A checkout repeatedly submitting the same request is another. So is a fraud attack generating attempts against stolen card details. A total labeled “declines” compresses very different operating problems into one number.</p>
     <p>Start with a small set of payment records behind the increase. Look for attempts grouped around the same order, repeated technical errors or a sudden change unrelated to legitimate sales. This is evidence for the integration or risk team, rather than a reason to loosen fraud controls or repeatedly retry a rejected card.</p>
-    <p>An error also does not always establish that nothing happened. A connection can fail after a request has reached another system. The application needs to resolve the original payment’s status before creating a new one. Otherwise a customer can acquire a duplicate payment problem while the merchant is trying to fix a failed payment problem.</p>
+    <p>An error also does not always establish that nothing happened. A connection can fail after a request has reached another system. The application needs to <Link href="/developers/api-reference#uncertain-result" prefetch={false}>resolve the original payment’s status</Link> before creating a new one. Otherwise a customer can acquire a duplicate payment problem while the merchant is trying to fix a failed payment problem.</p>
     </section>
 
     <section id="a-price-for-which-event" aria-labelledby="a-price-for-which-event-title">

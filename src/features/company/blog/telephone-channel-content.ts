@@ -25,6 +25,10 @@ export const telephoneChannelArticle: BlogArticle = {
       "title": "Consider everything that listens to the call."
     },
     {
+      "id": "live-video-orders",
+      "title": "A live video sale still needs a defined payment route"
+    },
+    {
       "id": "customer-record",
       "title": "The caller still needs a clear purchase record."
     }

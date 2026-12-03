@@ -7,8 +7,8 @@ export const conditionalLaunchArticle: BlogArticle = {
   "summary": "An approval message is only useful when the business knows what it can do next.",
   "searchTitle": "Conditional Merchant Approval: Payments, Payouts and Launch",
   "relatedPaths": [
-    "/company/blog/website-unfinished-merchant-application",
-    "/company/blog/high-risk-merchant-accounts"
+    "/company/blog/get-a-merchant-account",
+    "/company/blog/payment-gateway-testing"
   ],
   "author": {
     "name": "Etail Depot",

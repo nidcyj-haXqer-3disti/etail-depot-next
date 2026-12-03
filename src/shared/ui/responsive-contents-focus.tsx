@@ -33,7 +33,7 @@ export function ResponsiveContentsFocus({ rootSelector, desktopSelector, mobileS
 }) {
   useEffect(() => {
     const root = document.querySelector(rootSelector);
-    if (!root) return;
+    if (!root || !root.querySelector(`${desktopSelector}, ${mobileSelector}`)) return;
     const query = window.matchMedia(`(max-width: ${breakpoint}px)`);
     let previous: HTMLElement | null = null;
     const inContents = (target: EventTarget | null): target is HTMLElement =>

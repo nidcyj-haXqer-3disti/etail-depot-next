@@ -1,10 +1,10 @@
 {
   "reviewed": "2026-11-05",
   "scope": {
-    "corePages": 440,
+    "corePages": 655,
     "iso20022Pages": 3455,
     "independent8583Pages": 251,
-    "contentPages": 4146,
+    "contentPages": 4361,
     "sitemapPages": 4130
   },
   "iso20022": {

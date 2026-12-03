@@ -10,7 +10,7 @@ export function SetupFeeScopePage() {
     <section id="what-ready-means" aria-labelledby="what-ready-means-title">
       <h2 id="what-ready-means-title">Ready for the first payment is an incomplete finish line</h2>
     <p>A working Pay button is important. So is what happens after it is pressed. The order needs the correct status. A repeated request should not produce an avoidable duplicate. The team needs to understand where a refund is issued and how its records relate to the original payment.</p>
-    <p>These are appropriate acceptance questions for implementation work. They are not a promise that every setup service includes custom development. A provider creating the merchant account and a web team implementing checkout may have different responsibilities. The scope needs to say where each one stops.</p>
+    <p>These are appropriate <Link href="/developers/testing#acceptance-tests" prefetch={false}>acceptance questions for implementation work</Link>. They are not a promise that every setup service includes custom development. A provider creating the merchant account and a web team implementing checkout may have different responsibilities. The scope needs to say where each one stops.</p>
     <p>The same applies to account approval. Technical configuration does not itself authorize every business activity or payment method. A developer can complete an integration while an account still has conditions to satisfy. Calling both steps “setup” invites a misunderstanding about what is ready.</p>
     </section>
 

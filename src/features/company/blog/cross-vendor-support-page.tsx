@@ -10,7 +10,7 @@ export function CrossVendorSupportPage() {
     <section id="one-history-next-action" aria-labelledby="one-history-next-action-title">
       <h2 id="one-history-next-action-title">Keep one history and assign the next question</h2>
     <p>Start with verified facts: the account, relevant time zone, order and provider references, observed states and the precise result being investigated. Separate what a system reports from what someone assumes it means. A successful authorization, a capture and a funded amount are different events.</p>
-    <p>Use the designated secure channels and disclose only what the investigation needs. Passwords, full card numbers and broad exports of unrelated customers do not belong in a shared email thread. The merchant can maintain a short case summary without collecting sensitive payment data.</p>
+    <p>Use the designated secure channels and disclose only what the investigation needs. Passwords, full card numbers and broad exports of unrelated customers do not belong in a shared email thread. The merchant can maintain a <Link href="/developers/developer-tools#support-handoff" prefetch={false}>short case summary</Link> without collecting sensitive payment data.</p>
     <p>Then identify the next unresolved question and the party able to answer it. If the gateway has confirmed submission, the next action should be specific about what the responsible processing team must verify. If the storefront did not update, the developer may need a confirmed payment result rather than another attempt to charge the customer.</p>
     <p>Do not resubmit an uncertain payment merely to make the screens agree. Establish the original result through the provider’s supported recovery process first.</p>
     </section>

@@ -11,6 +11,7 @@ export const pointOfSaleArticle: BlogArticle = {
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [],
   sources: [
+    { label: "Shopify: Locking POS when stepping away", href: "https://help.shopify.com/en/manual/sell-in-person/shopify-pos/process-sales-transaction" },
     { label: "Square: Connecting orders, payments and fulfillment", href: "https://developer.squareup.com/docs/orders-api/what-it-does" },
     { label: "Shopify: On-hand, available and committed inventory", href: "https://help.shopify.com/en/manual/inventory-and-locations/fundamentals/inventory-states" },
     { label: "Shopify: Returns, refunds and restocking in POS", href: "https://help.shopify.com/en/manual/sell-in-person/shopify-pos/order-management/complete-refund-orders" },

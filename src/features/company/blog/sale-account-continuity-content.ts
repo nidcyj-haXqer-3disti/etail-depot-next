@@ -26,6 +26,7 @@ export const saleAccountContinuityArticle: BlogArticle = {
     }
   ],
   "sources": [
+    { label: "PCI SSC: Evaluating changed payment systems and supporting providers", href: "https://www.pcisecuritystandards.org/faqs/1317/" },
     {
       "label": "Trolleys: Business information and approved account scope",
       "href": "/company/legal/merchant-services#approval"
@@ -41,6 +42,10 @@ export const saleAccountContinuityArticle: BlogArticle = {
     {
       "label": "Trolleys: Account access and secure instructions",
       "href": "/company/legal/security-policy#account-access"
+    },
+    {
+      "label": "Trolleys: Payout destinations, reserves and release",
+      "href": "/company/legal/payouts-and-reserves"
     }
   ]
 };

@@ -18,7 +18,7 @@ export function UnfinishedAuthorizationsPage() {
       <h2 id="resolve-before-retrying-title">Do not turn uncertainty into a second payment</h2>
     <p>An order with an unknown result needs investigation before another attempt. Cybersource’s timeout guidance distinguishes an unresolved outcome from a confirmed failure. Moving the next request to a new provider does not establish what happened to the first one.</p>
     <p>Ask the responsible integration team to document the supported treatment for each open state and verify it with the providers. For the shipping team, turn that into an answer about the individual order: what remains to be done, who can do it and where completion will be confirmed. An instruction to “use the new processor now” leaves all three questions open.</p>
-    <p>For a Trolleys transition, bring outstanding authorizations and settlement questions into the <Link href="/use-cases/switch-merchant-services" prefetch={false}>account handoff</Link>. Approval of the new account does not transfer previous transactions or grant authority to capture them elsewhere.</p>
+    <p>For a Trolleys transition, bring outstanding authorizations and settlement questions into the <Link href="/use-cases/switch-merchant-services#service-section-3" prefetch={false}>account handoff</Link>. Approval of the new account does not transfer previous transactions or grant authority to capture them elsewhere.</p>
     <p>The cleanest migration leaves each order with one understandable payment history. That matters more than making every open item appear in the newest dashboard.</p>
     </section>
   </BlogArticlePage>;

@@ -15,6 +15,7 @@ export const achVerificationArticle: BlogArticle = {
     { id: "operate", title: "Give customers a clear way to finish" },
   ],
   sources: [
+    { label: "Chase: Business account ACH debit controls", href: "https://www.chase.com/business/support/banking/fraud-security-services" },
     { label: "Nacha: WEB debit account validation and microdeposit confirmation", href: "https://www.nacha.org/rules/supplementing-fraud-detection-standards-web-debits" },
     { label: "Nacha: ACH authorization terms and records", href: "https://www.nacha.org/news/importance-compliant-ach-authorizations" },
     { label: "Stripe: Bank verification and ACH payment outcomes", href: "https://docs.stripe.com/payments/ach-direct-debit" },

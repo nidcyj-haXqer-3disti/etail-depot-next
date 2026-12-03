@@ -17,6 +17,7 @@ export const paymentAnalyticsArticle: BlogArticle = {
     { id: "choose-action", title: "Turn a finding into a useful change" },
   ],
   sources: [
+    { label: "Shopify: Order values, quantities and sales adjustments", href: "https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/sales-report" },
     { label: "Stripe: Acceptance metrics and repeat attempts", href: "https://docs.stripe.com/payments/analytics/acceptance" },
     { label: "Stripe: Authentication outcomes", href: "https://docs.stripe.com/payments/analytics/authentication" },
     { label: "Stripe: Dispute dates and reporting delays", href: "https://docs.stripe.com/payments/analytics/disputes" },

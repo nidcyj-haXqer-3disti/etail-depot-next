@@ -20,6 +20,7 @@ export const eventPaymentsArticle: BlogArticle = {
     { label: "Eventbrite: Find your tickets", href: "https://support.eventbrite.com/hc/en-us/articles/34821216103442-Find-your-tickets" },
     { label: "Stripe: Payment status and recovery after an interrupted checkout", href: "https://docs.stripe.com/payments/payment-intents" },
     { label: "Stripe Terminal: Offline collection and decline risk", href: "https://docs.stripe.com/terminal/features/operate-offline/collect-card-payments" },
+    { label: "Eventbrite: Canceling an event, attendee notices and refunds", href: "https://support.eventbrite.com/hc/en-us/articles/34864842873874-Cancel-your-event" },
     { label: "Eventbrite: Full and partial refunds and ticket validity", href: "https://support.eventbrite.com/hc/en-us/articles/34864864158994-Issue-a-full-or-partial-refund" },
   ],
 };

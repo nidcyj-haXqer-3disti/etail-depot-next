@@ -12,6 +12,7 @@ export function SupportHandoffPage() {
     <p>Explain which business answers customers, which records its staff can see and which actions they can take. Reading an order, requesting a cancellation and issuing a refund are different permissions.</p>
     <p>For a Trolleys merchant, account access should remain limited to authorized people and the functions needed for their roles. A support contract alone does not give an agency permission to use the owner’s credentials or change payment information.</p>
     <p>Keep commercial authority clear too. If staff can offer a replacement or approve a remedy within agreed limits, record those limits. If they cannot, define who makes the decision and how the request reaches that person.</p>
+    <p>Give the team the offer the customer actually saw, including the relevant campaign or policy version. An advertisement promising payment on dispatch, a deposit followed by a balance or a particular cancellation option needs an answer the support agent can explain from the order. Before publishing a new promise, ask the person handling inquiries to walk through a normal purchase and an exception. Correct a conflict between the advertisement and the operating process before customers rely on it. A new script cannot make an unsupported promise true, and today’s revised wording does not explain what an earlier buyer was offered.</p>
     </section>
 
     <section id="the-handoff" aria-labelledby="the-handoff-title">

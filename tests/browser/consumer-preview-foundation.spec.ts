@@ -357,7 +357,7 @@ test("public service discovery explains eligibility and card inquiries without l
   await expect(onlineBusinessApplication).toHaveAttribute("referrerpolicy", "no-referrer");
   const navigation=await openMainNavigation(page);
   await expect(navigation.getByRole("link",{name:"Online businesses",exact:true,includeHidden:true})).toHaveAttribute("aria-current","page");
-  await expect(page.locator(".online-business-copy")).toContainText("Connect your store with Trolleys, an Etail Depot service. Get guidance on your merchant account and checkout setup.");
+  await expect(page.locator(".online-business-copy")).toContainText("One store or several brands, connect each checkout to the right merchant account. Trolleys, an Etail Depot service, helps you plan setup and keep payment records organized.");
   await expect(page.locator(".online-business-note")).toContainText("Account approval and setup apply.");
   await navigation.getByRole("link",{name:"Card services",exact:true}).focus();
   await page.keyboard.press("Enter");

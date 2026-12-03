@@ -11,6 +11,7 @@ export const crossChannelArticle: BlogArticle = {
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [],
   sources: [
+    { label: "Apple: Refund identification for Apple Pay purchases", href: "https://support.apple.com/en-us/118270" },
     { label: "Square: Connecting orders, fulfillment and payment activity", href: "https://developer.squareup.com/docs/orders-api/what-it-does" },
     { label: "Shopify: Finding online and in-person orders in POS", href: "https://help.shopify.com/en/manual/sell-in-person/shopify-pos/order-management" },
     { label: "Shopify: Partial payments and their restrictions", href: "https://help.shopify.com/en/manual/sell-in-person/shopify-pos/payment-management/multiple-partial-payments" },

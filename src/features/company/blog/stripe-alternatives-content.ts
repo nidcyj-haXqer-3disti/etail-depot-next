@@ -7,7 +7,7 @@ export const stripeAlternativesArticle: BlogArticle = {
   description: "The right payment provider needs to fit how you sell, how your website works and how you manage your account. A matching headline rate is only the beginning.",
   summary: "Compare Stripe and Trolleys, an Etail Depot service, on checkout options, fees, payouts and support, with practical questions to ask before changing payment providers.",
   searchTitle: "Stripe alternatives: Stripe vs. Trolleys",
-  relatedPaths: ["/company/blog/how-to-create-a-payment-link", "/company/blog/what-your-payment-provider-is-really-saying-yes-to"],
+  relatedPaths: ["/company/blog/choose-a-merchant-services-provider", "/company/blog/switch-payment-processors"],
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [
     { id: "payment-workflow", title: "Start with how you sell" },
