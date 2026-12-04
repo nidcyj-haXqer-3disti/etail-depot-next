@@ -3,10 +3,10 @@ import type { CommercialPage } from "@/shared/ui/page-content-types";
 export const switchMerchantServicesContent = {
   label: "Switch merchant services",
   title: "Switch Payment Providers for Your Online Business",
-  description: "Explore Trolleys as an alternative to Stripe or your current payment provider. Compare costs, checkout setup and support for your US online business.",
+  description: "Switch from Stripe or another payment provider with a plan for costs, checkout and responsibilities. Explore Trolleys for your US online business.",
   heading: "Switch payment providers. With a clear plan.",
-  intro: "Moving from Stripe or another provider? Start with what needs to improve: total costs, checkout compatibility or support. See whether Trolleys, an Etail Depot service, fits your US online business.",
-  action: { label: "Discuss your switch", href: "/company/contact#payment-review" },
+  intro: "Before you move payments, understand the costs, checkout changes and work involved. Trolleys, an Etail Depot service, helps your US online business review the account fit and plan the connection with your web team.",
+  action: { label: "Plan your switch", href: "/company/contact#payment-review" },
   secondaryAction: { label: "Already with Trolleys? Get account support", href: "/company/contact#account-support" },
   note: "New accounts require review and approval. Etail Depot is independent of Stripe.",
   art: {
@@ -21,12 +21,12 @@ export const switchMerchantServicesContent = {
   },
   sections: [
     {
-      title: "How Trolleys helps you switch.",
-      intro: "Bring your website, recent processing statements and current provider terms. Tell us what you sell, your monthly volume and why you want to move. If your account was declined or restricted, include the provider’s notice.",
+      title: "What we work through with you.",
+      intro: "Start with your website, checkout platform and reason for changing providers. Have your recent processing statements and current terms available for a fuller comparison. If your account was declined or restricted, tell us what the provider’s notice says.",
       items: [
-        { title: "Review costs and account fit", href: "/pricing", text: "Our team discusses your processing needs and the applicable Trolleys fees and account terms. Compare total fees, payment methods, payout timing, reserves, holds and support. Check any notice period or exit costs with your current provider before deciding." },
-        { title: "Confirm your checkout options", href: "/developers/getting-started#checkout", text: "We help identify the connection for Shopify, WooCommerce or a custom website. Confirm compatibility and the available payment methods, then agree what you or your web team will configure." },
-        { title: "Prepare for launch after approval", href: "/developers/getting-started#complete-payment", text: "Our implementation team confirms the store’s merchant and gateway accounts, required access and payment features. Your web team or store administrator connects checkout. Together, we agree the testing and launch checks before moving new payments." },
+        { title: "Costs for your business", href: "/pricing", text: "Review the Trolleys fees and account terms that apply to how you sell. Compare them with your current charges, payout conditions, reserves and any exit costs before deciding whether to move." },
+        { title: "A connection that fits your website", href: "/developers/getting-started#checkout", text: "Identify the supported path for Shopify, WooCommerce or a custom website. Confirm the payment methods your account can use and what your store administrator or web team will configure." },
+        { title: "Agree who handles each step", href: "/developers/getting-started#complete-payment", text: "After approval, our implementation team confirms the store’s merchant and gateway details, access and payment features. Your web team or store administrator connects checkout. Agree the tests and launch checks before moving new payments." },
       ],
     },
     {
