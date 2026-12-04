@@ -2,7 +2,7 @@
 
 ## Prepared integration
 
-Contact sales in the shared header opens the booking panel directly on the current page. Pricing, merchant and software partnership sales actions use the same panel. Their existing contact anchors remain the inactive-configuration fallback; there is no global link interception. The native link points to the approved public booking page, so it still works without JavaScript or when opened in another tab.
+Contact sales in the shared header opens the booking panel directly on the current page. Pricing, merchant, software partnership and Agents sales actions use the same panel. Their existing contact anchors remain the inactive-configuration fallback; there is no global link interception. The native link points to the approved public booking page, so it still works without JavaScript or when opened in another tab.
 
 The general footer Contact link still opens `/company/contact`. Its sales section shows **Book a call** when booking is active. The email address stays in account and integration support. While the booking URL is `null`, sales retains an email link as a temporary fallback.
 

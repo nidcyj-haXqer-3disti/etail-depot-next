@@ -478,3 +478,114 @@ test("pricing connects each merchant journey to its existing next step", async (
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
   }
 });
+
+test("Agents sales handoff opens booking directly and preserves the prepared brief", async ({ page }) => {
+  await stubSalesBooking(page);
+  const providerRequests: { url: string; referer?: string }[] = [];
+  const errors: string[] = [];
+  page.on("pageerror", error => errors.push(error.message));
+  page.on("request", request => {
+    if (new URL(request.url()).hostname === "calendly.com") {
+      providerRequests.push({ url: request.url(), referer: request.headers().referer });
+    }
+  });
+  for (const model of ["Businesses sell through my software", "My marketplace connects buyers and sellers", "I’m not sure which applies"]) {
+    providerRequests.length = 0;
+    await page.goto("/agents?email=private@example.com&utm_campaign=private-test#next-step");
+    const helper = page.locator("#next-step");
+    await helper.getByText("Other tasks", { exact: true }).click();
+    await helper.getByRole("button", { name: "Offer payments through my software", exact: true }).click();
+    await helper.getByRole("button", { name: model, exact: true }).click();
+    const resultTitle = await helper.locator("h2").textContent();
+    const plan = helper.locator("details").filter({ hasText: "View your action plan" });
+    await plan.locator(":scope > summary").click();
+    await helper.getByRole("button", { name: "View your brief", exact: true }).click();
+    const brief = helper.getByRole("textbox", { name: "Your next step brief" });
+    const before = await brief.inputValue();
+    expect(before).toContain("https://etaildepot.com/company/contact#platforms");
+    expect(before).not.toContain("private@example.com");
+    expect(before).not.toContain("private-test");
+    const action = helper.getByRole("link", { name: "Discuss your platform", exact: true });
+    const previousUrl = page.url();
+    await expect(page.locator("iframe")).toHaveCount(0);
+    expect(providerRequests).toEqual([]);
+    if (!configuredSalesBooking) {
+      await exerciseSalesAction(page, action, "/company/contact#platforms", true);
+      await expect(page).toHaveURL(/\/company\/contact#platforms$/);
+      continue;
+    }
+    await expect(action).toHaveAttribute("href", configuredSalesBooking);
+    await expect(action).toHaveAttribute("referrerpolicy", "no-referrer");
+    await action.focus();
+    await page.keyboard.press("Enter");
+    const dialog = page.getByRole("dialog", { name: "Book a call", exact: true });
+    await expect(dialog).toBeVisible();
+    await expect(page).toHaveURL(previousUrl);
+    await expect(dialog.locator("iframe")).toHaveAttribute("src", `${configuredSalesBooking}?embed_domain=${encodeURIComponent(new URL(page.url()).host)}&embed_type=Inline&hide_event_type_details=1&background_color=ffffff&text_color=193c33&primary_color=193c33`);
+    await expect(dialog.frameLocator("iframe").getByRole("heading", { name: "Choose a time", exact: true })).toBeVisible();
+    await expect.poll(() => providerRequests.length).toBe(1);
+    await expect(dialog.getByRole("link", { name: "Open booking in a new tab", exact: true })).toHaveAttribute("href", configuredSalesBooking);
+    await dialog.getByRole("button", { name: "Close", exact: true }).click();
+    await expect(dialog).toHaveCount(0);
+    await expect(page).toHaveURL(previousUrl);
+    await expect(action).toBeFocused();
+    await expect(helper.locator("h2")).toHaveText(resultTitle!);
+    await expect(plan).toHaveAttribute("open", "");
+    await expect(brief).toHaveValue(before);
+    await expect(page.locator("iframe")).toHaveCount(0);
+    expect(providerRequests).toEqual([{
+      url: `${configuredSalesBooking}?embed_domain=${encodeURIComponent(new URL(page.url()).host)}&embed_type=Inline&hide_event_type_details=1&background_color=ffffff&text_color=193c33&primary_color=193c33`,
+      referer: undefined,
+    }]);
+    expect(await page.evaluate(() => ({ local: localStorage.length, session: sessionStorage.length }))).toEqual({ local: 0, session: 0 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+    await helper.getByRole("button", { name: "Start again", exact: true }).click();
+    await expect(helper.getByRole("heading", { level: 2 })).toHaveText("What would you like to do?");
+  }
+  expect(errors).toEqual([]);
+});
+
+test("Agents missing-access handoff reaches integration support without sales booking", async ({ page }) => {
+  await stubSalesBooking(page);
+  const providerRequests: string[] = [];
+  page.on("request", request => {
+    if (new URL(request.url()).hostname === "calendly.com") providerRequests.push(request.url());
+  });
+  await page.goto("/agents#next-step");
+  const helper = page.locator("#next-step");
+  for (const label of ["Start or connect checkout", "Shopify", "My account is approved", "The email or access is missing, or I’m unsure"]) {
+    await helper.getByRole("button", { name: label, exact: true }).click();
+  }
+  const support = helper.getByRole("link", { name: "Contact the implementation team", exact: true });
+  await expect(support).toHaveAttribute("href", "/company/contact#integration");
+  await support.click();
+  await expect(page).toHaveURL(/\/company\/contact#integration$/);
+  const contact = page.locator("#account-support");
+  await expect(contact.getByRole("heading", { name: "Account and integration support", exact: true })).toBeInViewport();
+  await expect(contact).toContainText("store website, platform and where you are blocked");
+  await expect(contact).toContainText("Keep passwords and API keys out of email");
+  await expect(contact).toContainText("For a payment or payout question, include its reference");
+  await expect(contact.locator('a[href^="mailto:"]')).toHaveAttribute("href", "mailto:trolleys@etaildepot.com");
+  await expect(contact.getByRole("link", { name: "Book a call", exact: true })).toHaveCount(0);
+  await expect(page.locator("iframe")).toHaveCount(0);
+  expect(providerRequests).toEqual([]);
+});
+
+test("approved-account guide gives a useful support handoff before gateway configuration", async ({ page }) => {
+  await stubSalesBooking(page);
+  const providerRequests: string[] = [];
+  page.on("request", request => {
+    if (new URL(request.url()).hostname === "calendly.com") providerRequests.push(request.url());
+  });
+  await page.goto("/developers/getting-started?email=private@example.com");
+  const support = page.locator('main a[href="/company/contact#integration"]').first();
+  await expect(support).toBeVisible();
+  await support.click();
+  await expect(page).toHaveURL(/\/company\/contact#integration$/);
+  const contact = page.locator("#account-support");
+  await expect(contact).toContainText("store website, platform and where you are blocked");
+  await expect(contact).toContainText("Keep passwords and API keys out of email");
+  await expect(contact.locator('a[href^="mailto:"]')).toHaveAttribute("href", "mailto:trolleys@etaildepot.com");
+  await expect(page.locator("iframe")).toHaveCount(0);
+  expect(providerRequests).toEqual([]);
+});

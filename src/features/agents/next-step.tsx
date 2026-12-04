@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import { CommercialLink } from "@/shared/ui/sales-booking/commercial-link";
 import { useClientReady } from "@/shared/ui/use-client-ready";
 import { resolveSetupPath, setupHandoff, setupPlan } from "./setup-paths";
 import { TaskPlan } from "./task-plan";
@@ -106,10 +107,10 @@ export function NextStep() {
         <noscript><p>Use the guide links or task reference to continue without JavaScript.</p></noscript>
       </> : <>
         <p className={styles.body}>{node.body}</p>
-        <Link prefetch={false} className={styles.action} href={node.action.href}>{node.action.label}</Link>
+        <CommercialLink prefetch={false} className={styles.action} href={node.action.href}>{node.action.label}</CommercialLink>
         <dl className={styles.details}><div><dt>Who handles it</dt><dd>{node.owner}</dd></div><div><dt>You’re ready to move on when</dt><dd>{node.complete}</dd></div></dl>
         <p className={styles.caution}>{node.note}</p>
-        <Link prefetch={false} className={styles.reference} href={node.reference.href}>{node.reference.label}</Link>
+        <CommercialLink prefetch={false} className={styles.reference} href={node.reference.href}>{node.reference.label}</CommercialLink>
         <details key={node.id} className={styles.planDisclosure} open={planOpen} onToggle={event => updateSelection({ planOpen: event.currentTarget.open })}>
           <summary><h3>View your action plan</h3></summary>
           <TaskPlan steps={setupPlan(node).steps} />
