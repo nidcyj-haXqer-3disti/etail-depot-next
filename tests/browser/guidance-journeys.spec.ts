@@ -8,6 +8,20 @@ const start = ["Start or connect checkout", "WooCommerce"];
 const approved = [...start, "My account is approved", "Yes, the details match and I can sign in"];
 const scenarios = [
   {
+    name: "a prospective merchant plans the store accounts before an application",
+    choices: ["Add a store or DBA", "A new DBA under the same legal company", "I am new to Trolleys and have not applied"],
+    brief: ["Plan the merchant accounts for your stores", "Use the confirmed application route", "For the account discussion:"],
+    link: "Plan your store setup", href: "/use-cases/online-businesses#plan-your-store",
+    section: "#plan-your-store", guide: ["New to Trolleys?", "Existing Trolleys merchants can use + Location", "different legal company needs an account review"],
+  },
+  {
+    name: "a proposed store under review stays with its existing application",
+    choices: ["Add a store or DBA", "Another website for the same DBA", "An application for this store or change is under review"],
+    brief: ["Follow your existing application’s review", "You do not need another application just because review is still in progress"],
+    link: "Check what happens after submission", href: "/resources/merchant-account-setup#application-submitted",
+    section: "#application-submitted", guide: ["business day", "review"],
+  },
+  {
     name: "provider switching is directly available without implying approval",
     choices: ["Switch payment providers"],
     brief: ["Approval and data portability need confirmation", "Do not assume saved cards or subscriptions transfer automatically"],
@@ -44,21 +58,21 @@ const scenarios = [
   },
   {
     name: "another website for the same DBA requires account and domain confirmation",
-    choices: ["Add a store or DBA", "Another website for the same DBA"],
+    choices: ["Add a store or DBA", "Another website for the same DBA", "I already have a Trolleys merchant account"],
     brief: ["does not automatically require another MID", "Do not submit an additional location application solely because a domain changed"],
     link: "Review another storefront under one account", href: "/company/blog/add-storefront-domain-payment-account",
     section: "#same-owner", guide: ["same legal seller", "additional domain should be recorded", "A working connection does not establish that the new website is approved"],
   },
   {
     name: "a new DBA under the same company still needs its own approval",
-    choices: ["Add a store or DBA", "A new DBA under the same legal company"],
+    choices: ["Add a store or DBA", "A new DBA under the same legal company", "I already have a Trolleys merchant account"],
     brief: ["Keep the same legal company name", "additional MID is approved", "does not activate processing immediately"],
     link: "Follow the additional DBA steps", href: "/resources/merchant-account-setup#additional-mid",
     section: "#additional-mid", guide: ["same LLC or corporation", "different legal company", "Wait for the additional MID to be approved"],
   },
   {
     name: "a different company goes to the account team before choosing an application",
-    choices: ["Add a store or DBA", "A different legal company"],
+    choices: ["Add a store or DBA", "A different legal company", "I already have a Trolleys merchant account"],
     brief: ["confirm which application and account arrangement", "Do not use the same-company + Location process"],
     link: "Contact merchant support", href: "/company/contact#account-support",
     section: "#account-support", guide: ["support"],
@@ -184,6 +198,7 @@ test("agent task plans: all situations remain available without JavaScript", asy
     await switchingEntry.locator(":scope > summary").focus();
     await page.keyboard.press("Enter");
     await expect(switchingEntry.locator("ul > li").first()).toHaveText("Switch payment providers");
+    await expect(switchingEntry.getByRole("heading", { name: "Confirm what should improve", exact: true })).toBeVisible();
     await expect(switchingEntry.getByRole("heading", { name: "List what the current provider still handles", exact: true })).toBeVisible();
     const group = page.locator("#tasks-location");
     await group.locator(":scope > summary").focus();
@@ -191,6 +206,7 @@ test("agent task plans: all situations remain available without JavaScript", asy
     const entry = group.locator("details").filter({has:page.getByRole("heading",{name:"Request the additional DBA under the same company.",exact:true})});
     await entry.locator(":scope > summary").focus();
     await page.keyboard.press("Enter");
+    await expect(entry.locator(":scope > ul > li")).toHaveText("A new DBA under the same legal company · I already have a Trolleys merchant account");
     await expect(entry.getByRole("heading",{name:"Wait for the separate account approval",exact:true})).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
   } finally { await context.close(); }
@@ -251,6 +267,8 @@ test("agent task plans: returning from a guide preserves the plan without persis
   const departureY = await page.evaluate(() => scrollY);
   await migration.click();
   await expect(page).toHaveURL(/\/company\/blog\/switch-payment-processors#map-what-moves$/);
+  await expect(page.getByRole("heading", { level: 1, name: "How to switch payment processors", exact: true })).toBeVisible();
+  await expect(page.locator("#map-what-moves-title")).toBeInViewport();
   await page.goBack();
   await expect(page).toHaveURL(/\/agents#next-step$/);
   await expect(result).toBeVisible();
@@ -260,6 +278,8 @@ test("agent task plans: returning from a guide preserves the plan without persis
   await expect.poll(() => page.evaluate(() => scrollY)).toBeCloseTo(departureY, 0);
   await page.goForward();
   await expect(page).toHaveURL(/\/company\/blog\/switch-payment-processors#map-what-moves$/);
+  await expect(page.getByRole("heading", { level: 1, name: "How to switch payment processors", exact: true })).toBeVisible();
+  await expect(page.locator("#map-what-moves-title")).toBeInViewport();
   await page.goBack();
   await expect(plan).toHaveAttribute("open", "");
   await plan.getByRole("link", { name: "Check launch readiness", exact: true }).click();
@@ -341,4 +361,76 @@ test("agent entry: three main journeys precede guide links and other tasks", asy
   await page.keyboard.press("Enter");
   await expect(panel.getByRole("button", { name: "Get help with a payment", exact: true })).toBeVisible();
   await expect(panel.getByRole("button", { name: "Offer payments through my software", exact: true })).toBeVisible();
+});
+
+
+test("store account plans: all twelve situations agree across the helper, brief and static reference", async ({ page }) => {
+  await page.goto("/agents#next-step");
+  const helper = page.locator("#next-step");
+  const group = page.locator("#tasks-location");
+  await group.locator(":scope > summary").click();
+  const situations = setupScenarios().filter(item => item.answers[0] === "location");
+  expect(situations).toHaveLength(12);
+  for (const situation of situations) {
+    for (const selection of situation.selections) {
+      await helper.getByRole("button", { name: selection.answer, exact: true }).click();
+    }
+    await expect(helper.getByRole("heading", { level: 2 })).toHaveText(situation.result.title);
+    await helper.getByRole("button", { name: "View your brief", exact: true }).click();
+    const brief = await helper.getByRole("textbox", { name: "Your next step brief" }).inputValue();
+    const entry = group.locator("details").filter({ has: page.getByRole("heading", { name: situation.result.title, exact: true }) });
+    const applies = situation.selections.slice(1).map(item => item.answer).join(" · ");
+    expect(await entry.locator(":scope > ul > li").allTextContents()).toContain(applies);
+    for (const selection of situation.selections) expect(brief).toContain(selection.answer);
+    for (const step of setupPlan(situation.result).steps) {
+      await expect(entry).toContainText(step.title);
+      await expect(entry).toContainText(step.complete);
+      expect(brief).toContain(step.title);
+      expect(brief).toContain(step.complete);
+    }
+    await helper.getByRole("button", { name: "Start again", exact: true }).click();
+  }
+});
+
+test("store account plans: changing account status clears the old plan and brief", async ({ page }) => {
+  const errors: string[] = [], mutations: string[] = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.route("**/*", async route => {
+    if (!["GET", "HEAD", "OPTIONS"].includes(route.request().method())) {
+      mutations.push(route.request().url()); await route.abort();
+    } else await route.continue();
+  });
+  await page.goto("/agents#next-step");
+  const helper = page.locator("#next-step");
+  for (const choice of ["Add a store or DBA", "A new DBA under the same legal company", "I already have a Trolleys merchant account"]) {
+    await helper.getByRole("button", { name: choice, exact: true }).click();
+  }
+  await helper.locator("summary").filter({ hasText: "View your action plan" }).click();
+  await helper.getByRole("button", { name: "View your brief", exact: true }).click();
+  await expect(helper.getByRole("textbox")).toHaveValue(/Use \+ Location beside the existing application/);
+  await helper.getByRole("button", { name: "Back", exact: true }).click();
+  await expect(helper.getByRole("heading", { level: 2 })).toHaveText("Where are you with Trolleys?");
+  await expect(helper.getByRole("heading", { level: 2 })).toBeFocused();
+  await expect(helper.getByRole("textbox")).toHaveCount(0);
+  await expect(helper.getByRole("link", { name: "Follow the additional DBA steps", exact: true })).toHaveCount(0);
+  await helper.getByRole("button", { name: "I am new to Trolleys and have not applied", exact: true }).click();
+  await expect(helper.locator("details[open]")).toHaveCount(0);
+  await expect(helper.getByRole("textbox")).toHaveCount(0);
+  await expect(helper.getByRole("heading", { level: 2 })).toHaveText("Plan the merchant accounts for your stores.");
+  await helper.getByRole("button", { name: "View your brief", exact: true }).click();
+  const brief = await helper.getByRole("textbox", { name: "Your next step brief" }).inputValue();
+  expect(brief).toContain("A new DBA under the same legal company");
+  expect(brief).toContain("I am new to Trolleys and have not applied");
+  expect(brief).not.toContain("I already have a Trolleys merchant account");
+  expect(brief).not.toContain("+ Location");
+  await helper.getByRole("button", { name: "Back", exact: true }).click();
+  await helper.getByRole("button", { name: "An application for this store or change is under review", exact: true }).click();
+  await expect(helper.getByRole("textbox")).toHaveCount(0);
+  await helper.getByRole("button", { name: "View your brief", exact: true }).click();
+  await expect(helper.getByRole("textbox")).toHaveValue(/You do not need another application just because review is still in progress/);
+  await expect(helper.getByRole("textbox")).not.toHaveValue(/Use the confirmed application route|\+ Location/);
+  expect(await page.evaluate(() => ({ local: localStorage.length, session: sessionStorage.length }))).toEqual({ local: 0, session: 0 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+  expect(mutations).toEqual([]);
+  expect(errors).toEqual([]);
 });

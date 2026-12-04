@@ -945,9 +945,13 @@ test("agent guidance distinguishes a storefront domain from an additional DBA", 
   const helper=page.locator("#next-step");
   await helper.getByRole("button",{name:"Add a store or DBA",exact:true}).click();
   await helper.getByRole("button",{name:"Another website for the same DBA",exact:true}).click();
+  await helper.getByRole("button",{name:"I already have a Trolleys merchant account",exact:true}).click();
   await expect(helper).toContainText("does not automatically require another MID");
   await helper.getByRole("button",{name:"Back",exact:true}).click();
+  await expect(helper.getByRole("heading",{level:2})).toHaveText("Where are you with Trolleys?");
+  await helper.getByRole("button",{name:"Back",exact:true}).click();
   await helper.getByRole("button",{name:"A new DBA under the same legal company",exact:true}).click();
+  await helper.getByRole("button",{name:"I already have a Trolleys merchant account",exact:true}).click();
   await expect(helper.getByRole("link",{name:"Follow the additional DBA steps"})).toHaveAttribute("href","/resources/merchant-account-setup#additional-mid");
 });
 
