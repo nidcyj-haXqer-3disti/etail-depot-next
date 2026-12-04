@@ -349,7 +349,7 @@ test("public service discovery explains eligibility and card inquiries without l
   await expect(explorer.locator("a,input,form,textarea,select,iframe")).toHaveCount(0);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
   const onlineBusinessActions = page.locator(".online-business-actions");
-  const onlineBusinessSales = onlineBusinessActions.getByRole("link", { name: "Talk with our team", exact: true });
+  const onlineBusinessSales = onlineBusinessActions.getByRole("link", { name: "Discuss your store setup", exact: true });
   await expect(onlineBusinessSales).toHaveAttribute("href", salesActionHref("/company/contact#payment-review"));
   if (configuredSalesBooking) await expect(onlineBusinessSales).toHaveAttribute("referrerpolicy", "no-referrer");
   const onlineBusinessApplication = onlineBusinessActions.getByRole("link", { name: "Start now", exact: true });
@@ -358,9 +358,10 @@ test("public service discovery explains eligibility and card inquiries without l
   const navigation=await openMainNavigation(page);
   await expect(navigation.getByRole("link",{name:"Online businesses",exact:true,includeHidden:true})).toHaveAttribute("aria-current","page");
   const onlineBusinessCopy = page.locator(".online-business-copy");
-  await expect(onlineBusinessCopy).toContainText("One company can run several online stores and trading names, or DBAs.");
-  await expect(onlineBusinessCopy).toContainText("Another website for the same company and DBA does not automatically need another merchant ID (MID).");
-  await expect(onlineBusinessCopy).toContainText("Trolleys, an Etail Depot service, helps you plan the account setup and connect each checkout.");
+  await expect(onlineBusinessCopy).toContainText("Trolleys, an Etail Depot service");
+  await expect(page.locator("#plan-your-store")).toContainText("Another website for the same company and DBA does not automatically need another merchant ID (MID).");
+  await expect(page.locator("#plan-your-store")).toContainText("Existing Trolleys merchants can use + Location");
+  await expect(page.locator("#plan-your-store")).toContainText("Approval and checkout setup are required.");
   await expect(page.locator(".online-business-note")).toContainText("Account approval and setup apply.");
   await navigation.getByRole("link",{name:"Card services",exact:true}).focus();
   await page.keyboard.press("Enter");

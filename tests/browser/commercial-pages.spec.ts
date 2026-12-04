@@ -142,7 +142,7 @@ test("online store prospects can book or follow setup without forwarding campaig
   await expect(page.locator("iframe")).toHaveCount(0);
   expect(providerRequests).toEqual([]);
   const actions = page.locator(".online-business-actions");
-  const sales = actions.getByRole("link", { name: "Talk with our team", exact: true });
+  const sales = actions.getByRole("link", { name: "Discuss your store setup", exact: true });
   await exerciseSalesAction(page, sales, "/company/contact#payment-review", true);
   if (configuredSalesBooking) {
     await expect(sales).toBeFocused();
@@ -237,7 +237,7 @@ test("a merchant can request a review without submitting an application", async 
   await expect(page).toHaveURL(/\/use-cases\/switch-merchant-services(?:\?merchant=private&reason=private)?$/);
   await expect(page.locator("main")).toContainText("New accounts require review and approval");
   await expect(page.locator("main")).toContainText("A new account does not release funds held by another provider.");
-  await exerciseSalesAction(page, page.locator(".commercial-action").getByRole("link", { name: "Discuss your switch", exact: true }), "/company/contact#payment-review");
+  await exerciseSalesAction(page, page.locator(".commercial-action").getByRole("link", { name: "Plan your switch", exact: true }), "/company/contact#payment-review");
   await expect(page.locator("main form, main input, main textarea")).toHaveCount(0);
   await page.goto("/company/contact#payment-review");
   await expect(page.locator("#payment-review")).toBeInViewport();
@@ -254,13 +254,13 @@ test("contact options remain usable without JavaScript", async ({ browser, baseU
     const page = await context.newPage();
     await page.goto(new URL("/use-cases/online-businesses?utm_source=chatgpt&email=private@example.com", baseURL).href);
     const actions = page.locator(".online-business-actions");
-    await expect(actions.getByRole("link", { name: "Talk with our team", exact: true })).toHaveAttribute("href", configuredSalesBooking ?? "/company/contact#payment-review");
+    await expect(actions.getByRole("link", { name: "Discuss your store setup", exact: true })).toHaveAttribute("href", configuredSalesBooking ?? "/company/contact#payment-review");
     await expect(actions.getByRole("link", { name: "Start now", exact: true })).toHaveAttribute("href", "https://merchantapp.io/etaildepot/UserAccount/Login");
     const setupLinks = page.locator("#plan-your-store").getByRole("link");
     await expect(setupLinks).toHaveCount(7);
     await expect(page.locator("#plan-your-store").getByRole("link", { name: "Plan your store setup", exact: true })).toHaveAttribute("href", configuredSalesBooking ?? "/company/contact#payment-review");
     for (const [name, href] of [
-      ["DBA and account details", "/company/blog/payment-provider-separate-brands#recognition-and-accountability"],
+      ["trading name (DBA) and account details", "/company/blog/payment-provider-separate-brands#recognition-and-accountability"],
       ["Adding another DBA", "/resources/merchant-account-setup#additional-mid"],
       ["Another website", "/company/blog/add-storefront-domain-payment-account#same-owner"],
       ["Different legal company", "/company/contact#account-support"],

@@ -26,10 +26,10 @@ export default function OnlineBusinessesPage() {
         <div className="page-container online-business-intro">
           <div><p className="eyebrow">Online businesses</p><h1 id="online-business-title">Payments for your{" "}<br /><span>online stores.</span></h1></div>
           <div className="online-business-copy">
-            <p>One company can run several online stores and trading names, or DBAs. Another website for the same company and DBA does not automatically need another merchant ID (MID). Trolleys, an Etail Depot service, helps you plan the account setup and connect each checkout.</p>
+            <p>Adding a store or another brand? Keep each checkout connected to the right merchant account, with payment activity you can follow by store. Trolleys, an Etail Depot service, helps your business plan the account setup before you connect.</p>
             <div className="online-business-actions">
               <PaymentPortalLink intent="register" />
-              <SalesContactLink className="consumer-text-link">Talk with our team</SalesContactLink>
+              <SalesContactLink className="consumer-text-link">Discuss your store setup</SalesContactLink>
             </div>
             <p className="online-business-note">For US businesses accepting USD. Account approval and setup apply. Wallet availability depends on the customer’s card and device. ACH pricing is separate.</p>
           </div>
@@ -44,18 +44,18 @@ export default function OnlineBusinessesPage() {
           <div>
             <p className="eyebrow">Before you connect</p>
             <h2 id="store-setup-title">Another store or brand?</h2>
-            <p>Keep sales, refunds and payouts tied to the right store. Start with the legal company, <Link prefetch={false} href="/company/blog/payment-provider-separate-brands#recognition-and-accountability">DBA and account details</Link>, and the website where customers pay.</p>
+            <p>Start with the legal company, <Link prefetch={false} href="/company/blog/payment-provider-separate-brands#recognition-and-accountability">trading name (DBA) and account details</Link>, and the website for each store. Work out which account review applies, which checkout connection your team needs and how to keep each store’s payment activity identifiable.</p>
             <p className="online-store-support">New to Trolleys? <SalesContactLink>Plan your store setup</SalesContactLink>.</p>
             <p className="online-store-support">Already with Trolleys? <Link prefetch={false} href="/company/contact#account-support">Get account support</Link>. Approved for this store? <Link prefetch={false} href="/developers/getting-started#integration-access">Match your store and accounts</Link>.</p>
           </div>
           <ul className="online-store-paths">
             <li>
               <h3><Link prefetch={false} href="/company/blog/add-storefront-domain-payment-account#same-owner">Another website</Link></h3>
-              <p>For the same legal company and DBA, another domain does not automatically need a new merchant ID (MID). Confirm that the account covers the new website, products and customer terms before connecting checkout.</p>
+              <p>Another website for the same company and DBA does not automatically need another merchant ID (MID). Confirm that the account covers the new website, products and customer terms before connecting checkout.</p>
             </li>
             <li>
               <h3><Link prefetch={false} href="/resources/merchant-account-setup#additional-mid">Adding another DBA</Link></h3>
-              <p>Existing Trolleys merchants can use + Location to request another MID for a new DBA under the same LLC or corporation. Approval and checkout setup are required.</p>
+              <p>Existing Trolleys merchants can use + Location to request another MID for a new DBA under the same LLC or corporation. An approved MID gives that DBA its own payment records. Approval and checkout setup are required.</p>
             </li>
             <li>
               <h3><Link prefetch={false} href="/company/contact#account-support">Different legal company</Link></h3>
