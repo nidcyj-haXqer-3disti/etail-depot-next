@@ -357,7 +357,10 @@ test("public service discovery explains eligibility and card inquiries without l
   await expect(onlineBusinessApplication).toHaveAttribute("referrerpolicy", "no-referrer");
   const navigation=await openMainNavigation(page);
   await expect(navigation.getByRole("link",{name:"Online businesses",exact:true,includeHidden:true})).toHaveAttribute("aria-current","page");
-  await expect(page.locator(".online-business-copy")).toContainText("One store or several brands, connect each checkout to the right merchant account. Trolleys, an Etail Depot service, helps you plan setup and keep payment records organized.");
+  const onlineBusinessCopy = page.locator(".online-business-copy");
+  await expect(onlineBusinessCopy).toContainText("One company can run several online stores and trading names, or DBAs.");
+  await expect(onlineBusinessCopy).toContainText("Another website for the same company and DBA does not automatically need another merchant ID (MID).");
+  await expect(onlineBusinessCopy).toContainText("Trolleys, an Etail Depot service, helps you plan the account setup and connect each checkout.");
   await expect(page.locator(".online-business-note")).toContainText("Account approval and setup apply.");
   await navigation.getByRole("link",{name:"Card services",exact:true}).focus();
   await page.keyboard.press("Enter");

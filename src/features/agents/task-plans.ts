@@ -301,7 +301,7 @@ const plans: Readonly<Record<string, readonly TaskPlanStep[]>> = {
       action: "Review the new account and integration requirements with Trolleys. Confirm saved card, subscription and consent portability with the relevant providers.",
       owner: "Merchant, web team and providers",
       complete: "The migration plan identifies what transfers, what needs a new setup and who owns each task.",
-      source: { label: "Existing payment arrangements", href: "/use-cases/switch-merchant-services#service-section-3" },
+      source: { label: "What moves and what stays", href: "/company/blog/switch-payment-processors#map-what-moves" },
       condition: "Do not assume that saved payment details transfer or that the new account will be approved.",
     },
     {
@@ -310,7 +310,7 @@ const plans: Readonly<Record<string, readonly TaskPlanStep[]>> = {
       action: "After approval, check the new checkout, records and return operations under the agreed migration plan. Retain access to previous orders and outstanding obligations.",
       owner: "Merchant, web team and implementation team",
       complete: "The new setup is verified and the team has agreed how to handle both providers’ remaining records and obligations.",
-      source: { label: "Switch merchant services", href: "/use-cases/switch-merchant-services" },
+      source: { label: "Check launch readiness", href: "/developers/testing#production-readiness" },
       condition: "Close the previous account only under the agreed plan and its contract terms.",
     },
   ],
@@ -432,7 +432,7 @@ const plans: Readonly<Record<string, readonly TaskPlanStep[]>> = {
       action: "Search the correct gateway account and related operations using the original references. Ask support to trace it if the outcome remains unclear.",
       owner: "Merchant, web team and support",
       complete: "The gateway or support has established the original attempt’s outcome, or the investigation remains explicitly open.",
-      source: { label: "Trace the original payment", href: "/developers/api-reference#uncertain-result" },
+      source: { label: "Find the payment in the correct account", href: "/developers/developer-tools#account-records" },
       condition: "A timeout, customer screenshot or missing report row does not establish payment failure.",
     },
     {

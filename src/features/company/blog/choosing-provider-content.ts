@@ -17,9 +17,8 @@ export const choosingProviderArticle: BlogArticle = {
     { id: "choose-and-launch", title: "Choose, then verify the launch" },
   ],
   sources: [
-    { label: "Visa: Choosing an acquirer", href: "https://www.visa.co.uk/supporting-info/find-an-acquirer.html" },
     { label: "Stripe: Evaluating a merchant services provider", href: "https://stripe.com/resources/more/how-to-choose-a-merchant-services-provider" },
-    { label: "Stripe: Processing charges and additional fees", href: "https://stripe.com/pricing" },
+    { label: "Stripe: Processing charges and additional fees", href: "https://stripe.com/us/pricing" },
     { label: "Stripe: Settlement timing and payout schedules", href: "https://docs.stripe.com/payouts" },
     { label: "PCI SSC: Merchant responsibilities when outsourcing payments", href: "https://www.pcisecuritystandards.org/faqs/does-pci-dss-apply-to-merchants-who-outsource-all-payment-processing-operations-and-never-store-process-or-transmit-cardholder-data/" },
     { label: "Etail Depot: Pricing and additional fees", href: "/pricing" },

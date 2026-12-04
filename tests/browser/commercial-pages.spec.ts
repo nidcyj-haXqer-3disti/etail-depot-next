@@ -155,6 +155,14 @@ test("online store prospects can book or follow setup without forwarding campaig
   await expect(application).toHaveAttribute("href", "https://merchantapp.io/etaildepot/UserAccount/Login");
   await expect(application).toHaveAttribute("referrerpolicy", "no-referrer");
   await expect(application).toHaveAttribute("rel", /noreferrer/);
+  const storePlanning = page.locator("#plan-your-store").getByRole("link", { name: "Plan your store setup", exact: true });
+  providerRequests.length = 0;
+  await exerciseSalesAction(page, storePlanning, "/company/contact#payment-review", true);
+  if (configuredSalesBooking) {
+    await expect(storePlanning).toBeFocused();
+    expect(providerRequests).toHaveLength(1);
+    expect(providerRequests[0]).not.toMatch(/utm_|next-store|private|email=/);
+  }
   for (const [name, href] of [
     ["Adding another DBA", "/resources/merchant-account-setup#additional-mid"],
     ["Another website", "/company/blog/add-storefront-domain-payment-account#same-owner"],
@@ -249,8 +257,10 @@ test("contact options remain usable without JavaScript", async ({ browser, baseU
     await expect(actions.getByRole("link", { name: "Talk with our team", exact: true })).toHaveAttribute("href", configuredSalesBooking ?? "/company/contact#payment-review");
     await expect(actions.getByRole("link", { name: "Start now", exact: true })).toHaveAttribute("href", "https://merchantapp.io/etaildepot/UserAccount/Login");
     const setupLinks = page.locator("#plan-your-store").getByRole("link");
-    await expect(setupLinks).toHaveCount(5);
+    await expect(setupLinks).toHaveCount(7);
+    await expect(page.locator("#plan-your-store").getByRole("link", { name: "Plan your store setup", exact: true })).toHaveAttribute("href", configuredSalesBooking ?? "/company/contact#payment-review");
     for (const [name, href] of [
+      ["DBA and account details", "/company/blog/payment-provider-separate-brands#recognition-and-accountability"],
       ["Adding another DBA", "/resources/merchant-account-setup#additional-mid"],
       ["Another website", "/company/blog/add-storefront-domain-payment-account#same-owner"],
       ["Different legal company", "/company/contact#account-support"],
@@ -448,5 +458,23 @@ test("booking loading status stays clear of a calendar that renders before its l
     await expect(page.locator("#payment-review").getByRole("link", { name: "Book a call", exact: true })).toBeFocused();
   } finally {
     releaseResource();
+  }
+});
+
+
+test("pricing connects each merchant journey to its existing next step", async ({ page }) => {
+  const journeys = [
+    ["Switch payment providers", "/use-cases/switch-merchant-services", "#provider-review-title"],
+    ["Add another store or DBA", "/use-cases/online-businesses#plan-your-store", "#plan-your-store"],
+    ["Connect an approved account", "/developers/getting-started#checkout", "#checkout"],
+  ];
+  for (const [name, href, target] of journeys) {
+    await page.goto("/pricing#next-step");
+    const link = page.locator("#next-step").getByRole("link", { name, exact: true });
+    await expect(link).toHaveAttribute("href", href);
+    await link.click();
+    await expect.poll(() => new URL(page.url()).pathname + new URL(page.url()).hash).toBe(href);
+    await expect(page.locator(target)).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
   }
 });

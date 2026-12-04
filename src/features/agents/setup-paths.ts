@@ -4,7 +4,7 @@ import type { GuidanceDependency } from "@/shared/site/guidance-source";
 
 /** Public guidance only. Choices never establish approval or account access. */
 export type SetupLink = { label: string; href: string };
-export type SetupChoice = { id: string; label: string; next: string };
+export type SetupChoice = { id: string; label: string; next: string; description?: string; primary?: boolean };
 export type SetupQuestion = { kind: "question"; id: string; title: string; note: string; choices: readonly SetupChoice[] };
 export type SetupResult = { kind: "result"; id: string; title: string; body: string; owner: string; complete: string; note: string; action: SetupLink; reference: SetupLink };
 export type SetupNode = SetupQuestion | SetupResult;
@@ -46,8 +46,9 @@ const results: Record<string, SetupResult> = {
 
 const questions: Record<string, SetupQuestion> = {
   start: { kind: "question", id: "start", title: "What would you like to do?", note: "Choose your situation. We’ll point you to the next useful step.", choices: [
-    { id: "setup", label: "Start or connect checkout", next: "platform" },
-    { id: "location", label: "Add a store or brand", next: "location" },
+    { id: "switching", label: "Switch payment providers", next: "result:switching", primary: true, description: "Compare costs and plan the move." },
+    { id: "location", label: "Add a store or DBA", next: "location", primary: true, description: "Find the right account setup for each store." },
+    { id: "setup", label: "Start or connect checkout", next: "platform", primary: true, description: "Choose your platform and check account readiness." },
     { id: "payment", label: "Get help with a payment", next: "payment" },
     { id: "software", label: "Offer payments through my software", next: "software-model" },
   ] },

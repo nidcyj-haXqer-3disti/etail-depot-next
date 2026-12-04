@@ -1,5 +1,91 @@
 # Current work context
 
+## Authorized Pricing and Agents release, 4 December 2026
+
+The operator authorized pushing and deploying the reviewed Pricing, Agents and three-journey candidate, including twenty related Blog refinements. Use the protected pull request process and the existing manual Netlify Git build. The four local release gates passed against the unchanged website source. Exact commit, upstream checks, deployment identity and hosted results will be recorded privately. Pricing, indexing policy, private material and account/runtime boundaries remain unchanged. Deferred booking email verification and the provider’s live no-code walkthrough are not part of this release.
+
+## Push preparation after final Pricing cleanup, 4 December 2026
+
+The current Pricing, Agents and three-journey candidate is prepared for push, including twenty related Blog refinements. The duplicate Pricing shortcut row remains removed. All four required local release gates passed on this exact candidate: public verification, production SEO, Netlify packaging and package verification. The fresh run passed 1,309 unit tests, 599 browser cases and 1,984 accessibility cases, with 2 mobile-only cases skipped on desktop and exercised on mobile. Source, production export and package identities match.
+
+The full export, internal destinations and fragments, private-file boundary, guidance maps and unchanged private skill were rechecked. The sitemap retains 4,345 eligible URLs, including 607 Blog articles and five maintained Developers pages; sixteen intentional exclusions remain. The final desktop/mobile visual review and screenshots are recorded in the private evidence. No additional website change was needed during preparation.
+
+The exact diff, proposed PR text, release receipts and screenshots remain private. Nothing is staged, committed, pushed, merged or deployed. The next release still requires authorization, protected-branch CI and the manual Netlify Git build, followed by separate hosted health and expected-boundary checks. Local checks do not establish production speed, search gains or booking email delivery.
+
+## Final local desktop and mobile UI review, 4 December 2026
+
+The current build matches the Pricing-removal source. A fresh review passed 187 responsive and journey checks, 92 accessibility cases across thirty core pages at 1440, 390 and 320 pixels, and twelve desktop/mobile WebKit cases. One desktop skip is a mobile-only case that passed on mobile. Main-agent visual review covered Pricing, Agents, switching providers, online businesses, Getting started, Home and Blog at desktop and phone widths. Independent scoped source review found no actionable regression. No further website change was needed.
+
+Logs, exact scope and screenshots remain private. Booking used a test fixture; appointment creation, emails, payments and hosted real-user performance were not tested. This review does not renew the superseded release package or authorize publication. Nothing was pushed, merged or deployed.
+
+## Local Pricing duplication removal, 4 December 2026
+
+The operator requested removal of the repeated “What brings you here?” navigation above the fees. Pricing now keeps the three journeys only in the detailed next-step section below. The unused shortcut component, stylesheet, artifact entries and shortcut-only regression were removed. Existing destination IDs and their header clearance remain. Rates, calculator, account terms and all other pages are unchanged.
+
+This small follow-up supersedes the earlier prepared source fingerprint. Focused lint, architecture and publication checks, the optimized build including TypeScript, and seven existing desktop, mobile and accessibility cases passed. Visual review confirmed the simplified Pricing layout on desktop and mobile. The earlier full release results remain historical and must not be presented as results for this changed candidate. Nothing is pushed or deployed.
+
+## Local release preparation, 4 December 2026
+
+The complete local Pricing, Agents and three-journey candidate is prepared for review. It includes the related twenty Blog article refinements and shared-guidance mappings. The final review corrected stale browser and production SEO assertions for the Online businesses introduction; no additional design or pricing change was needed.
+
+All four required local release gates passed on the exact candidate: public verification, production SEO, Netlify packaging and package verification. The fresh run passed 1,309 unit tests, 601 browser cases and 1,984 accessibility cases. Two desktop skips are mobile-only cases that passed in the mobile run. The initial interrupted verification, the intermediate passing public run and the stale-copy production SEO failure remain recorded privately. All 4,345 eligible sitemap URLs, production canonicals and preview exclusions passed the production checks. The 607 Blog articles, five maintained Developers pages and sixteen deliberate exclusions retain their existing eligibility decisions.
+
+Manual desktop and mobile review covered Pricing, Agents, switching providers, online stores and approved-account setup. Exported links, anchors and referenced assets, source publication boundaries, all three guidance pilots, 41 Agents paths, 26 plans and the private skill references were checked. Detailed evidence, the exact diff, matching source/build/package identities and private skill hashes remain outside public source. Pricing, eligibility, shared navigation and design, legal/reference records, dependencies and indexing policy are unchanged.
+
+Nothing was staged, committed, pushed, merged or deployed. The next permitted action remains local preparation; publication requires the operator's authorization. Protected-branch CI and hosted verification remain after that authorization. Local checks do not establish real-user speed, search gains, booking email delivery or payment processing.
+
+## Local switching and store clarity, 4 December 2026
+
+The switching page now describes Trolleys’ documented help with account terms, checkout options, access and agreed launch checks. The Online businesses introduction distinguishes company, DBA and merchant ID before the artwork, including the same-company and same-DBA condition for an additional website. Existing account approval, pricing, previous-provider obligations, account guides, design, artwork, URLs and indexing policy are preserved.
+
+Independent factual review and main visual review covered the two pages. Desktop and mobile journey checks, six accessibility checks at 1440, 390 and 320 pixels, and no-JavaScript navigation passed after correcting a stale test link count and checking the seventh link’s exact destination. The final build and focused lint results, exact changes and screenshots are recorded privately. No push, merge, deployment or new indexing request occurred in this content step. Full release checks remain required before publication.
+
+## Local journey emphasis, 4 December 2026
+
+Pricing now introduces the three customer journeys near the top through native shortcuts to the existing next-step details. Its introduction and next-step copy explain provider comparison, account structure and checkout after approval. Rates, calculator and terms are unchanged. Agents prioritizes those three choices with short explanations; payment and software paths remain available under Other tasks. Guide links follow the choices on phones while retaining the desktop left column. All 41 guidance paths and 26 plans remain intact.
+
+The local build, TypeScript, focused lint, 53 unit checks and 65 focused browser cases passed, with two shortcut cases rerun after correcting a test that interrupted smooth scrolling. Accessibility, no-JavaScript navigation, pricing hydration stability and stylesheet budgets were included. Additional Chromium and WebKit checks covered phone, tablet and desktop widths. Detailed evidence is private. No push, merge, deployment or indexing change is authorized or performed.
+
+## Local Pricing and Agents journey connections, 4 December 2026
+
+Pricing now follows its existing fee calculator and account terms with three next steps: switching providers, adding a store or DBA, and connecting an approved account. Agents offers switching directly alongside its existing store and checkout routes. The same reviewed migration plan serves both direct and platform-specific switching choices. The static task reference handles the direct choice without empty applicability text. Approval and access questions, prices, disclosures, shared design, routes and indexing policy remain unchanged.
+
+The local build and TypeScript checks, focused lint, 35 unit checks, 56 desktop and mobile browser checks, architecture and private-skill guidance references passed. WebKit checks at 320, 390 and 1440 pixels passed for the calculator, switching brief and reset, without overflow or runtime errors. All 41 paths retain the existing 26 outcomes. Actual viewport inspection confirmed a clipped element screenshot artifact was not a header or focus defect. Booking creation, email delivery and payments were not exercised. Detailed comparison and verification evidence remain private. Nothing was pushed or deployed; full release checks remain necessary before publication.
+
+## Local complete-journey verification, 4 December 2026
+
+Step 16 checks switching providers, additional stores and DBAs, and approved-account checkout across the traditional website and separate Agents area. The complete journeys exposed one usability defect: browser Back from a linked guide reset the Agents choices and collapsed the plan while the shared reading position was restored. The helper now retains its predefined selections, open plan and brief in tab memory during client navigation. Start again clears them and reload starts fresh. No browser storage, URL input, account data, backend or global scrolling change is added. A delayed clipboard operation is invalidated on departure. The classic design, pricing, routes, indexing policy and source guidance remain unchanged.
+
+Twenty-seven complete desktop, mobile and WebKit journeys passed, together with 61 focused browser regressions and one intentional mobile-only test skipped on desktop. The build, TypeScript, 34 focused unit cases, lint, architecture and guidance references passed. The private setup skill still references the maintained guides. An outdated article-wording expectation was corrected without changing its approval warning. Booking used an inert fixture: provider availability, appointment creation, email delivery and payments were not exercised. Detailed before/after, browser cancellations, test setup corrections and screenshots remain private. These local results do not establish production speed or search gains. No push, merge, deployment or indexing request is authorized by this step.
+
+## Local journey connections, 4 December 2026
+
+Step 15 connects existing commercial explanations to the relevant reviewed Blog sections and makes the Agents switching and uncertain-payment plans cite the precise migration, launch and record-lookup guidance. The 20 priority articles already have useful contextual destinations; no blanket CTA blocks or article rewrites are needed. The engineering source map now tracks the switching article so later changes identify the affected Agents plan. The same plan data continues to serve the interactive result, copied brief and static task reference. The separate Agents entrance, classic presentation, original human articles, pricing, routes and indexing policy remain unchanged. Private skill instructions still agree with the source guidance and need no duplicate edits. Detailed before/after and browser evidence stay private. No publication is authorized.
+
+## Local checkout article refinement, 4 December 2026
+
+Step 14 reviews the eight priority checkout articles for approved-account setup, Shopify and WooCommerce compatibility, testing, expiry, confirmation, retries and store recovery. Focused changes connect each article’s reader question to the correct setup or support detail, clarify platform test scope and recurring-payment verification, and account for acknowledged notifications missing after a restore. The confirmation article uses US design guidance instead of the UK government source. Current primary documentation and the existing human and Agents guidance inform the review. Distinct article structures, classic presentation, original human articles, pricing, URLs and indexing policy remain unchanged. Page revisions reflect meaningful changes without invented publication dates. Detailed before/after evidence, sources and validation remain private. No publication or indexing request is authorized.
+
+## Local approved-account starting point, 4 December 2026
+
+Step 13 clarifies the existing Getting started entrance for approved Trolleys merchants. The introduction asks for the correct store’s welcome details and explains that account approval does not activate website checkout. Missing email or gateway access has an immediate implementation-support link. The account map reminds readers to confirm each additional store’s pairing, and the contents list explicitly includes testing. The five steps, platform guides, portal destinations, classic design, pricing, eligibility and indexing policy remain unchanged. Related human guidance, Agents outcomes and the private setup instructions are reviewed for agreement. Detailed checks and evidence stay private. This is local preparation with no publication or indexing request.
+
+## Local multiple-store article refinement, 4 December 2026
+
+Step 12 refines the six existing priority articles about merchant IDs, separate brands, additional domains, new-account funding, separate payment funding and account-group pricing. The MID article uses practical account references instead of repeated comparisons with another provider. Website and DBA distinctions match the current merchant guide. Contextual links connect store planning, payment-method setup, account support and published pricing without implying automatic approval, shared payout terms or group discounts. Current primary sources support the retained provider examples. Original article structure, classic design, human-supplied articles, pricing, URLs and indexing policy remain intact. Page revision dates reflect the content changes; article publication dates are not invented. Checks and exact before/after evidence remain private. No publication or indexing request is authorized by this step.
+
+## Local multiple-store journey refinement, 4 December 2026
+
+Step 11 distinguishes new prospects from existing Trolleys merchants on Online businesses. Prospects can discuss their store setup through the existing sales booking action; current merchants retain account support and the additional DBA guide. Another website is considered against its existing legal company and DBA, while the + Location request is explicitly for an existing merchant adding a DBA under the same LLC or corporation. Approved merchants are directed to match the specific store and gateway account. The classic design, artwork, pricing, eligibility, URLs and indexing policy remain unchanged. Verification evidence stays private. This is local preparation, with no publication or indexing request.
+
+## Local switching-article refinement, 4 December 2026
+
+Step 10 reviews the six existing priority articles covering provider comparison, provider selection, migration, rollback, saved-card migration cost and old checkout retirement. Focused updates clarify the US comparison, replace the UK attribution, use Stripe’s outgoing card-export guidance, distinguish WooCommerce renewals from new orders and connect the relevant migration and support details. Article voices, classic layouts, prices, supplied human articles, existing URLs and indexing policy remain intact. Meaningful page revisions are recorded without inventing article publication dates. Verification and research evidence remain private. This is local preparation with no publication or indexing request.
+
+## Local switching-page refinement, 4 December 2026
+
+Step 9 of the marketing plan clarifies the reasons for reviewing a payment provider, links saved-card and subscription questions to the existing transition article, and gives current Trolleys merchants a separate account-support destination. The classic layout, artwork, pricing, approval qualifications and previous-provider obligations remain unchanged. This is a focused local candidate; verification evidence stays private. No push, merge, deployment or indexing request is authorized by this step.
+
 ## Authorized search publication, 4 December 2026
 
 The operator requested Step 5 of the marketing plan: publish the reviewed indexing correction through the protected pull request and manual Netlify Git build process. This candidate admits 215 reviewed Blog articles, bringing the eligible Blog inventory to 607 articles and the sitemap to 4,345 URLs. Sixteen deliberate exclusions remain. Eight contextual article links are included; design, pricing, article dates, legal records and reference permissions remain unchanged. Private marketing plans and measurement records are excluded from publication.

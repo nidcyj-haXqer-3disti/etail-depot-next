@@ -17,19 +17,19 @@ export const accountDetails = [
 ] as const;
 
 export const connectionOptions = [
-  { title: "Shopify", owner: "Merchant", text: "Use the approved payment app. The store owner connects the account and activates the provider.", label: "Shopify integration", href: "/resources/shopify-gateway-integration" },
+  { title: "Shopify", owner: "Store owner", text: "Use the approved payment app. The store owner connects the account and activates the provider.", label: "Shopify integration", href: "/resources/shopify-gateway-integration" },
   { title: "WooCommerce", owner: "Merchant or web team", text: "Use the Visa Acceptance Solutions plugin. This walkthrough covers WordPress.com. Confirm the hosting and plugin requirements with your web team before setup.", label: "WooCommerce integration", href: "/resources/woocommerce-gateway-integration" },
   { title: "Custom website", owner: "Developer", text: "Connect Cybersource Unified Checkout. Your website needs a secure server to create checkout sessions and verify payment results.", label: "Checkout integration", href: "/developers/api-reference" },
 ] as const;
 
 export const gettingStartedArticle: DocArticle = {
-  introduction: "Connect your approved Trolleys merchant account to online checkout. Choose Shopify, WooCommerce or a custom website, confirm your account details, then connect and test before launch.",
+  introduction: "Connect your approved Trolleys merchant account to Shopify, WooCommerce or a custom website. Have the welcome details for that store ready. Account approval alone does not activate website checkout.",
   prerequisites: [],
   sections: [
     {
       id: "checkout",
       title: "1. Choose your website",
-      paragraphs: ["Choose one path. Check the account and portal details below before following its integration guide."],
+      paragraphs: ["Choose the path for your website. Match your accounts and confirm portal access below before configuring checkout."],
       outcome: "You know which guide applies and who will connect your website.",
       aliases: ["checkout-setup", "checkout-specifications", "checkout-flow", "server-setup"],
     },
@@ -69,7 +69,7 @@ export const gettingStartedContents = [
   { id: "integration-access", title: "Match your accounts" },
   { id: "portal-access", title: "Portal access" },
   { id: "payment-methods", title: "Payment methods" },
-  { id: "complete-payment", title: "Connect and launch" },
+  { id: "complete-payment", title: "Connect, test and launch" },
 ];
 
 /** Review dependencies, not a second copy of the guide. Consumed only by engineering tools. */

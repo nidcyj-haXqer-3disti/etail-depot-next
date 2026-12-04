@@ -943,7 +943,7 @@ test("agent guidance checks WooCommerce host and lets visitors revise their answ
 test("agent guidance distinguishes a storefront domain from an additional DBA", async ({page}) => {
   await page.goto("/agents#next-step");
   const helper=page.locator("#next-step");
-  await helper.getByRole("button",{name:"Add a store or brand",exact:true}).click();
+  await helper.getByRole("button",{name:"Add a store or DBA",exact:true}).click();
   await helper.getByRole("button",{name:"Another website for the same DBA",exact:true}).click();
   await expect(helper).toContainText("does not automatically require another MID");
   await helper.getByRole("button",{name:"Back",exact:true}).click();
@@ -956,6 +956,7 @@ test("agent guidance gives a usable brief when clipboard permission is unavailab
   const mutations=await preventMutationRequests(page);
   await page.goto("/agents#next-step");
   const helper=page.locator("#next-step");
+  await helper.locator("summary").filter({ hasText: /^Other tasks$/ }).click();
   await helper.getByRole("button",{name:"Get help with a payment",exact:true}).click();
   await helper.getByRole("button",{name:"I don’t know if a payment succeeded",exact:true}).click();
   await helper.getByRole("button",{name:"Copy brief",exact:true}).click();
@@ -1053,6 +1054,7 @@ test("agent guidance separates merchant entry from customer payment links", asyn
 test("agent guidance distinguishes a software seller from merchants and marketplaces", async ({page}) => {
   await page.goto("/agents#next-step");
   const helper=page.locator("#next-step");
+  await helper.locator("summary").filter({ hasText: /^Other tasks$/ }).click();
   await helper.getByRole("button",{name:"Offer payments through my software",exact:true}).click();
   await helper.getByRole("button",{name:"My company sells its own software or service",exact:true}).click();
   await expect(helper).toContainText("does not automatically cover sales made by businesses using your software");

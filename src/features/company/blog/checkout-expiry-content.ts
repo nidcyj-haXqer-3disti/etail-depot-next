@@ -31,6 +31,10 @@ export const checkoutExpiryArticle: BlogArticle = {
   ],
   "sources": [
     {
+      "label": "Cybersource: Uncertain payment results and transaction lookup",
+      "href": "https://developer.cybersource.com/docs/cybs/en-us/payments/developer/ctv/rest/payments/payments-intro/timeouts-intro.html"
+    },
+    {
       "label": "W3C: Understanding Timing Adjustable",
       "href": "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html"
     },

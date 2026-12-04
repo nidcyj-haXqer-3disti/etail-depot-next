@@ -244,7 +244,7 @@ function checkCampaignDiscovery(documents) {
   const connectionHrefs = [...documents.get(connectionPath).matchAll(/<a\b[^>]*>/gi)].map(match => attributes(match[0]).href);
   assert.ok(connectionHrefs.includes(wooPath), "Getting started must link to the documented WooCommerce setup.");
   const readable = html => decode(html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ");
-  assert.ok(readable(landingHtml).includes("Another domain does not automatically need a new merchant ID (MID)."), "The account qualification must be available in initial HTML.");
+  assert.ok(readable(landingHtml).includes("Another website for the same company and DBA does not automatically need another merchant ID (MID)."), "The same-company and same-DBA account qualification must be available in initial HTML.");
   for (const term of ["WordPress.com", "Unified Checkout", ".p12"]) assert.ok(readable(documents.get(wooPath)).includes(term), `WooCommerce prerequisites must expose ${term} without JavaScript.`);
   console.log("Campaign discovery passed: six indexable destinations, factual Trolleys identity, readable prerequisites and native store, DBA and checkout setup links.");
 }

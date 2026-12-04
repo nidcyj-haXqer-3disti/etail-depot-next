@@ -19,11 +19,12 @@ export function ChoosingProviderPage() {
       <p>Give each prospective provider the same description of what you sell, where customers are located and how long delivery takes. Include expected monthly payment volume, typical order size and the largest payment you reasonably expect. Use representative records, or clearly identified estimates for a new business.</p>
       <p>List the payment methods, store platform and billing features you need now. If you take subscriptions, advance orders or payments across several stores, explain that before comparing offers. A feature advertised by a provider may still require approval or separate setup for your account.</p>
       <p>Separate essential requirements from future preferences. Replace “works with our store” with a task someone can demonstrate, such as completing an order and issuing a partial refund from the original transaction.</p>
-      <p>Visa recommends confirming that the acquirer understands the business and is identified in the contract. Ask who provides the merchant service, gateway and acquiring relationship. Our <Link href="/company/blog/merchant-accounts-and-acquiring" prefetch={false}>merchant accounts and acquiring article</Link> explains those roles.</p>
+      <p>Ask who provides the merchant service, gateway and acquiring relationship. Our <Link href="/company/blog/merchant-accounts-and-acquiring" prefetch={false}>merchant accounts and acquiring article</Link> explains those roles.</p>
     </section>
     <section id="compare-costs" aria-labelledby="compare-costs-title">
       <h2 id="compare-costs-title">Compare the full cost</h2>
       <p>Ask each provider to price the same representative period, using both the sales value and number of transactions. A lower percentage can still cost more when fixed charges or other fees are higher. Do not compare quotes that assume different payment activity.</p>
+      <p>For an established store, give both providers the same processing statement. Ask which charges their quote replaces and which your website platform or subscription app would still bill. Include the work needed to move before treating a lower quote as savings. Our <Link href="/company/blog/payment-processor-switching-break-even" prefetch={false}>switching cost comparison</Link> explains that distinction.</p>
       <table className={s.comparison}>
         <caption>Questions to put beside each written quote</caption>
         <thead><tr><th scope="col">Cost area</th><th scope="col">What to confirm</th></tr></thead>

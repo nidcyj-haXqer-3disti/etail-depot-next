@@ -18,7 +18,7 @@ export function GuidanceReference() {
         {results.map(result => <details key={result.id} className={styles.referenceEntry}>
           <summary><h3>{result.title}</h3></summary>
           <p className={styles.applies}>Use this plan when:</p>
-          <ul className={styles.situations}>{matches.filter(item => key(item.result.id) === key(result.id)).map(item => <li key={item.answers.join("/")}>{item.selections.slice(1).map(selection => selection.answer).join(" · ")}</li>)}</ul>
+          <ul className={styles.situations}>{matches.filter(item => key(item.result.id) === key(result.id)).map(item => <li key={item.answers.join("/")}>{(item.selections.length > 1 ? item.selections.slice(1) : item.selections).map(selection => selection.answer).join(" · ")}</li>)}</ul>
           <p>{result.body}</p><p>{result.note}</p>
           <TaskPlan steps={setupPlan(result).steps} />
         </details>)}

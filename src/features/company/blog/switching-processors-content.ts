@@ -18,8 +18,10 @@ export const switchingProcessorsArticle: BlogArticle = {
   ],
   sources: [
     { label: "Stripe: Planning a payment processor switch", href: "https://stripe.com/resources/more/how-to-switch-payment-processors" },
-    { label: "Stripe: Secure payment data migration", href: "https://docs.stripe.com/get-started/data-migrations/overview" },
+    { label: "Stripe: Exporting payment data to another processor", href: "https://docs.stripe.com/get-started/data-migrations/pan-export" },
     { label: "Stripe: Subscription records and billing dates during migration", href: "https://docs.stripe.com/billing/subscriptions/import-subscriptions" },
+    { label: "WooCommerce: Migrating subscription records and payment methods", href: "https://woocommerce.com/document/subscriptions/migrating-subscribers-woocommerce-subscriptions/" },
+    { label: "WooCommerce: Gateway support for subscription features", href: "https://woocommerce.com/document/subscriptions/payment-gateways/" },
     { label: "Cybersource: Resolving an unknown payment result", href: "https://developer.cybersource.com/docs/cybs/en-us/payments/developer/spg/rest/payments/payments-intro/timeouts-intro.html" },
     { label: "Stripe: Account closure and outstanding obligations", href: "https://support.stripe.com/questions/close-a-stripe-account" },
     { label: "Etail Depot: Switching merchant services", href: "/use-cases/switch-merchant-services" },
