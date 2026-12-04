@@ -288,6 +288,14 @@ const plans: Readonly<Record<string, readonly TaskPlanStep[]>> = {
   ],
   switching: [
     {
+      id: "review-provider-fit",
+      title: "Confirm what should improve",
+      action: "Identify why you want to change providers. Review the applicable fees and account terms, your website and checkout platform, and who will handle connection and support with Trolleys.",
+      owner: "Merchant and Trolleys account team",
+      complete: "The comparison identifies the requirements, responsibilities and open questions before you decide whether to move.",
+      source: { label: "Review the fit for your business", href: "/use-cases/switch-merchant-services#service-section-1" },
+    },
+    {
       id: "review-current-provider",
       title: "List what the current provider still handles",
       action: "Review the contract, notice obligations, saved payment arrangements, unsettled activity, refunds, disputes and reserves before planning closure.",
@@ -340,6 +348,34 @@ const plans: Readonly<Record<string, readonly TaskPlanStep[]>> = {
       complete: "The integration owner and verification plan are agreed for the approved merchant flow.",
       source: { label: "Partnership integration", href: "/use-cases/software-platforms/partnerships" },
       condition: "Do not infer access to an API or another merchant’s records from this public guidance.",
+    },
+  ],
+  "store-planning": [
+    {
+      id: "map-proposed-stores",
+      title: "Identify the company and stores",
+      action: "List the legal company, DBA customers see, website and products for each proposed store. Note whether you are adding a website, a trading name or a different legal company.",
+      owner: "Merchant or authorized company representative",
+      complete: "The proposed stores and their legal sellers are clear enough for the account team to review.",
+      source: { label: "Plan the store and account arrangement", href: "/use-cases/online-businesses#plan-your-store" },
+    },
+    {
+      id: "review-store-checkout",
+      title: "Review the account and checkout fit",
+      action: "Discuss the proposed stores with Trolleys. Confirm the account review needed, the supported checkout path and what your store administrator or web team will configure.",
+      owner: "Merchant, Trolleys account team and web team",
+      complete: "The account arrangement, checkout requirements and responsibilities are identified for review.",
+      source: { label: "Checkout connection choices", href: "/developers/getting-started#checkout" },
+      condition: "Another website does not automatically require another MID. A different legal company needs its own account review.",
+    },
+    {
+      id: "confirm-store-application",
+      title: "Use the confirmed application route",
+      action: "Prepare the company and processing details for the route confirmed by the account team. An authorized representative reviews the application and agreement, then follows its status in the portal.",
+      owner: "Authorized company representative and account team",
+      complete: "The application represents the intended company and stores, and its review status can be followed.",
+      source: { label: "Prepare the merchant application", href: "/resources/merchant-account-setup" },
+      condition: "Wait for the account team to confirm approval and checkout readiness before processing payments.",
     },
   ],
   domain: [

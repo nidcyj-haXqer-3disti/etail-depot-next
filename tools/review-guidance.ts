@@ -44,6 +44,7 @@ export const taskPlanSourceMap: Readonly<Record<string, TaskPlanSource>> = {
   "/use-cases/software-platforms/payment-models": { sourceDirectories: ["src/features/use-cases/software-platforms/payment-models/"] },
   "/use-cases/software-platforms/partnerships": { sourceDirectories: ["src/features/use-cases/software-platforms/partnerships/"] },
   "/use-cases/switch-merchant-services": { sourceDirectories: ["src/features/use-cases/switch-merchant-services/"] },
+  "/use-cases/online-businesses": { sourceDirectories: ["src/features/use-cases/online-businesses/"] },
 };
 const planMappingFiles = ["tools/review-guidance.ts", "tools/guidance-report.ts", "tools/guidance-review-ci.ts", ...agentFiles];
 // Whole-file matching is intentionally conservative when code and metadata share a file.

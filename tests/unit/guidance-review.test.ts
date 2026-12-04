@@ -14,7 +14,7 @@ afterEach(() => { for (const folder of fixtures.splice(0)) rmSync(folder, { recu
 test("all pilot source files, route paths and Agents node references exist without private state", () => {
   const map = loadGuidanceMap(root);
   expect(map.workflows.map(item => item.id)).toEqual(["account-access", "woocommerce-credentials", "additional-dba"]);
-  expect(map.agentPaths).toBe(41);
+  expect(map.agentPaths).toBe(49);
   expect(map.privateSkillChecked).toBe(false);
   expect(map.workflows.every(item => /^[a-f0-9]{64}$/.test(item.sourceRevision))).toBe(true);
   expect(setupNodeKeys().keys.has("question:platform")).toBe(true);
@@ -130,9 +130,9 @@ test("plan and reference changes request review across the human and agent pilot
 
 test("all plan citations map to current page sources and report changes outside the three pilots", () => {
   const map = loadGuidanceMap(root);
-  expect(map.plans).toHaveLength(26);
-  expect(new Set(map.plans.flatMap(plan => plan.sourceUrls)).size).toBe(42);
-  expect(Object.keys(taskPlanSourceMap)).toHaveLength(19);
+  expect(map.plans).toHaveLength(27);
+  expect(new Set(map.plans.flatMap(plan => plan.sourceUrls)).size).toBe(44);
+  expect(Object.keys(taskPlanSourceMap)).toHaveLength(20);
   const file = "src/features/services/refunds/content.ts";
   const result = guidanceImpact(map,[file]);
   expect(result.workflows).toEqual([]);
@@ -141,11 +141,12 @@ test("all plan citations map to current page sources and report changes outside 
   expect(result.planReview[0].changedSourceFiles).toContain(file);
   expect(result.planReview[0].reviewFiles).toContain("src/features/agents/task-plans.ts");
   expect(guidanceImpact(map,["src/features/company/blog/additional-domain-page.tsx"]).planReview.map(plan => plan.resultId)).toEqual(["domain"]);
+  expect(guidanceImpact(map,["src/features/use-cases/online-businesses/page-content.tsx"]).planReview.map(plan => plan.resultId)).toEqual(["store-planning"]);
   for (const file of ["src/features/company/blog/switching-processors-content.ts", "src/features/company/blog/switching-processors-page.tsx"]) {
     expect(guidanceImpact(map, [file]).planReview.map(plan => plan.resultId)).toEqual(["switching"]);
   }
   expect(guidanceImpact(map,["src/features/services/refunds/future-file.ts"]).planReview.map(plan => plan.resultId)).toEqual(["refund"]);
-  expect(guidanceImpact(map,["src/features/agents/task-plans.ts"]).planReview).toHaveLength(26);
+  expect(guidanceImpact(map,["src/features/agents/task-plans.ts"]).planReview).toHaveLength(27);
   for (const plan of guidanceImpact(map,[],{all:true}).planReview) {
     expect(plan.changedFiles).toEqual([]); expect(plan.changedSourceFiles).toEqual([]);
   }

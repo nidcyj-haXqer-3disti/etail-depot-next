@@ -34,10 +34,52 @@ describe("merchant guidance decisions", () => {
     expect(outcome(["setup", "custom", "approved", "ready", "yes"]).id).toBe("custom");
     expect(outcome(["setup", "custom", "approved", "ready", "no"]).id).toBe("hosted");
   });
-  it("keeps a new domain, DBA and different legal entity distinct", () => {
-    expect(outcome(["location", "domain"]).id).toBe("domain");
-    expect(outcome(["location", "dba"]).action.href).toBe("/resources/merchant-account-setup#additional-mid");
-    for (const choice of ["company", "unsure"]) expect(outcome(["location", choice]).action.href).toBe("/company/contact#account-support");
+  it("keeps a new domain, DBA and different legal entity distinct for existing merchants", () => {
+    expect(outcome(["location", "domain", "existing"]).id).toBe("domain");
+    expect(outcome(["location", "dba", "existing"]).action.href).toBe("/resources/merchant-account-setup#additional-mid");
+    for (const choice of ["company", "unsure"]) expect(outcome(["location", choice, "existing"]).action.href).toBe("/company/contact#account-support");
+  });
+  it.each([
+    ["domain", "existing", "domain"], ["dba", "existing", "dba"],
+    ["company", "existing", "company"], ["unsure", "existing", "company"],
+    ["domain", "planning", "store-planning"], ["dba", "planning", "store-planning"],
+    ["company", "planning", "store-planning"], ["unsure", "planning", "store-planning"],
+    ["domain", "pending", "pending"], ["dba", "pending", "pending"],
+    ["company", "pending", "pending"], ["unsure", "pending", "pending"],
+  ])("routes %s with %s account status to %s without losing the selected change", (change, status, expected) => {
+    const before = resolveSetupPath(["location", change]);
+    expect(before.node.kind).toBe("question");
+    expect(before.node.id).toBe(`location-account:${change}`);
+    const path = resolveSetupPath(["location", change, status]);
+    if (path.node.kind !== "result") throw new Error("Expected an account plan");
+    expect(path.node.id).toBe(expected);
+    expect(path.validAnswers).toEqual(["location", change, status]);
+    expect(path.selections).toHaveLength(3);
+    expect(path.selections[1]).toEqual(before.selections[1]);
+    const brief = setupHandoff(path.selections, path.node);
+    for (const selection of path.selections) expect(brief).toContain(selection.answer);
+    if (status === "planning") {
+      expect(path.node.action.href).toBe("/use-cases/online-businesses#plan-your-store");
+      expect(brief).not.toContain("+ Location");
+      expect(brief).not.toContain("#account-support");
+      expect(brief).toContain("Use the confirmed application route");
+    }
+    if (status === "pending") {
+      expect(path.node.action.href).toBe("/resources/merchant-account-setup#application-submitted");
+      expect(brief).toContain("You do not need another application just because review is still in progress");
+      expect(brief).not.toContain("+ Location");
+      expect(brief).not.toContain("Use the confirmed application route");
+    }
+  });
+  it("stops old or invalid store choices at account status without assuming an existing account", () => {
+    for (const change of ["domain", "dba", "company", "unsure"]) {
+      for (const answers of [["location", change], ["location", change, "approved", "ready"], ["location", change, "dba"]]) {
+        const path = resolveSetupPath(answers);
+        expect(path.node.kind).toBe("question");
+        expect(path.node.id).toBe(`location-account:${change}`);
+        expect(path.validAnswers).toEqual(["location", change]);
+      }
+    }
   });
   it("routes an uncertain charge to original-attempt recovery instead of payout or retry guidance", () => {
     expect(outcome(["payment", "uncertain"]).action.href).toBe("/developers/api-reference#uncertain-result");
@@ -116,8 +158,8 @@ describe("merchant guidance decisions", () => {
 describe("source-backed task plans", () => {
   it("every reachable situation has bounded, uniquely identified steps and registered sources", () => {
     const scenarios = setupScenarios();
-    expect(scenarios).toHaveLength(41);
-    expect(new Set(scenarios.map(item => item.result.id)).size).toBe(26);
+    expect(scenarios).toHaveLength(49);
+    expect(new Set(scenarios.map(item => item.result.id)).size).toBe(27);
     for (const {result, selections} of scenarios) {
       const plan = setupPlan(result);
       expect(plan.steps.length).toBeGreaterThanOrEqual(2);
@@ -139,10 +181,32 @@ describe("source-backed task plans", () => {
     const uncertain = setupPlan(outcome(["payment","uncertain"])).steps;
     expect(uncertain[0].action).toContain("Prevent another submission");
     expect(uncertain.at(-1)?.condition).toContain("waits for the original outcome");
-    const dba = setupPlan(outcome(["location","dba"])).steps;
+    const dba = setupPlan(outcome(["location","dba","existing"])).steps;
     expect(dba.at(-1)?.condition).toContain("does not activate");
     const other = setupPlan(outcome(["setup","woocommerce","approved","ready","other"])).steps;
     expect(other.at(-1)?.condition).toContain("Do not copy WordPress.com server paths");
+  });
+  it("reviews provider fit before migration obligations without dropping the transition safeguards", () => {
+    const plan = setupPlan(outcome(["switching"])).steps;
+    expect(plan).toHaveLength(4);
+    expect(plan[0].title).toBe("Confirm what should improve");
+    expect(plan[0].source.href).toBe("/use-cases/switch-merchant-services#service-section-1");
+    expect(plan[1].action).toContain("notice obligations");
+    expect(plan[2].condition).toContain("saved payment details transfer");
+    expect(plan[3].condition).toContain("Close the previous account only under the agreed plan");
+  });
+  it("prepares account discussions without asking an assistant to receive private records", () => {
+    for (const answers of [["switching"], ["location", "domain", "existing"], ["location", "dba", "existing"], ["location", "company", "existing"], ["location", "unsure", "planning"]]) {
+      const path = resolveSetupPath(answers);
+      if (path.node.kind !== "result") throw new Error("Expected an account plan");
+      const brief = setupHandoff(path.selections, path.node);
+      expect(brief).toContain("For the account discussion:");
+      expect(brief).toContain("planned launch");
+      expect(brief).toContain("Confirm who will connect checkout");
+      expect(brief).toContain("Keep statements, contracts and account records in the approved support channel");
+      expect(brief).not.toContain("For my web team or AI assistant");
+      expect(brief).not.toMatch(/merchantapp\.io|calendly\.com|localhost|\.local\//);
+    }
   });
   it("binds a saved plan reference to the instructions without implying verified completion", () => {
     const result = outcome(["payment","uncertain"]);

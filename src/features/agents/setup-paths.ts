@@ -15,6 +15,7 @@ const account = { label: "Merchant account setup", href: "/resources/merchant-ac
 const access = { label: "Account details after approval", href: "/developers/getting-started#integration-access" };
 const platformLabels = { shopify: "Shopify", woocommerce: "WooCommerce", custom: "A custom website", hosted: "A payment link or QR code", manual: "Enter a payment myself" } as const;
 type Platform = keyof typeof platformLabels;
+const locationResults = { domain: "domain", dba: "dba", company: "company", unsure: "company" } as const;
 
 function result(id: string, title: string, body: string, owner: string, complete: string, note: string, action: SetupLink, reference: SetupLink): SetupResult {
   return { kind: "result", id, title, body, owner, complete, note, action, reference };
@@ -37,6 +38,7 @@ const results: Record<string, SetupResult> = {
   domain: result("domain", "Check how the new website fits your existing account.", "Ask the implementation team whether the existing DBA and MID can support the additional storefront. Have your web team check its gateway and wallet domain requirements.", "Merchant, implementation team and web team", "The team confirms the account mapping and any domain or checkout changes before launch.", "A second website does not automatically require another MID. Do not submit an additional location application solely because a domain changed.", { label: "Review another storefront under one account", href: "/company/blog/add-storefront-domain-payment-account" }, access),
   dba: result("dba", "Request the additional DBA under the same company.", "Use the additional DBA guide to prepare a + Location request. Keep the same legal company name and provide the new DBA and its business details.", "Merchant and account team", "The additional MID is approved and the welcome details correctly pair that DBA with its gateway account.", "This requests a separate merchant account for the DBA. It does not activate processing immediately or create a new legal company.", { label: "Follow the additional DBA steps", href: "/resources/merchant-account-setup#additional-mid" }, access),
   company: result("company", "Confirm the company and account structure first.", "Tell the account team whether this is a different legal company or a change to an existing one. They can confirm which application and account arrangement to use.", "Merchant and account team", "You know which company, DBA and merchant account the application should represent.", "Do not use the same-company + Location process for a different legal company without the account team’s direction.", { label: "Contact merchant support", href: "/company/contact#account-support" }, account),
+  "store-planning": result("store-planning", "Plan the merchant accounts for your stores.", "Start with the legal company, trading names (DBAs), websites and checkout platform. Review with Trolleys which account arrangement and application route fit before connecting.", "Merchant and Trolleys account team", "The team has confirmed which company, DBA and merchant account each store should use, what still needs approval and who will connect checkout.", "Another website does not automatically require another MID. Account approval and the intended checkout arrangement need confirmation.", { label: "Plan your store setup", href: "/use-cases/online-businesses#plan-your-store" }, account),
   uncertain: result("uncertain", "Check the original payment before another charge.", "Find the payment in the correct gateway account and match its reference, amount and time to the order. Ask support to trace it if the outcome remains unclear.", "Merchant, with the web team if checkout timed out", "The original attempt’s authoritative outcome is established and recorded before any further payment action.", "A timeout, missing confirmation or customer screenshot does not prove that the payment failed. Do not automatically charge again.", { label: "Trace an uncertain payment", href: "/developers/api-reference#uncertain-result" }, { label: "Contact merchant support", href: "/company/contact#account-support" }),
   payout: result("payout", "Trace the payout for the correct merchant account.", "Check funding activity in the Back Office Operations Portal for the correct MID, then compare it with your agreed payout schedule and any review requirements.", "Merchant or finance team", "The payout reference and current funding status are known, or support is tracing the missing payout.", "A successful payment is not confirmation of a bank deposit. Do not ask the customer to pay again because funding has not arrived.", { label: "Understand your payout", href: "/services/payouts" }, { label: "Contact merchant support", href: "/company/contact#account-support" }),
   refund: result("refund", "Start with the original payment record.", "Check the available refund action in your connected store or gateway. Look for an existing refund or dispute before returning money again.", "Merchant or payments team", "The refund’s outcome is confirmed in its record. The customer’s bank posting can happen separately.", "Submitting a refund is not proof that the customer already received it. Keep any dispute and its deadline under review.", { label: "Review refund procedures", href: "/services/refunds" }, { label: "Contact merchant support", href: "/company/contact#account-support" }),
@@ -60,10 +62,10 @@ const questions: Record<string, SetupQuestion> = {
     { id: "unsure", label: "I’m not sure which applies", next: "result:platform-role" },
   ] },
   location: { kind: "question", id: "location", title: "What is changing?", note: "A website, a DBA and a legal company are different things.", choices: [
-    { id: "domain", label: "Another website for the same DBA", next: "result:domain" },
-    { id: "dba", label: "A new DBA under the same legal company", next: "result:dba" },
-    { id: "company", label: "A different legal company", next: "result:company" },
-    { id: "unsure", label: "I’m not sure which applies", next: "result:company" },
+    { id: "domain", label: "Another website for the same DBA", next: "location-account:domain" },
+    { id: "dba", label: "A new DBA under the same legal company", next: "location-account:dba" },
+    { id: "company", label: "A different legal company", next: "location-account:company" },
+    { id: "unsure", label: "I’m not sure which applies", next: "location-account:unsure" },
   ] },
   payment: { kind: "question", id: "payment", title: "What needs attention?", note: "Use the original payment or case record to investigate.", choices: [
     { id: "uncertain", label: "I don’t know if a payment succeeded", next: "result:uncertain" },
@@ -84,6 +86,16 @@ const questions: Record<string, SetupQuestion> = {
 
 function nodeFor(id: string): SetupNode {
   if (id.startsWith("result:")) return results[id.slice(7)] ?? questions.start;
+  if (id.startsWith("location-account:")) {
+    const change = id.slice("location-account:".length);
+    if (!Object.hasOwn(locationResults, change)) return questions.start;
+    const existingResult = locationResults[change as keyof typeof locationResults];
+    return { kind: "question", id, title: "Where are you with Trolleys?", note: "If an application for this store or change is still awaiting a decision, choose under review.", choices: [
+      { id: "existing", label: "I already have a Trolleys merchant account", next: `result:${existingResult}` },
+      { id: "planning", label: "I am new to Trolleys and have not applied", next: "result:store-planning" },
+      { id: "pending", label: "An application for this store or change is under review", next: "result:pending" },
+    ] };
+  }
   const [step, platform] = id.split(":") as [string, Platform];
   if ((step === "approval" || step === "access" || step === "application") && platform in platformLabels) {
     if (step === "application") return result(id, "Prepare your merchant account application.", "Start with the business, ownership and processing information in the account setup guide. Keep your platform requirements ready for the implementation team.", "Merchant or authorized company representative", "The application is reviewed and you receive the account-specific next steps and welcome details.", "Approval is required before processing. Platform support, payment methods and any hosted payment option must be confirmed for your account.", { label: "Prepare your application", href: "/resources/merchant-account-setup" }, { label: "Explore merchant services", href: "/services/merchant-services" });
@@ -142,6 +154,7 @@ export function setupPlan(outcome: SetupResult) {
 
 const paymentSupportResults = new Set(["uncertain", "payout", "refund", "dispute", "reports"]);
 const platformResults = new Set(["platform", "own-sales", "marketplace", "platform-role"]);
+const accountPlanningResults = new Set(["switching", "domain", "dba", "company", "store-planning"]);
 
 export function setupHandoff(selections: readonly SetupSelection[], outcome: SetupResult): string {
   const plan = setupPlan(outcome);
@@ -151,6 +164,9 @@ export function setupHandoff(selections: readonly SetupSelection[], outcome: Set
   ] : platformResults.has(outcome.id) ? [
     "For the platform discussion: describe who sells, who receives payment, what your software does and which team handles refunds, disputes and customer support.",
     "Reopen the current guidance with the implementation team. Account permissions, payment flows and partnership terms need confirmation for your arrangement.",
+  ] : accountPlanningResults.has(outcome.id) ? [
+    "For the account discussion: have your website and checkout platform, legal company and DBA names, reason for changing providers or adding a store, and planned launch ready. Confirm who will connect checkout.",
+    "Keep statements, contracts and account records in the approved support channel. Do not add them to a public issue or AI chat. This copied brief contains only the choices made on the website.",
   ] : [
     "For my web team or AI assistant: reopen the current guides and help me plan this step. Do not request passwords, API secrets, card details or verification codes.",
   ];
@@ -169,8 +185,14 @@ export const setupGuidanceDependencies = [
     "question:approval:custom", "question:access:custom", "result:application:custom",
     "question:approval:hosted", "question:access:hosted", "result:application:hosted",
     "question:approval:manual", "question:access:manual", "result:application:manual",
-    "result:pending", "result:access",
+    "result:pending", "result:access", "result:store-planning",
+    "question:location-account:domain", "question:location-account:dba",
+    "question:location-account:company", "question:location-account:unsure",
   ] },
   { sourceId: "woocommerce-credentials", nodes: ["question:woocommerce-host", "result:woocommerce", "result:woocommerce-other"] },
-  { sourceId: "additional-dba", nodes: ["question:location", "result:dba", "result:domain", "result:company"] },
+  { sourceId: "additional-dba", nodes: [
+    "question:location", "question:location-account:domain", "question:location-account:dba",
+    "question:location-account:company", "question:location-account:unsure",
+    "result:dba", "result:domain", "result:company", "result:store-planning",
+  ] },
 ] as const satisfies readonly GuidanceDependency[];
