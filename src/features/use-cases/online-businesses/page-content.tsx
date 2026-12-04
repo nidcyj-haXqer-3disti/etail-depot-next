@@ -26,7 +26,7 @@ export default function OnlineBusinessesPage() {
         <div className="page-container online-business-intro">
           <div><p className="eyebrow">Online businesses</p><h1 id="online-business-title">Payments for your{" "}<br /><span>online stores.</span></h1></div>
           <div className="online-business-copy">
-            <p>One store or several brands, connect each checkout to the right merchant account. Trolleys, an Etail Depot service, helps you plan setup and keep payment records organized.</p>
+            <p>One company can run several online stores and trading names, or DBAs. Another website for the same company and DBA does not automatically need another merchant ID (MID). Trolleys, an Etail Depot service, helps you plan the account setup and connect each checkout.</p>
             <div className="online-business-actions">
               <PaymentPortalLink intent="register" />
               <SalesContactLink className="consumer-text-link">Talk with our team</SalesContactLink>
@@ -44,21 +44,22 @@ export default function OnlineBusinessesPage() {
           <div>
             <p className="eyebrow">Before you connect</p>
             <h2 id="store-setup-title">Another store or brand?</h2>
-            <p>Keep sales, refunds and payouts tied to the right store. Start with the legal company, the name customers know and the website where they pay.</p>
-            <p className="online-store-support">Already approved? <Link prefetch={false} href="/developers/getting-started#integration-access">Match your store and accounts</Link>. Need help? <Link prefetch={false} href="/company/contact#account-support">Get account support</Link>.</p>
+            <p>Keep sales, refunds and payouts tied to the right store. Start with the legal company, <Link prefetch={false} href="/company/blog/payment-provider-separate-brands#recognition-and-accountability">DBA and account details</Link>, and the website where customers pay.</p>
+            <p className="online-store-support">New to Trolleys? <SalesContactLink>Plan your store setup</SalesContactLink>.</p>
+            <p className="online-store-support">Already with Trolleys? <Link prefetch={false} href="/company/contact#account-support">Get account support</Link>. Approved for this store? <Link prefetch={false} href="/developers/getting-started#integration-access">Match your store and accounts</Link>.</p>
           </div>
           <ul className="online-store-paths">
             <li>
               <h3><Link prefetch={false} href="/company/blog/add-storefront-domain-payment-account#same-owner">Another website</Link></h3>
-              <p>Another domain does not automatically need a new merchant ID (MID). Confirm that the existing account covers the website, products and customer terms before connecting checkout.</p>
+              <p>For the same legal company and DBA, another domain does not automatically need a new merchant ID (MID). Confirm that the account covers the new website, products and customer terms before connecting checkout.</p>
             </li>
             <li>
               <h3><Link prefetch={false} href="/resources/merchant-account-setup#additional-mid">Adding another DBA</Link></h3>
-              <p>DBA means doing business as: the name customers know. Under the same LLC or corporation, you can request another MID for a new DBA. Approval and setup are required.</p>
+              <p>Existing Trolleys merchants can use + Location to request another MID for a new DBA under the same LLC or corporation. Approval and checkout setup are required.</p>
             </li>
             <li>
               <h3><Link prefetch={false} href="/company/contact#account-support">Different legal company</Link></h3>
-              <p>A company with a different legal identity needs an account review, even if the owners are the same. Ask our team which application to use.</p>
+              <p>A different legal company needs an account review, even if the owners are the same. Already with Trolleys? Ask the account team which application to use.</p>
             </li>
           </ul>
         </section>

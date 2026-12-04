@@ -11,7 +11,7 @@ export const confirmationArticle: BlogArticle = {
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [],
   sources: [
-    { label: "GOV.UK Design System: Confirmation pages", href: "https://design-system.service.gov.uk/patterns/confirmation-pages/" },
+    { label: "U.S. Web Design System: Clear status messages and next steps", href: "https://designsystem.digital.gov/components/alert/" },
     { label: "Cybersource: Unified Checkout payment results", href: "https://developer.cybersource.com/docs/cybs/en-us/unified-checkout/developer/all/rest/unified-checkout/uc-getting-started-cs-setup-intro/uc-getting-started-cs-js-library-intro.html" },
     { label: "Cybersource: Transaction timeout guidance", href: "https://developer.cybersource.com/docs/cybs/en-us/payments/developer/fdiglobal/rest/payments/payments-intro/timeouts-intro.html" },
     { label: "W3C: Clear and accessible notifications", href: "https://www.w3.org/WAI/tutorials/forms/notifications/" },

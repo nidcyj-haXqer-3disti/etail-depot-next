@@ -27,6 +27,9 @@ export const taskPlanSourceMap: Readonly<Record<string, TaskPlanSource>> = {
   "/company/blog/add-storefront-domain-payment-account": { sourceFiles: [
     "src/features/company/blog/additional-domain-content.ts", "src/features/company/blog/additional-domain-page.tsx",
   ] },
+  "/company/blog/switch-payment-processors": { sourceFiles: [
+    "src/features/company/blog/switching-processors-content.ts", "src/features/company/blog/switching-processors-page.tsx",
+  ] },
   "/developers/getting-started": { sourceDirectories: ["src/features/developers/getting-started/"] },
   "/developers/api-reference": { sourceDirectories: ["src/features/developers/api-reference/"] },
   "/developers/testing": { sourceDirectories: ["src/features/developers/testing/"] },

@@ -8,6 +8,13 @@ const start = ["Start or connect checkout", "WooCommerce"];
 const approved = [...start, "My account is approved", "Yes, the details match and I can sign in"];
 const scenarios = [
   {
+    name: "provider switching is directly available without implying approval",
+    choices: ["Switch payment providers"],
+    brief: ["Approval and data portability need confirmation", "Do not assume saved cards or subscriptions transfer automatically"],
+    link: "Plan a provider change", href: "/use-cases/switch-merchant-services",
+    section: "#service-section-3", guide: ["do not move automatically", "previous provider’s terms still apply"],
+  },
+  {
     name: "pending review stays with the existing application",
     choices: [...start, "My application is under review"],
     brief: ["Submitting an application does not confirm approval", "do not need another application"],
@@ -37,21 +44,21 @@ const scenarios = [
   },
   {
     name: "another website for the same DBA requires account and domain confirmation",
-    choices: ["Add a store or brand", "Another website for the same DBA"],
+    choices: ["Add a store or DBA", "Another website for the same DBA"],
     brief: ["does not automatically require another MID", "Do not submit an additional location application solely because a domain changed"],
     link: "Review another storefront under one account", href: "/company/blog/add-storefront-domain-payment-account",
-    section: "#same-owner", guide: ["same legal seller", "additional domain should be recorded", "Do not treat a successful connection as that answer"],
+    section: "#same-owner", guide: ["same legal seller", "additional domain should be recorded", "A working connection does not establish that the new website is approved"],
   },
   {
     name: "a new DBA under the same company still needs its own approval",
-    choices: ["Add a store or brand", "A new DBA under the same legal company"],
+    choices: ["Add a store or DBA", "A new DBA under the same legal company"],
     brief: ["Keep the same legal company name", "additional MID is approved", "does not activate processing immediately"],
     link: "Follow the additional DBA steps", href: "/resources/merchant-account-setup#additional-mid",
     section: "#additional-mid", guide: ["same LLC or corporation", "different legal company", "Wait for the additional MID to be approved"],
   },
   {
     name: "a different company goes to the account team before choosing an application",
-    choices: ["Add a store or brand", "A different legal company"],
+    choices: ["Add a store or DBA", "A different legal company"],
     brief: ["confirm which application and account arrangement", "Do not use the same-company + Location process"],
     link: "Contact merchant support", href: "/company/contact#account-support",
     section: "#account-support", guide: ["support"],
@@ -170,6 +177,14 @@ test("agent task plans: all situations remain available without JavaScript", asy
       expect(referenceText).toContain(selections.at(-1)!.answer);
       for (const step of setupPlan(result).steps) expect(referenceText).toContain(step.complete);
     }
+    const switching = page.locator("#tasks-switching");
+    await switching.locator(":scope > summary").focus();
+    await page.keyboard.press("Enter");
+    const switchingEntry = switching.locator("details");
+    await switchingEntry.locator(":scope > summary").focus();
+    await page.keyboard.press("Enter");
+    await expect(switchingEntry.locator("ul > li").first()).toHaveText("Switch payment providers");
+    await expect(switchingEntry.getByRole("heading", { name: "List what the current provider still handles", exact: true })).toBeVisible();
     const group = page.locator("#tasks-location");
     await group.locator(":scope > summary").focus();
     await page.keyboard.press("Enter");
@@ -216,4 +231,114 @@ test("agent task plans: saved and copied briefs carry the same plan and reset wi
   expect(await page.evaluate(() => ({local:localStorage.length,session:sessionStorage.length}))).toEqual({local:0,session:0});
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
   expect(mutations).toEqual([]); expect(errors).toEqual([]);
+});
+
+
+test("agent task plans: returning from a guide preserves the plan without persistent storage", async ({ page }) => {
+  await page.goto("/agents#next-step");
+  const helper = page.locator("#next-step");
+  for (const choice of ["Start or connect checkout", "Shopify", "I am planning to switch providers"]) {
+    await helper.getByRole("button", { name: choice, exact: true }).click();
+  }
+  const result = helper.getByRole("heading", { name: "Plan the move before closing your current account.", exact: true });
+  const plan = helper.locator("details").filter({ hasText: "View your action plan" });
+  await plan.locator(":scope > summary").click();
+  await helper.getByRole("button", { name: "View your brief", exact: true }).click();
+  const brief = helper.getByRole("textbox", { name: "Your next step brief" });
+  const originalBrief = await brief.inputValue();
+  const migration = plan.getByRole("link", { name: "What moves and what stays", exact: true });
+  await migration.scrollIntoViewIfNeeded();
+  const departureY = await page.evaluate(() => scrollY);
+  await migration.click();
+  await expect(page).toHaveURL(/\/company\/blog\/switch-payment-processors#map-what-moves$/);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/agents#next-step$/);
+  await expect(result).toBeVisible();
+  await expect(plan).toHaveAttribute("open", "");
+  await expect(brief).toHaveValue(originalBrief);
+  await expect(migration).toBeInViewport();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeCloseTo(departureY, 0);
+  await page.goForward();
+  await expect(page).toHaveURL(/\/company\/blog\/switch-payment-processors#map-what-moves$/);
+  await page.goBack();
+  await expect(plan).toHaveAttribute("open", "");
+  await plan.getByRole("link", { name: "Check launch readiness", exact: true }).click();
+  await expect(page).toHaveURL(/\/developers\/testing#production-readiness$/);
+  await page.goBack();
+  await expect(result).toBeVisible();
+  expect(await page.evaluate(() => ({ local: localStorage.length, session: sessionStorage.length }))).toEqual({ local: 0, session: 0 });
+  await helper.getByRole("button", { name: "Start again", exact: true }).click();
+  await expect(helper.getByRole("heading", { level: 2 })).toHaveText("What would you like to do?");
+  await expect(plan).toHaveCount(0);
+  await expect(brief).toHaveCount(0);
+  await helper.getByRole("button", { name: "Add a store or DBA", exact: true }).click();
+  await page.reload();
+  await expect(helper.getByRole("heading", { level: 2 })).toHaveText("What would you like to do?");
+});
+
+
+test("agent task plans: a delayed clipboard failure cannot reopen the brief after leaving", async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, "clipboard", { configurable: true,
+    value: { writeText: () => new Promise<void>((_resolve, reject) => {
+      window.addEventListener("test-copy-failed", () => reject(new Error("Clipboard unavailable")), { once: true });
+    }) } }));
+  await page.goto("/agents#next-step");
+  const helper = page.locator("#next-step");
+  for (const choice of ["Start or connect checkout", "Shopify", "I am planning to switch providers"]) {
+    await helper.getByRole("button", { name: choice, exact: true }).click();
+  }
+  await helper.locator("summary").filter({ hasText: "View your action plan" }).click();
+  await helper.getByRole("button", { name: "Copy brief", exact: true }).click();
+  await helper.getByRole("link", { name: "What moves and what stays", exact: true }).click();
+  await expect(page).toHaveURL(/\/company\/blog\/switch-payment-processors#map-what-moves$/);
+  await page.evaluate(() => window.dispatchEvent(new Event("test-copy-failed")));
+  await page.goBack();
+  await expect(helper.getByRole("heading", { level: 2 })).toHaveText("Plan the move before closing your current account.");
+  await expect(helper.getByRole("textbox", { name: "Your next step brief" })).toHaveCount(0);
+  await expect(helper.getByRole("button", { name: "View your brief", exact: true })).toHaveAttribute("aria-expanded", "false");
+});
+
+
+test("agent entry: direct switching supports keyboard Back and a clean restart", async ({ page }) => {
+  await page.goto("/agents");
+  const helper = page.locator("#next-step");
+  const choice = helper.getByRole("button", { name: "Switch payment providers", exact: true });
+  await choice.focus();
+  await page.keyboard.press("Enter");
+  await expect(helper.locator("h2")).toHaveText("Plan the move before closing your current account.");
+  await helper.getByRole("button", { name: "View your brief", exact: true }).click();
+  await expect(helper.getByRole("textbox")).toHaveValue(/Switch payment providers/);
+  await helper.getByRole("button", { name: "Back", exact: true }).click();
+  await expect(helper.locator("h2")).toBeFocused();
+  await expect(choice).toBeVisible();
+  await expect(helper.getByRole("textbox")).toHaveCount(0);
+  await choice.click();
+  await helper.getByRole("button", { name: "Start again", exact: true }).click();
+  await helper.getByRole("button", { name: "Start or connect checkout", exact: true }).click();
+  await helper.getByRole("button", { name: "Shopify", exact: true }).click();
+  await expect(helper.locator("h2")).toHaveText("Where are you with your Trolleys account?");
+});
+
+
+test("agent entry: three main journeys precede guide links and other tasks", async ({ page }, testInfo) => {
+  await page.goto("/agents");
+  const helper = page.locator("#next-step");
+  const panel = helper.locator("[data-setup-ready]");
+  const primary = panel.getByRole("button");
+  await expect(primary).toHaveCount(3);
+  await expect(primary.nth(0)).toHaveAccessibleName("Switch payment providers");
+  await expect(primary.nth(1)).toHaveAccessibleName("Add a store or DBA");
+  await expect(primary.nth(2)).toHaveAccessibleName("Start or connect checkout");
+  for (const button of await primary.all()) await expect(button).toHaveAccessibleDescription(/.+/);
+  const guides = helper.getByRole("navigation", { name: "Browse guidance" });
+  if (testInfo.project.name === "mobile") {
+    expect((await guides.boundingBox())!.y).toBeGreaterThan((await panel.boundingBox())!.y + (await panel.boundingBox())!.height);
+  }
+  await primary.nth(2).focus();
+  await page.keyboard.press("Tab");
+  const other = panel.locator("summary").filter({ hasText: /^Other tasks$/ });
+  await expect(other).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(panel.getByRole("button", { name: "Get help with a payment", exact: true })).toBeVisible();
+  await expect(panel.getByRole("button", { name: "Offer payments through my software", exact: true })).toBeVisible();
 });

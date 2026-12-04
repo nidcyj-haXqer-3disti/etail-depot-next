@@ -16,7 +16,7 @@ export function MerchantIdPage() {
     <section id="what-mid-identifies" aria-labelledby="what-mid-identifies-title">
       <h2 id="what-mid-identifies-title">What your merchant ID identifies</h2>
       <p>Your payment processor or acquiring provider assigns the relevant merchant identifier as part of the account setup. Some providers give merchants a provider account ID rather than a separate acquiring MID. Stripe, for example, describes its users as having a Stripe account ID rather than an individual MID.</p>
-      <p>The labels matter because an account can contain many payments, and one company can have several accounts. Adyen’s structure, for example, places one or more merchant accounts under a company account. Account structures and names depend on the provider.</p>
+      <p>The labels matter because an account can contain many payments, and one company can have several accounts. Keep the legal company, DBA and website associated with each account ID. The most familiar store name is not enough to identify every account in the business.</p>
       <dl className={s.identifierList}>
         {accountReferences.map(([identifier, detail]) => <div key={identifier}>
           <dt>{identifier}</dt><dd>{detail}</dd>
@@ -34,14 +34,15 @@ export function MerchantIdPage() {
     </section>
     <section id="etail-account-details" aria-labelledby="etail-account-details-title">
       <h2 id="etail-account-details-title">Keep your Trolleys account details together</h2>
-      <p>After approval, your Trolleys welcome information pairs the store name and processing MID with its Cybersource Organization ID and User ID. Keep that pairing intact when connecting a website or contacting support.</p>
+      <p>With Trolleys, an Etail Depot service, your welcome information after approval pairs the store name and processing MID with its Cybersource Organization ID and User ID. Keep that pairing intact when connecting a website or contacting support.</p>
       <p>The <strong>Back Office Operations Portal</strong> is where you follow your merchant accounts and their activity. The <strong>Cybersource Business Center</strong> manages the selected store’s gateway, including its payment records and API credentials. One portal’s login details do not automatically identify the right account in the other.</p>
       <p>Use the store name or DBA, website and processing MID to confirm the intended account. Then match it to the gateway details supplied for that store. The <Link href="/developers/getting-started#integration-access" prefetch={false}>store and account mapping guidance</Link> explains how to check that pairing.</p>
       <p>For another DBA under the same LLC or corporation, Trolleys’ <Link href="/resources/merchant-account-setup#additional-mid" prefetch={false}>merchant account setup guide</Link> explains the <strong>+ Location</strong> request for an additional MID. The new application still needs approval and connection to the intended checkout. Another location does not become ready to process simply because it appears in a list.</p>
+      <p>Another website for the same legal company and DBA does not automatically need another MID. Confirm the <Link href="/company/blog/add-storefront-domain-payment-account#same-owner" prefetch={false}>account arrangement for that website</Link> before copying a checkout connection.</p>
     </section>
     <section id="help-locate-payment" aria-labelledby="help-locate-payment-title">
       <h2 id="help-locate-payment-title">Help support locate the right payment</h2>
-      <p>Account and payment references work together. Adyen, for example, lists the merchant account, the merchant’s own reference and a separate PSP reference for the payment. Its troubleshooting guidance includes checking that you are looking in the correct account.</p>
+      <p>Two stores can use the same order numbering system. An order number alone may lead to a different purchase in the other store. Start with the merchant and gateway account pairing, then use the payment reference to locate the transaction.</p>
       <p>For a payment question, provide these details through the provider’s verified support channel:</p>
       <ol>
         <li><strong>Account.</strong> Name the provider, legal company, store or DBA and the requested account ID. Say whether you are checking a live or test account.</li>
@@ -56,7 +57,7 @@ export function MerchantIdPage() {
       <p>Maintain a short account list for authorized staff: provider, company, DBA, website, account IDs and whether the account is live or test. Save identifiers as text in a spreadsheet so leading zeros are preserved. Store passwords and API secrets separately in your approved secure system.</p>
       <p>A MID is an identifier, not a password or proof that someone may change the account. Use verified support channels and send only the information needed. Do not include login passwords, one time verification codes, secret API keys or full customer card details in a routine payment inquiry.</p>
       <p>When <Link href="/company/blog/switch-payment-processors" prefetch={false}>switching payment processors</Link>, keep the previous account ID associated with its earlier transactions. Do not relabel old payments with the replacement account’s ID. Confirm how to retrieve statements and manage remaining refunds or disputes before closing access.</p>
-      <p>The aim is a clear account record that helps your team find the right store and payment without guessing. Existing Trolleys merchants can find account support details on our <Link href="/company/contact" prefetch={false}>Contact page</Link>.</p>
+      <p>The aim is a clear account record that helps your team find the right store and payment without guessing. Existing Trolleys merchants can reach <Link href="/company/contact#account-support" prefetch={false}>account support</Link> with the store and references already identified.</p>
     </section>
   </BlogArticlePage>;
 }

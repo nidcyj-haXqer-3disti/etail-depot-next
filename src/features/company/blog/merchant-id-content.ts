@@ -19,9 +19,7 @@ export const merchantIdArticle: BlogArticle = {
   sources: [
     { label: "Stripe: Merchant IDs and where to find them", href: "https://stripe.com/resources/more/merchant-id" },
     { label: "Visa Acceptance: Locating your Cybersource Organization ID", href: "https://support.visaacceptance.com/knowledgebase/Knowledgearticle/?code=000002872" },
-    { label: "Adyen: Merchant accounts within an account structure", href: "https://docs.adyen.com/account/account-structure" },
-    { label: "Adyen: Account, merchant reference and payment reference", href: "https://docs.adyen.com/account/manage-payments" },
-    { label: "Etail Depot: Account details after approval", href: "/developers/getting-started" },
-    { label: "Etail Depot: Merchant account setup and additional locations", href: "/resources/merchant-account-setup" },
+    { label: "Trolleys: Store and gateway account mapping", href: "/developers/getting-started#integration-access" },
+    { label: "Trolleys: Merchant account setup and additional DBAs", href: "/resources/merchant-account-setup" },
   ],
 };

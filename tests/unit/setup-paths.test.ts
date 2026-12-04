@@ -10,6 +10,16 @@ function outcome(path: string[]): SetupResult {
 }
 
 describe("merchant guidance decisions", () => {
+  it("offers the same bounded switching plan directly and through each checkout route", () => {
+    const direct = outcome(["switching"]);
+    for (const platform of ["shopify", "woocommerce", "custom", "hosted", "manual"]) {
+      expect(outcome(["setup", platform, "switching"])).toEqual(direct);
+    }
+    expect(direct.note).toContain("Do not assume saved cards or subscriptions transfer automatically");
+    const path = resolveSetupPath(["switching"]);
+    expect(path.selections).toHaveLength(1);
+    expect(setupHandoff(path.selections, direct)).toContain("Switch payment providers");
+  });
   it("distinguishes pending review from a new application and blocks setup without gateway access", () => {
     for (const platform of ["shopify", "woocommerce", "custom", "hosted", "manual"]) {
       expect(outcome(["setup", platform, "pending"]).action.href).toBe("/resources/merchant-account-setup#application-submitted");
@@ -53,7 +63,7 @@ describe("merchant guidance decisions", () => {
       }
     }
     visit([]);
-    expect(new Set(terminal.map(path => path[0]))).toEqual(new Set(["setup", "location", "payment", "software"]));
+    expect(new Set(terminal.map(path => path[0]))).toEqual(new Set(["switching", "location", "setup", "payment", "software"]));
   });
   it("does not interpret arbitrary input or keep stale downstream choices", () => {
     const r = resolveSetupPath(["setup", "shopify", "<script>", "ready"]);
@@ -106,7 +116,7 @@ describe("merchant guidance decisions", () => {
 describe("source-backed task plans", () => {
   it("every reachable situation has bounded, uniquely identified steps and registered sources", () => {
     const scenarios = setupScenarios();
-    expect(scenarios).toHaveLength(40);
+    expect(scenarios).toHaveLength(41);
     expect(new Set(scenarios.map(item => item.result.id)).size).toBe(26);
     for (const {result, selections} of scenarios) {
       const plan = setupPlan(result);

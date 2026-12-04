@@ -21,7 +21,7 @@ function AccountDetails() {
       <figcaption>Use your welcome email to match the website and DBA to both accounts.</figcaption>
     </figure>
     <dl className="docs-facts">{accountDetails.map(item => <div key={item.title}><dt>{item.title}</dt><dd>{item.text}</dd></div>)}</dl>
-    <p>Use the values supplied for your store. The processing MID and gateway Organization ID may be different.</p>
+    <p>Use the values supplied for your store. Confirm the pairing again for each additional store. The processing MID and gateway Organization ID may be different.</p>
   </>;
 }
 
@@ -122,5 +122,6 @@ export function GettingStartedPage() {
   return <ReadingGuide title="Getting started" article={gettingStartedArticle} jsonLd={developerJsonLd("getting-started")}
     navigation={<DeveloperNavigation current="getting-started" />} contents={gettingStartedContents}
     heading={<span className="docs-audience">After merchant approval · For merchants and web teams</span>}
+    notice={<p>Missing your welcome email or gateway access? <Link prefetch={false} className="docs-text-link" href="/company/contact#integration">Contact the implementation team<Icon name="arrow" /></Link></p>}
     sectionContent={{ "integration-access": <AccountDetails />, "portal-access": <PortalAccess />, checkout: <ConnectionOptions />, "payment-methods": <PaymentMethods />, "complete-payment": <BeforeLaunch /> }} />;
 }
