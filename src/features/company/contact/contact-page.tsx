@@ -42,6 +42,7 @@ function ContactOptions() {
         <h2 id="contact-support-title">Account and integration support</h2>
         <p>Get help with an existing merchant account, a payment, a payout or your store’s connection.</p>
         <p className={contactStyles.detail}>For a payment or payout question, include its reference.</p>
+        <p className={contactStyles.detail}>For setup help, include your store website, platform and where you are blocked. Keep passwords and API keys out of email.</p>
       </div>
       <a className={contactStyles.email} href={hostedServices.payments.contactHref}><span>{hostedServices.payments.email}</span><Icon name="mail" /></a>
     </section>
