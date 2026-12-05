@@ -501,7 +501,7 @@ describe("Company Blog articles", () => {
       }
     }
     expect(pageRobots("/company/blog/future-unreviewed-article")).toEqual(privateRobots);
-    expect(publicSitemap()).toHaveLength(4345);
+    expect(publicSitemap()).toHaveLength(4346);
     expect(publicSitemap().filter(entry => entry.url.includes("/company/blog")).map(entry => entry.url)).toEqual(BLOG_PATHS.filter(path => !DRAFT_BLOG_PATHS.includes(path)).map(path => canonicalOrigin + path));
     for (const article of blogArticles.filter(entry => !DRAFT_BLOG_PATHS.includes(entry.path))) expect(articleMetadata(article).robots).toMatchObject({ index: true, follow: true });
     expect(articleMetadata(paymentLinkArticle).robots).toMatchObject({ index: true, follow: true });

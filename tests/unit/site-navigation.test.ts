@@ -3,12 +3,13 @@ import { DEVELOPER_PAGES } from "../../src/shared/site/developer-paths";
 import { audienceUseCaseNavigation, publicDomainForPath, publicFooterGroups, publicNavigationGroups, publicNavigationLinks } from "../../src/shared/site/site-navigation";
 
 describe("public navigation ownership", () => {
-  it("places no-code checkout in Use cases while keeping the five Resource destinations unchanged", () => {
+  it("keeps no-code checkout in Use cases and its integration guide in Resources", () => {
     const path = "/use-cases/no-code-checkout-experience";
     expect(audienceUseCaseNavigation).toHaveLength(4);
     expect(audienceUseCaseNavigation.at(-1)?.href).toBe(path);
     expect(publicDomainForPath(path)).toBe("use-cases");
-    const resources = ["Merchant account setup", "Shopify integration", "WooCommerce integration", "Guides", "Help center"];
+    expect(publicDomainForPath("/resources/no-coding-integration")).toBe("resources");
+    const resources = ["Merchant account setup", "No-code integration", "Shopify integration", "WooCommerce integration", "Guides", "Help center"];
     expect(publicNavigationGroups.find(group => group.id === "resources")?.sections.flatMap(section => section.links.map(link => link.label))).toEqual(resources);
     expect(publicFooterGroups.find(group => group.label === "Resources")?.links.map(link => link.label)).toEqual(resources);
     const useCases = publicFooterGroups.find(group => group.label === "Use cases")!;

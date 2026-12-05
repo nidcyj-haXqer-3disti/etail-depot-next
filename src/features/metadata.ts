@@ -32,6 +32,7 @@ import { pageDetails as details22 } from "@/features/use-cases/software-platform
 import { pageDetails as details23 } from "@/features/services/reconciliation/metadata";
 import { pageDetails as details24 } from "@/features/services/disputes/metadata";
 import { pageDetails as details25 } from "@/features/resources/merchant-account-setup/metadata";
+import { pageDetails as details26 } from "@/features/resources/integrations/no-coding/metadata";
 
 export const PUBLIC_PAGES = {
   "/agents": agentsDetails,
@@ -47,6 +48,7 @@ export const SERVICE_PAGES = {
   "/resources/merchant-account-setup": details25,
   "/resources/woocommerce-gateway-integration": details5,
   "/resources/shopify-gateway-integration": details6,
+  "/resources/no-coding-integration": details26,
   "/use-cases/online-businesses": details7,
   "/use-cases/software-platforms": details9,
   "/services/merchant-onboarding": details10,

@@ -58,7 +58,7 @@ test("the shared company header stays consistent and its compact menu works with
     await expect(header).not.toContainText("by Etail Depot");
     await expect(header.getByRole("navigation", { name: "Main navigation", includeHidden: true })).toHaveCount(1);
     const navigation = await openMainNavigation(page);
-    await expect(navigation.locator("a")).toHaveCount(28);
+    await expect(navigation.locator("a")).toHaveCount(29);
     for (const [label, destination] of [["Software platforms", "/use-cases/software-platforms"], ["Online businesses", "/use-cases/online-businesses"], ["Merchant onboarding", "/services/merchant-onboarding"], ["Card services", "/services/card-services"], ["Getting started", "/developers/getting-started"], ["Guides", "/resources/guides"], ["Pricing", "/pricing"]]) {
       await expect(navigation.getByRole("link", { name: label, exact: true, includeHidden: true })).toHaveAttribute("href", destination);
     }
@@ -324,10 +324,10 @@ test("help connects approved merchants to the correct setup and portal guidance"
     ["WooCommerce guide", "/resources/woocommerce-gateway-integration"],
     ["checkout integration instructions", "/developers/api-reference"],
     ["payment method setup instructions", "/developers/getting-started#payment-methods"],
-    ["No code checkout experience", "/use-cases/no-code-checkout-experience"],
+    ["No-code integration", "/resources/no-coding-integration"],
   ]) await expect(checkout.getByRole("link", { name, exact: true })).toHaveAttribute("href", href);
   await expect(checkout).toContainText("once Pay by Link is enabled for your merchant account");
-  await expect(checkout).toContainText("its preview does not accept payments");
+  await expect(checkout).toContainText("If the option is missing");
   const portals = page.locator("#access details").filter({ has: page.locator("summary", { hasText: "Which login do I use after approval?" }) });
   await portals.locator("summary").click();
   await expect(portals).toContainText("administrator email and enrollment password");
@@ -977,8 +977,8 @@ test("agent guidance copies only the chosen planning brief on request", async ({
   await helper.getByRole("button",{name:"Copy brief",exact:true}).click();
   await expect(helper.getByRole("status")).toContainText("Copied.");
   const copied=await page.locator("html").getAttribute("data-copied-brief");
-  expect(copied).toContain("does not prove Pay by Link is enabled");
-  expect(copied).toContain("/developers/developer-tools#payment-requests");
+  expect(copied).toContain("Confirm Pay by Link activation");
+  expect(copied).toContain("/resources/no-coding-integration#open-business-center");
   expect(copied).not.toContain("payment server? Yes");
 });
 
@@ -1093,7 +1093,7 @@ test("agent workspace has one title, native sources and a current navigation ent
   await expect(entry).toHaveAttribute("aria-current","page");
   await closeMainNavigation(page);
   const guides=page.getByRole("navigation",{name:"Browse guidance"});
-  await expect(guides.getByRole("link")).toHaveCount(6);
+  await expect(guides.getByRole("link")).toHaveCount(7);
   await expect(guides.getByRole("link",{name:"Payment questions"})).toHaveAttribute("href","/resources/help#payments");
   await expect(guides.getByRole("link",{name:"Platform payment models"})).toHaveAttribute("href","/use-cases/software-platforms/payment-models");
   await page.getByText("Using your brief with an assistant",{exact:true}).click();

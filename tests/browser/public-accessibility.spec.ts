@@ -363,7 +363,7 @@ test("agent guidance results and copied briefs retain accessible semantics", asy
   await page.setViewportSize({width:390,height:900});
   await page.goto("/agents#next-step");
   const helper=page.locator("#next-step");
-  await expect(helper.getByRole("navigation",{name:"Browse guidance"}).getByRole("link")).toHaveCount(6);
+  await expect(helper.getByRole("navigation",{name:"Browse guidance"}).getByRole("link")).toHaveCount(7);
   await helper.locator("summary").filter({ hasText: /^Other tasks$/ }).click();
   await helper.getByRole("button",{name:"Get help with a payment",exact:true}).click();
   await helper.getByRole("button",{name:"I don’t know if a payment succeeded",exact:true}).click();

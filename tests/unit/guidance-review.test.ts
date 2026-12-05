@@ -132,8 +132,8 @@ test("plan and reference changes request review across the human and agent pilot
 test("all plan citations map to current page sources and report changes outside the three pilots", () => {
   const map = loadGuidanceMap(root);
   expect(map.plans).toHaveLength(27);
-  expect(new Set(map.plans.flatMap(plan => plan.sourceUrls)).size).toBe(44);
-  expect(Object.keys(taskPlanSourceMap)).toHaveLength(20);
+  expect(new Set(map.plans.flatMap(plan => plan.sourceUrls)).size).toBe(48);
+  expect(Object.keys(taskPlanSourceMap)).toHaveLength(21);
   const file = "src/features/services/refunds/content.ts";
   const result = guidanceImpact(map,[file]);
   expect(result.workflows).toEqual([]);
@@ -147,6 +147,7 @@ test("all plan citations map to current page sources and report changes outside 
     expect(guidanceImpact(map, [file]).planReview.map(plan => plan.resultId)).toEqual(["switching"]);
   }
   expect(guidanceImpact(map,["src/features/services/refunds/future-file.ts"]).planReview.map(plan => plan.resultId)).toEqual(["refund"]);
+  expect(guidanceImpact(map,["src/features/resources/integrations/no-coding/page-content.tsx"]).planReview.map(plan => plan.resultId)).toEqual(["hosted"]);
   expect(guidanceImpact(map,["src/features/agents/task-plans.ts"]).planReview).toHaveLength(27);
   for (const plan of guidanceImpact(map,[],{all:true}).planReview) {
     expect(plan.changedFiles).toEqual([]); expect(plan.changedSourceFiles).toEqual([]);

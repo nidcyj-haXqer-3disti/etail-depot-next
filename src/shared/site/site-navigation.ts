@@ -52,6 +52,7 @@ const destinations = {
   accountSetup: { label: "Merchant account setup", href: "/resources/merchant-account-setup" },
   woocommerce: { label: "WooCommerce integration", href: "/resources/woocommerce-gateway-integration" },
   shopify: { label: "Shopify integration", href: "/resources/shopify-gateway-integration" },
+  noCodingIntegration: { label: "No-code integration", href: "/resources/no-coding-integration" },
   blog: { label: "Blog", href: "/company/blog" },
   company: { label: "About", href: "/company/about" },
   trust: { label: "Security and privacy", href: "/company/security" },
@@ -70,7 +71,7 @@ export const publicNavigationGroups = [
     { label: "Developers", links: DEVELOPER_NAVIGATION },
   ] },
   { id: "resources", label: "Resources", sections: [
-    { label: "Resources", links: [destinations.accountSetup, destinations.shopify, destinations.woocommerce, destinations.guides, destinations.help] },
+    { label: "Resources", links: [destinations.accountSetup, destinations.noCodingIntegration, destinations.shopify, destinations.woocommerce, destinations.guides, destinations.help] },
   ] },
 ] as const;
 
@@ -81,7 +82,7 @@ export const publicFooterGroups = [
   { label: "Services", links: [destinations.onboarding, destinations.methods, destinations.ach, destinations.payouts, destinations.reconciliation, destinations.refunds, destinations.disputes, destinations.cards] },
   { label: "Use cases", links: [destinations.online, destinations.platforms, destinations.switchProvider, destinations.noCodeCheckout] },
   { label: "Developers", links: DEVELOPER_NAVIGATION },
-  { label: "Resources", links: [destinations.accountSetup, destinations.shopify, destinations.woocommerce, destinations.guides, destinations.help] },
+  { label: "Resources", links: [destinations.accountSetup, destinations.noCodingIntegration, destinations.shopify, destinations.woocommerce, destinations.guides, destinations.help] },
   { label: "Company", links: [destinations.company, destinations.blog, destinations.trust, destinations.contact, destinations.legalCenter] },
 ] as const;
 

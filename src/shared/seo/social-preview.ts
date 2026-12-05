@@ -21,7 +21,7 @@ export function socialPreviewKey(path: string): SocialPreviewKey {
   if (path === "/resources/guides/iso-20022" || path.startsWith("/resources/guides/iso-20022/")) return "iso20022";
   if (path === "/resources/guides/iso-8583" || path.startsWith("/resources/guides/iso-8583/")) return "iso8583";
   if (path === "/resources/guides") return "references";
-  if (path === "/resources/shopify-gateway-integration" || path === "/resources/woocommerce-gateway-integration") return "documentation";
+  if (path === "/resources/shopify-gateway-integration" || path === "/resources/woocommerce-gateway-integration" || path === "/resources/no-coding-integration") return "documentation";
   if (path.startsWith("/developers/") || path === "/resources/merchant-account-setup") return "documentation";
   if (path === "/services/card-services") return "cards";
   if (path === "/use-cases/switch-merchant-services") return "provider";

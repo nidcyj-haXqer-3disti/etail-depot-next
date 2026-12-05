@@ -54,6 +54,7 @@ function ConnectionOptions() {
       <dt><strong>{option.title}</strong><span className="docs-audience">{option.owner}</span></dt>
       <dd><p>{option.text}</p><Link prefetch={false} className="docs-text-link" href={option.href}>{option.label}<Icon name="arrow" /></Link></dd>
     </div>)}</dl>
+    <p>Using a payment link or QR code instead? If Pay by Link is enabled for your account, follow <Link prefetch={false} href="/resources/no-coding-integration">No-code integration</Link>. This hosted checkout does not require a custom API integration.</p>
     <aside className="docs-note" aria-labelledby="manual-payment-title"><Icon name="card" /><div>
       <strong id="manual-payment-title">Taking a payment manually?</strong>
       <p>An authorized merchant user can use Virtual Terminal in the store’s Business Center if it is enabled. No website integration is needed.</p>

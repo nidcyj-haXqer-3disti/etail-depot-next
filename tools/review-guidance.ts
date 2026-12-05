@@ -35,6 +35,7 @@ export const taskPlanSourceMap: Readonly<Record<string, TaskPlanSource>> = {
   "/developers/testing": { sourceDirectories: ["src/features/developers/testing/"] },
   "/developers/developer-tools": { sourceDirectories: ["src/features/developers/developer-tools/"] },
   "/resources/merchant-account-setup": { sourceFiles: ["src/shared/site/merchant-account-guidance.ts", "src/shared/site/hosted-services.ts", "src/shared/site/product-facts.ts"], sourceDirectories: ["src/features/resources/merchant-account-setup/"] },
+  "/resources/no-coding-integration": { sourceDirectories: ["src/features/resources/integrations/no-coding/"] },
   "/resources/shopify-gateway-integration": { sourceDirectories: ["src/features/resources/integrations/shopify/"] },
   "/resources/woocommerce-gateway-integration": { sourceFiles: ["src/features/resources/integrations/shopify/shopify-credentials-email-art.tsx"], sourceDirectories: ["src/features/resources/integrations/woocommerce/"] },
   "/services/payouts": { sourceFiles: ["src/shared/site/hosted-services.ts"], sourceDirectories: ["src/features/services/payouts/"] },

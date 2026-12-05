@@ -70,7 +70,7 @@ export default function OnlineBusinessesPage() {
             <p className="eyebrow">Payment requests</p><h2 id="payment-sharing-title">Send a payment request{" "}<br />when the order is ready.</h2>
             <p>Share a hosted payment page for orders arranged by phone, email or another channel.</p>
             <p className="payment-sharing-qualification">Available options depend on your account setup.</p>
-            <Link href="/developers/developer-tools#payment-requests" className="consumer-text-link">Use payment requests</Link>
+            <Link prefetch={false} href="/resources/no-coding-integration" className="consumer-text-link">Set up a payment link</Link>
           </div>
           <PaymentLinkArt />
         </section>

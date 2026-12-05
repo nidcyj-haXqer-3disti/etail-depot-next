@@ -131,7 +131,10 @@ describe("merchant guidance decisions", () => {
     expect(manual.action.href).toBe("/developers/developer-tools#payment-requests");
     expect(manual.body).toContain("permitted payment types and your user permissions");
     expect(manual.note).toContain("does not require a Unified Checkout website integration");
-    expect(outcome(["setup","hosted","approved","ready"]).id).toBe("hosted");
+    const hosted = outcome(["setup","hosted","approved","ready"]);
+    expect(hosted.id).toBe("hosted");
+    expect(hosted.action.href).toBe("/resources/no-coding-integration#open-business-center");
+    expect(hosted.note).toContain("Confirm Pay by Link activation");
   });
   it("does not route a software seller into an assumed multi-merchant or funds-control arrangement", () => {
     const own=outcome(["software","own"]);

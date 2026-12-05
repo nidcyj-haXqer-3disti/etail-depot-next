@@ -86,6 +86,7 @@ function HostedTools() {
     </dl>
     <div className="docs-details"><details>
     <summary>If hosted payment requests are enabled<span aria-hidden="true">+</span></summary>
+    <p>For Pay by Link, follow <Link prefetch={false} href="/resources/no-coding-integration">No-code integration</Link> to set your branding, create a link and share it with customers.</p>
     <p>Review the business identity, purchase, amount, currency, reference and customer terms before sharing the provider’s link. Check expiry and reuse settings. A QR code opens the same hosted destination; it is not a different payment integration.</p>
     <p>Opening a link, scanning a QR code or viewing an invoice does not prove payment. Match the verified operation, account, amount and currency to the order before fulfillment.</p>
     <p>If payment is uncertain, investigate the original attempt before sending another request. A canceled invoice or edited link does not reverse a payment already processed. Keep the invoice and each payment operation’s references together.</p>

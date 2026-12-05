@@ -263,7 +263,7 @@ test("compact navigation preserves merchant and developer journeys", async ({ pa
   const navigation = header.getByRole("navigation", { name: "Main navigation", includeHidden: true });
   const directory = page.locator(".public-footer-navigation");
   await expect(directory.getByRole("navigation")).toHaveCount(5);
-  await expect(directory.getByRole("link", { includeHidden: true })).toHaveCount(27);
+  await expect(directory.getByRole("link", { includeHidden: true })).toHaveCount(28);
   const destinations = await directory.locator("a").evaluateAll(links => links.map(link => link.getAttribute("href")));
   expect(new Set(destinations).size).toBe(destinations.length);
   await expect(navigation.locator('a[href^="/developers/"]')).toHaveCount(5);
@@ -389,7 +389,7 @@ test("footer groups work with a keyboard and adapt to screen size", async ({ pag
   await expect(page).toHaveURL(/\/developers\/testing$/);
   await page.setViewportSize({ width: 1440, height: 900 });
   await expect(directory).toHaveAttribute("data-compact", "false");
-  await expect(directory.getByRole("link")).toHaveCount(27);
+  await expect(directory.getByRole("link")).toHaveCount(28);
   await expect(directory.locator("summary")).toHaveCount(0);
   await page.setViewportSize({ width: 320, height: 900 });
   await expect(directory).toHaveAttribute("data-compact", "true");
@@ -442,9 +442,9 @@ test("the complete footer remains usable without JavaScript", async ({ browser }
           await summary.click();
           destinations += await directory.getByRole("link").count();
         }
-        expect(destinations).toBe(27);
+        expect(destinations).toBe(28);
         await directory.locator("summary").filter({ hasText: /^Services$/ }).click();
-      } else await expect(directory.getByRole("link")).toHaveCount(27);
+      } else await expect(directory.getByRole("link")).toHaveCount(28);
       await directory.getByRole("link", { name: "Payouts", exact: true }).click();
       await expect(page).toHaveURL(/\/services\/payouts$/);
       await expect(page.getByRole("heading", {level:1})).toBeInViewport();
@@ -546,8 +546,7 @@ test("footer guide brands paint before scripts and keep link labels and layout s
     const useCases = page.locator('.public-footer-group[aria-label="Footer use cases"]:visible');
     if (compact) await useCases.locator("summary").click();
     const noCode = useCases.getByRole("link", { name: "No code checkout experience", exact: true });
-    await expect(noCode.locator(".public-footer-guide-brand")).toBeVisible();
-    await expect(noCode.locator(".inline-brand-image")).toHaveCSS("content", /data:image\/webp;base64/);
+    await expect(noCode.locator(".public-footer-guide-brand")).toHaveCount(0);
     await expect(noCode).toHaveAttribute("href", "/use-cases/no-code-checkout-experience");
     await expect(group).toBeVisible();
     if (compact) await group.locator("summary").click();
@@ -555,14 +554,15 @@ test("footer guide brands paint before scripts and keep link labels and layout s
       const family = getComputedStyle(document.querySelector(".public-footer-group a")!).fontFamily;
       await document.fonts.load(`400 14px ${family}`);
     });
-    const labels = ["Merchant account setup", "Shopify integration", "WooCommerce integration"];
+    const labels = ["Merchant account setup", "No-code integration", "Shopify integration", "WooCommerce integration"];
     for (const label of labels) {
       const link = group.getByRole("link", { name: label, exact: true });
       await expect(link.locator(".public-footer-guide-brand")).toBeVisible();
       if (label === "Merchant account setup") await expect(link.locator(".inline-brand-image")).toHaveCSS("content", /data:image\/png;base64/);
+      else if (label === "No-code integration") await expect(link.locator(".inline-brand-image")).toHaveCSS("content", /data:image\/webp;base64/);
       else await expect(link.locator("svg path").first()).toBeVisible();
     }
-    await expect(group.locator(".public-footer-guide-brand")).toHaveCount(3);
+    await expect(group.locator(".public-footer-guide-brand")).toHaveCount(4);
     await expect(group.locator("img")).toHaveCount(0);
     const geometry = () => group.locator("a").evaluateAll(links => links.map(link => {
       const rect = link.getBoundingClientRect();
@@ -592,19 +592,14 @@ test("footer guide brands paint before scripts and keep link labels and layout s
       const useCaseGroup = await openFooterGroup(page, "Use cases");
       const noCodeLink = useCaseGroup.getByRole("link", { name: "No code checkout experience", exact: true });
       const bounds = await noCodeLink.boundingBox();
-      const ending = await noCodeLink.locator(".public-footer-guide-ending").boundingBox();
-      const mark = await noCodeLink.locator(".public-footer-guide-brand").boundingBox();
-      expect(bounds).not.toBeNull(); expect(ending).not.toBeNull(); expect(mark).not.toBeNull();
+      expect(bounds).not.toBeNull();
       expect(bounds!.height).toBeGreaterThanOrEqual(44);
-      expect(mark!.height).toBe(14);
-      expect(mark!.width).toBeLessThanOrEqual(26);
-      expect(mark!.x).toBeGreaterThan(ending!.x);
-      expect(mark!.x + mark!.width).toBeLessThanOrEqual(bounds!.x + bounds!.width + 1);
+      await expect(noCodeLink.locator(".public-footer-guide-brand")).toHaveCount(0);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     }
     await page.reload();
     const refreshed = await openFooterGroup(page, "Resources");
-    await expect(refreshed.locator(".public-footer-guide-brand")).toHaveCount(3);
+    await expect(refreshed.locator(".public-footer-guide-brand")).toHaveCount(4);
     await refreshed.getByRole("link", { name: "Shopify integration", exact: true }).click();
     await expect(page).toHaveURL(/\/resources\/shopify-gateway-integration$/);
     expect(failures).toEqual([]);
