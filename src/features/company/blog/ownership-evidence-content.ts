@@ -31,8 +31,8 @@ export const ownershipEvidenceArticle: BlogArticle = {
   ],
   "sources": [
     {
-      "label": "Texas Secretary of State: Management and ownership records",
-      "href": "https://www.sos.state.tx.us/corp/managementinfofaqs.shtml"
+      "label": "Texas Secretary of State: Ownership and management changes",
+      "href": "https://www.sos.texas.gov/business/update-a-business-entity-record"
     },
     {
       "label": "FinCEN: Ownership and control under the CDD Rule",

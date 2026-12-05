@@ -31,10 +31,6 @@ export const privateStoreReviewArticle: BlogArticle = {
   ],
   "sources": [
     {
-      "label": "Stripe: Its website activation requirements",
-      "href": "https://support.stripe.com/questions/business-website-for-account-activation-faq"
-    },
-    {
       "label": "Trolleys: Business information and approved account scope",
       "href": "/company/legal/merchant-services#approval"
     },

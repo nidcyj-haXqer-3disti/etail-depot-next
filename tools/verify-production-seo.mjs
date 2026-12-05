@@ -237,7 +237,7 @@ function checkCampaignDiscovery(documents) {
   assert.equal(service.areaServed?.name, "United States");
   for (const key of ["offers", "aggregateRating", "review", "potentialAction"]) assert.equal(key in service, false);
   const hrefs = [...landingHtml.matchAll(/<a\b[^>]*>/gi)].map(match => attributes(match[0]).href);
-  for (const target of [setupPath + "#additional-mid", domainPath + "#same-owner", connectionPath + "#integration-access", "/company/contact#account-support", "https://merchantapp.io/etaildepot/UserAccount/Login"]) {
+  for (const target of [setupPath + "#additional-mid", connectionPath + "#checkout", connectionPath + "#integration-access", "/company/contact#account-support", "https://merchantapp.io/etaildepot/UserAccount/Login"]) {
     assert.ok(hrefs.includes(target), `${landingPath}: missing native journey link ${target}.`);
   }
   assert.ok(documents.has(domainPath), "The additional-domain article must remain search eligible.");

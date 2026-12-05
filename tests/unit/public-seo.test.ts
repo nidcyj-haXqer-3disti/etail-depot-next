@@ -189,7 +189,7 @@ describe("reviewed public metadata", () => {
 
   it("requires an explicit revision for every core page and preserves unchanged reference dates", () => {
     expect(Object.keys(CORE_PAGE_MODIFIED).sort()).toEqual([...CORE_PUBLIC_PATHS].sort());
-    expect(publicPageModified("/services/merchant-onboarding")).toBe("2026-11-14");
+    expect(publicPageModified("/services/merchant-onboarding")).toBe("2026-12-05");
     expect(publicPageModified("/services/payment-methods")).toBe("2026-11-01");
     for (const [collection, date] of Object.entries(REFERENCE_PAGE_MODIFIED)) {
       expect(date).toBe("2026-10-29");
@@ -210,9 +210,9 @@ describe("reviewed public metadata", () => {
     stubEnvironment();
     expect(Object.keys(PUBLIC_PAGE_MODIFIED)).toEqual(publicPaths);
     expect(PUBLIC_PAGE_MODIFIED["/resources/guides"]).toBe("2026-11-13");
-    expect(PUBLIC_PAGE_MODIFIED["/services/merchant-services"]).toBe("2026-11-24");
+    expect(PUBLIC_PAGE_MODIFIED["/services/merchant-services"]).toBe("2026-12-05");
     expect(PUBLIC_PAGE_MODIFIED["/resources/help"]).toBe("2026-12-01");
-    expect(PUBLIC_PAGE_MODIFIED["/"]).toBe("2026-11-14");
+    expect(PUBLIC_PAGE_MODIFIED["/"]).toBe("2026-12-05");
     expect(PUBLIC_PAGE_MODIFIED["/services/card-services"]).toBe("2026-11-01");
     for (const date of Object.values(PUBLIC_PAGE_MODIFIED)) {
       expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/);

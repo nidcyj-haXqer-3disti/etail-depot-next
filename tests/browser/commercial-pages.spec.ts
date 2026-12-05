@@ -16,7 +16,9 @@ test("commercial pages have distinct decisions, exact canonicals and direct prim
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     await expect(page.locator("main form")).toHaveCount(0);
-    await expect(page.locator("main")).not.toContainText(/Cybersource|Infinicept|prototype|TODO/i);
+    await expect(page.locator("main")).not.toContainText(/Infinicept|prototype|TODO/i);
+    // The switching page names the documented gateway as part of the actual account setup.
+    if (path !== "/use-cases/switch-merchant-services") await expect(page.locator("main")).not.toContainText(/Cybersource/i);
     // Artwork captions identify example data; marketing prose must not read like a draft.
     const marketingCopy = await page.locator("main").evaluate(main => {
       const copy = main.cloneNode(true) as HTMLElement;
@@ -131,44 +133,38 @@ test("shared Contact sales action opens booking directly and restores the curren
   await expect(merchant.locator('a[href^="mailto:"]')).toHaveCount(configuredSalesBooking ? 0 : 1);
 });
 
-test("online store prospects can book or follow setup without forwarding campaign or personal data", async ({ page, baseURL }) => {
-  await stubSalesBooking(page);
+test("online stores reach the application and approved checkout setup without forwarding personal data", async ({ page, baseURL }) => {
   const providerRequests: string[] = [];
   page.on("request", request => {
     if (new URL(request.url()).hostname === "calendly.com") providerRequests.push(request.url());
   });
+  const welcome = "https://merchantapp.io/etaildepot/UserAccount/Login";
+  const handoffs: { url: string; referer: string | undefined }[] = [];
+  await page.route(welcome, async route => {
+    handoffs.push({ url: route.request().url(), referer: route.request().headers().referer });
+    await route.fulfill({ contentType: "text/html", body: "<h1>Account handoff</h1>" });
+  });
   const landing = "/use-cases/online-businesses?utm_source=chatgpt&utm_campaign=next-store&email=private@example.com#main-content";
-  await page.goto(landing);
-  await expect(page.locator("iframe")).toHaveCount(0);
-  expect(providerRequests).toEqual([]);
-  const actions = page.locator(".online-business-actions");
-  const sales = actions.getByRole("link", { name: "Discuss your store setup", exact: true });
-  await exerciseSalesAction(page, sales, "/company/contact#payment-review", true);
-  if (configuredSalesBooking) {
-    await expect(sales).toBeFocused();
-    expect(providerRequests).toHaveLength(1);
-    expect(providerRequests[0]).not.toMatch(/utm_|next-store|private|email=/);
-  } else {
+  for (const [selector, name] of [[".online-business-actions", "Sign in to Trolleys"], ["#plan-your-store", "Sign in to Trolleys"]]) {
     await page.goto(landing);
+    const action = page.locator(selector).getByRole("link", { name, exact: true });
+    await expect(action).toHaveAttribute("href", welcome);
+    await expect(action).toHaveAttribute("referrerpolicy", "no-referrer");
+    await expect(action).toHaveAttribute("rel", /noreferrer/);
+    await action.click();
+    await expect(page).toHaveURL(welcome);
   }
-  const application = actions.getByRole("link", { name: "Start now", exact: true });
-  await expect(application).toHaveAttribute("href", "https://merchantapp.io/etaildepot/UserAccount/Login");
-  await expect(application).toHaveAttribute("referrerpolicy", "no-referrer");
-  await expect(application).toHaveAttribute("rel", /noreferrer/);
-  const storePlanning = page.locator("#plan-your-store").getByRole("link", { name: "Plan your store setup", exact: true });
-  providerRequests.length = 0;
-  await exerciseSalesAction(page, storePlanning, "/company/contact#payment-review", true);
-  if (configuredSalesBooking) {
-    await expect(storePlanning).toBeFocused();
-    expect(providerRequests).toHaveLength(1);
-    expect(providerRequests[0]).not.toMatch(/utm_|next-store|private|email=/);
-  }
+  expect(handoffs).toEqual([{ url: welcome, referer: undefined }, { url: welcome, referer: undefined }]);
+  await page.goto(landing);
+  await page.locator(".online-business-actions").getByRole("link", { name: "Set up checkout", exact: true }).click();
+  await expect(page).toHaveURL(new URL("/developers/getting-started#checkout", baseURL).href);
+  await expect(page.locator("#checkout")).toBeInViewport();
+  expect(providerRequests).toEqual([]);
+  await expect(page.locator("iframe")).toHaveCount(0);
   for (const [name, href] of [
     ["Adding another DBA", "/resources/merchant-account-setup#additional-mid"],
-    ["Another website", "/company/blog/add-storefront-domain-payment-account#same-owner"],
-    ["Different legal company", "/company/contact#account-support"],
     ["Match your store and accounts", "/developers/getting-started#integration-access"],
-    ["Get account support", "/company/contact#account-support"],
+    ["Contact support", "/company/contact#account-support"],
   ]) {
     await page.goto(landing);
     const link = page.locator("#plan-your-store").getByRole("link", { name, exact: true });
@@ -231,14 +227,29 @@ test("commercial pages retain their URL hierarchy without duplicate navigation r
 });
 
 // Inquiries stay separate from account applications and do not forward visitor input.
-test("a merchant can request a review without submitting an application", async ({ page }) => {
+test("switching actions open the fixed Welcome page while sales enquiries remain separate", async ({ page, baseURL }) => {
   await page.goto("/?merchant=private&reason=private");
   await page.goto("/use-cases/switch-merchant-services?merchant=private&reason=private");
   await expect(page).toHaveURL(/\/use-cases\/switch-merchant-services(?:\?merchant=private&reason=private)?$/);
   await expect(page.locator("main")).toContainText("New accounts require review and approval");
   await expect(page.locator("main")).toContainText("A new account does not release funds held by another provider.");
-  await exerciseSalesAction(page, page.locator(".commercial-action").getByRole("link", { name: "Plan your switch", exact: true }), "/company/contact#payment-review");
-  await expect(page.locator("main form, main input, main textarea")).toHaveCount(0);
+  const welcome = "https://merchantapp.io/etaildepot/UserAccount/Login";
+  const handoffs: { url: string; referer?: string }[] = [];
+  await page.route(welcome, async route => {
+    handoffs.push({ url: route.request().url(), referer: route.request().headers().referer });
+    await route.fulfill({ contentType: "text/html", body: "<!doctype html><html><body><h1>Welcome</h1></body></html>" });
+  });
+  for (const name of ["Sign in to Trolleys"]) {
+    await page.goto(new URL("/use-cases/switch-merchant-services?merchant=private&reason=private", baseURL).href);
+    const action = page.locator("main").getByRole("link", { name, exact: true });
+    await expect(action).toHaveAttribute("href", welcome);
+    await expect(action).toHaveAttribute("referrerpolicy", "no-referrer");
+    await expect(action).toHaveAttribute("rel", /noreferrer/);
+    await expect(page.locator("main form, main input, main textarea, dialog[open]")).toHaveCount(0);
+    await action.click();
+    await expect(page).toHaveURL(welcome);
+  }
+  expect(handoffs).toEqual([{ url: welcome }]);
   await page.goto("/company/contact#payment-review");
   await expect(page.locator("#payment-review")).toBeInViewport();
   await expect(page.locator("[data-merchant-contact]").getByRole("heading")).toHaveText("Talk with our sales team");
@@ -254,18 +265,19 @@ test("contact options remain usable without JavaScript", async ({ browser, baseU
     const page = await context.newPage();
     await page.goto(new URL("/use-cases/online-businesses?utm_source=chatgpt&email=private@example.com", baseURL).href);
     const actions = page.locator(".online-business-actions");
-    await expect(actions.getByRole("link", { name: "Discuss your store setup", exact: true })).toHaveAttribute("href", configuredSalesBooking ?? "/company/contact#payment-review");
-    await expect(actions.getByRole("link", { name: "Start now", exact: true })).toHaveAttribute("href", "https://merchantapp.io/etaildepot/UserAccount/Login");
+    await expect(actions.getByRole("link", { name: "Set up checkout", exact: true })).toHaveAttribute("href", "/developers/getting-started#checkout");
+    await expect(actions.getByRole("link", { name: "Sign in to Trolleys", exact: true })).toHaveAttribute("href", "https://merchantapp.io/etaildepot/UserAccount/Login");
     const setupLinks = page.locator("#plan-your-store").getByRole("link");
-    await expect(setupLinks).toHaveCount(7);
-    await expect(page.locator("#plan-your-store").getByRole("link", { name: "Plan your store setup", exact: true })).toHaveAttribute("href", configuredSalesBooking ?? "/company/contact#payment-review");
+    await expect(setupLinks).toHaveCount(4);
+    for (const name of ["Another website", "Different legal company"]) {
+      await expect(page.locator("#plan-your-store").getByRole("heading", { name, exact: true })).toBeVisible();
+      await expect(page.locator("#plan-your-store").getByRole("link", { name, exact: true })).toHaveCount(0);
+    }
+    await expect(page.locator("#plan-your-store").getByRole("link", { name: "Sign in to Trolleys", exact: true })).toHaveAttribute("href", "https://merchantapp.io/etaildepot/UserAccount/Login");
     for (const [name, href] of [
-      ["trading name (DBA) and account details", "/company/blog/payment-provider-separate-brands#recognition-and-accountability"],
       ["Adding another DBA", "/resources/merchant-account-setup#additional-mid"],
-      ["Another website", "/company/blog/add-storefront-domain-payment-account#same-owner"],
-      ["Different legal company", "/company/contact#account-support"],
       ["Match your store and accounts", "/developers/getting-started#integration-access"],
-      ["Get account support", "/company/contact#account-support"],
+      ["Contact support", "/company/contact#account-support"],
     ]) await expect(page.locator("#plan-your-store").getByRole("link", {name, exact: true})).toHaveAttribute("href", href);
     await expect(page.locator("iframe")).toHaveCount(0);
     await page.goto(new URL("/company/contact", baseURL).href);

@@ -10,8 +10,8 @@ export function ShopifyRenewalFitPage() {
     <section id="a-specific-compatibility-question" aria-labelledby="a-specific-compatibility-question-title">
       <h2 id="a-specific-compatibility-question-title">Ask about the complete Shopify arrangement</h2>
     <p>Shopify maintains a specific list of supported gateways for subscription products, with conditions by provider and region. It is not the same as the list of gateways that can accept an ordinary Shopify order. The subscription app and payment method also need to support the intended recurring arrangement.</p>
-    <p>Cybersource’s current Shopify app documentation says support for Shopify’s subscription framework has been added. Shopify’s general subscription gateway list does not list Cybersource. These references alone do not confirm your proposed setup. Ask Trolleys to confirm the app, account, region and recurring payment method before committing to it.</p>
-    <p>The decision is about the complete arrangement. Support for a recurring payment framework does not establish compatibility with every subscription app or customer payment method.</p>
+    <p>Cybersource’s current Shopify app documentation says support for Shopify’s subscription framework has been added. Shopify’s general subscription gateway list does not list Cybersource. These references alone do not confirm your proposed setup.</p>
+    <p>A useful confirmation names the subscription app as well as the gateway. For an approved Trolleys store, take the proposed app, account, region and recurring payment method to <Link href="/company/contact#account-support" prefetch={false}>account and integration support</Link>. Support for a recurring payment framework does not establish compatibility with every app or customer payment method.</p>
     </section>
 
     <section id="the-renewal-and-the-exit" aria-labelledby="the-renewal-and-the-exit-title">

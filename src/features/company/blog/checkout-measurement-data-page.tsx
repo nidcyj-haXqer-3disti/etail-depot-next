@@ -38,7 +38,7 @@ export function CheckoutMeasurementDataPage() {
       <h2 id="keep-the-review-with-the-change-title">Keep the measurement review with the checkout change</h2>
       <p>A new theme can turn an address into visible text in a different element. A revised confirmation can add a customer name to the title. A new agency can publish a tag without changing the payment connection. Treat those changes as reasons to repeat the relevant data checks with safe test information.</p>
       <p>Keep a short description of what the approved measurement collects, why it is needed, who can see it and who owns its settings. Retire a temporary investigation when it has answered its question. If the business wants to continue collection for another purpose, review that purpose explicitly.</p>
-      <p>For Trolleys merchants, use the maintained <Link href="/developers/testing" prefetch={false}>checkout testing guidance</Link> to connect the customer journey to the approved integration. Your web and privacy teams still need to review the analytics and recording tools around it. Trolleys account approval does not approve those separate tools.</p>
+      <p>For Trolleys merchants, use the <Link href="/developers/testing" prefetch={false}>checkout testing guidance</Link> to connect the customer journey to the approved integration. Your web and privacy teams still need to review the analytics and recording tools around it. Trolleys account approval does not approve those separate tools.</p>
       <p>The useful outcome is an address step that customers can finish and evidence that explains the improvement. Keeping a record of what every customer typed would be a much larger result than the business set out to achieve.</p>
     </section>
   </BlogArticlePage>;

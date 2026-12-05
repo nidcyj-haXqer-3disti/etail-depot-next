@@ -6,6 +6,7 @@ export function CybersourceCheckoutChoicePage() {
   return <BlogArticlePage article={cybersourceCheckoutChoiceArticle}>
     <p>Imagine a furniture seller commissioning a custom checkout. Customers choose upholstery, confirm delivery arrangements and pay against an order the store has carefully assembled. The designer wants the card fields to look like every other input. The owner also wants to add supported wallet choices without commissioning another payment project.</p>
     <p>Those wishes concern different parts of the connection. Comparing Cybersource Microform with Unified Checkout helps the merchant decide what the business is buying and what its own team will continue maintaining.</p>
+    <p>For a Trolleys store, our <Link href="/developers/api-reference" prefetch={false}>custom website integration guide</Link> uses Cybersource Unified Checkout: your server creates an authenticated session, the website displays hosted payment fields and your server verifies the outcome. The implementation team confirms the account access and enabled methods; your web team connects that flow to the purchase. A Microform proposal needs its own confirmed account support and scope.</p>
 
     <section id="name-the-deliverable" aria-labelledby="name-the-deliverable-title">
       <h2 id="name-the-deliverable-title">Name the deliverable behind the demonstration</h2>
@@ -32,7 +33,6 @@ export function CybersourceCheckoutChoicePage() {
 
     <section id="approve-the-scope" aria-labelledby="approve-the-scope-title">
       <h2 id="approve-the-scope-title">Approve the supported scope before the build</h2>
-      <p>Etail’s maintained <Link href="/developers/getting-started" prefetch={false}>custom website guidance</Link> follows Cybersource Unified Checkout. This comparison does not establish that every Trolleys account can choose either product or enable every advertised method. Confirm the proposed connection, account and services with the implementation team before commissioning it.</p>
       <p>Accept the project against a representative purchase, its verified payment result and the staff workflow that follows. Name the person responsible for provider changes and the store’s custom code. The stronger proposal is the one the merchant can operate and maintain after the demonstration ends.</p>
     </section>
   </BlogArticlePage>;

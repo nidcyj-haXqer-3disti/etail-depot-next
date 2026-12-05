@@ -1,3 +1,5 @@
+import { merchantAccountGuidance } from "@/shared/site/merchant-account-guidance";
+import { hostedServices } from "@/shared/site/hosted-services";
 import type { ServiceDetailContent } from "@/features/services/shared/content-types";
 
 export const payoutsContent = {
@@ -8,8 +10,8 @@ export const payoutsContent = {
     "heading": "From customer payments to your bank.",
     "intro": "See the payments and adjustments behind each payout. Follow the amount from your account records to the deposit at your bank.",
     "action": {
-      "label": "Discuss your payout setup",
-      "href": "/company/contact#payment-review"
+      "label": merchantAccountGuidance.entryLabel,
+      "href": hostedServices.payments.registrationUrl
     },
     "note": "Payout schedules, reserves, reviews and bank processing depend on your account terms.",
     "art": {

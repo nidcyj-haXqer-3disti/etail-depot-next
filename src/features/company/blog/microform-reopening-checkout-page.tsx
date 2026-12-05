@@ -35,7 +35,7 @@ export function MicroformReopeningCheckoutPage() {
       <h2 id="accept-the-return-journey-title">Accept the return journey as part of checkout</h2>
       <p>Use the approved test arrangement to close the panel during loading, reopen it repeatedly, correct both kinds of field error and return after a pause. Include a failed load and a supported recovery. Inspect the resulting order and payment records, not only whether a second set of fields appeared.</p>
       <p>A Microform token is not a payment approval. The application must still establish the supported payment result for the intended order. Keep one understandable purchase history when the customer returns, including any unresolved attempt.</p>
-      <p>For Trolleys, confirm the approved integration with the account and web teams; this Microform lifecycle discussion does not establish account enablement. The merchant’s acceptance standard is practical: customers can leave the payment view and return without losing the purchase, bypassing a requirement or unknowingly starting the same payment again.</p>
+      <p>Trolleys’ <Link href="/developers/api-reference" prefetch={false}>custom checkout guide</Link> uses Unified Checkout. If your team proposes Microform, confirm its account support and implementation scope before applying these lifecycle details. For the merchant, the result to demonstrate is a customer who can leave the payment view and return without losing the purchase, bypassing a requirement or unknowingly starting the same payment again.</p>
     </section>
   </BlogArticlePage>;
 }

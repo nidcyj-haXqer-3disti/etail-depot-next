@@ -32,7 +32,7 @@ export function WooTestOrderCampaignsPage() {
       <h2 id="close-the-test-title">Close the test in every affected system</h2>
       <p>Do not assume deleting a WooCommerce test order retracts every record or queued action elsewhere. Ask the receiving service’s owner to verify what remains and use its supported cleanup process. Mailchimp, for example, treats retaining or deleting synchronized store data as an explicit choice when disconnecting its integration.</p>
       <p>Keep cleanup limited to the identified test activity. Preserve genuine customer history and the evidence needed to explain the test. Confirm that any temporary restrictions are returned to the intended operating arrangement by their owner.</p>
-      <p>For Trolleys merchants, an approved sandbox payment demonstrates the payment behavior being tested. It does not certify the store’s marketing integrations. The test is finished when the teams can explain both where its purchase data went and what that data can still cause.</p>
+      <p>The sandbox result answers the payment question. The campaign owner must answer the remaining one: can this test purchase still place the contact in an audience or send a later message? Close the test when its data has reached only the agreed destinations and any cleanup has been verified.</p>
     </section>
   </BlogArticlePage>;
 }

@@ -18,7 +18,7 @@ export const ecommercePaymentsArticle: BlogArticle = {
   sources: [
     { label: "Cybersource: Card authorization workflow", href: "https://developer.cybersource.com/docs/cybs/en-us/payments/developer/vital/sa/payments/payments-intro/payments-services-intro/payments-intro-processing-auth/payments-intro-processing-auth-workflow.html" },
     { label: "Cybersource: Capture workflow and processor reports", href: "https://developer.cybersource.com/docs/cybs/en-us/payments/developer/vital/sa/payments/payments-intro/payments-services-intro/payments-intro-processing-capture/payments-intro-processing-capture-workflow.html" },
-    { label: "Stripe: Payment records and interrupted checkout", href: "https://docs.stripe.com/payments/payment-intents" },
+    { label: "Etail Depot: Checkout recovery and payment records", href: "/developers/api-reference#uncertain-result" },
     { label: "Stripe: Payout transactions, fees and refunds", href: "https://docs.stripe.com/reports/payout-reconciliation" },
     { label: "Etail Depot: Merchant and gateway reconciliation", href: "/services/reconciliation" },
   ],

@@ -328,7 +328,7 @@ Keep `docs/CURRENT_WORK_CONTEXT.md` accurate for the active task and release, co
 
 ## Boundaries that every task preserves
 
-- Merchant sign in and registration use the fixed [Trolleys Welcome page](https://merchantapp.io/etaildepot/UserAccount/Login) through the existing shared link component, without referrers or forwarded visitor input. Do not add an Etail account application, payment runtime, API, KYC, ledger or database adapter. Card applications remain closed.
+- Merchant sign in and registration use the fixed Welcome page through the shared [Sign in to Trolleys](https://merchantapp.io/etaildepot/UserAccount/Login) link, without referrers or forwarded visitor input. Do not add an Etail account application, payment runtime, API, KYC, ledger or database adapter. Card applications remain closed.
 - Preserve approved pricing, eligibility, legal provisions, source notes, reference licences, one shared Shell and the design system. Reference-data changes require source, licence and scope review. Keep excluded reproduced ISO tables out of public source and packages.
 - URL changes require explicit scope, a complete link/canonical/sitemap review and redirects where appropriate. Preserve the exact production indexing guard, preview noindex and empty preview sitemap.
 - Use only the targets in `project-targets.json`. Preserve denied projects, databases, Identity, DNS and email settings. Keep the enabled Netlify Emails extension and its pinned authenticated handler. Retirement routing must not read or forward submitted bodies. Do not modify archived migrations or run retired provisioning scripts.

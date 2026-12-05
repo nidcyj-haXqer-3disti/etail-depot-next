@@ -6,7 +6,7 @@ export function UnusualOrderReleasePage() {
   return <BlogArticlePage article={unusualOrderReleaseArticle}>
     <p>It is the biggest order of the week, placed by someone the store has never served. The buyer wants several identical items delivered tomorrow. The payment is approved, stock is available and the carrier cutoff is approaching.</p>
     <p>Sales sees a promising new customer. Fulfillment sees a parcel that needs to leave. The person reviewing the order sees questions that neither the payment approval nor the deadline answers.</p>
-    <p>The useful response is not to treat a large first purchase as fraud. It is to give the uncertainty a place in the order before an irreversible delivery decision makes it harder to investigate. A good customer should experience a coherent business, not an accusation followed by an unexplained silence.</p>
+    <p>A large first purchase calls for a clear decision, not an automatic accusation. Name the question that needs checking, assign someone to resolve it and confirm whether fulfillment can wait for that answer. The buyer needs to know what is happening before the promised delivery becomes impossible.</p>
 
     <section id="a-reason-to-review" aria-labelledby="a-reason-to-review-title">
       <h2 id="a-reason-to-review-title">Unusual is a reason to look, not a conclusion</h2>

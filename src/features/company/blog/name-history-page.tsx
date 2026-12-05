@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BlogArticlePage } from "./article-page";
 import { nameHistoryArticle } from "./name-history-content";
 
@@ -23,7 +24,7 @@ export function NameHistoryPage() {
 
     <section id="customer-recognition" aria-labelledby="customer-recognition-title">
       <h2 id="customer-recognition-title">The change also has a customer-facing side.</h2>
-    <p>For an existing Trolleys merchant, confirm which account details and customer-facing descriptions need review before using the new identity. The Merchant Service Order identifies legal and trading names and approved websites. A new name should be connected to the right account, not simply pasted into whichever gateway field is easiest to edit.</p>
+    <p>For an existing Trolleys merchant, confirm with <Link href="/company/contact#account-support" prefetch={false}>account support</Link> which account details and customer-facing descriptions need review before using the new identity. The Merchant Service Order identifies legal and trading names and approved websites. A new name should be connected to the right account, not simply pasted into whichever gateway field is easiest to edit.</p>
     <p>If customers authorized ACH collections under the earlier name, include those arrangements in the review. Show the provider whether the same legal business is being renamed or a different entity will collect, and ask what authorization, notice and payment-description changes are required. Preserve the original permission and the evidence connecting the names. Neither a new logo nor an unchanged website establishes that an existing authorization covers a new collecting entity.</p>
     <p>Think about the customer with an order placed before the rebrand who asks for a refund afterward. Staff should still be able to find the sale and explain the relationship between the names. Preserve the account and order references that make that possible.</p>
     <p>A successful name change leaves a clear path from the earlier business records to the current business presentation. That path helps the payment reviewer, the finance team and the customer who remembers the name on their original purchase.</p>

@@ -1,6 +1,15 @@
 import { exerciseSalesAction } from "./sales-contact";
-import { expect, test, type Request } from "@playwright/test";
+import { expect, test, type Page, type Locator, type Request } from "@playwright/test";
 import { expectCompleteGuidePaint } from "./guide-rendering";
+
+async function exerciseApplicationAction(page: Page, action: Locator) {
+  const welcome = "https://merchantapp.io/etaildepot/UserAccount/Login";
+  await page.route(welcome, route => route.fulfill({ contentType: "text/html", body: "<h1>Account handoff</h1>" }));
+  await expect(action).toHaveAttribute("href", welcome);
+  await expect(action).toHaveAttribute("referrerpolicy", "no-referrer");
+  await action.click();
+  await expect(page).toHaveURL(welcome);
+}
 
 test("page families do not paint an incomplete header during document delivery", async ({ page, request, baseURL }) => {
   for (const path of ["/", "/services/payment-methods", "/company/legal/merchant-services", "/resources/guides/iso-20022/purpose"]) {
@@ -105,7 +114,7 @@ test("refund amount and pending status paint together before application scripts
     await page.reload();
     expect(await geometry()).toEqual(before);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
-    await exerciseSalesAction(page, page.getByRole("link", { name: "Talk with our team", exact: true }), "/company/contact#payment-review");
+    await exerciseApplicationAction(page, page.getByRole("main").getByRole("link", { name: "Sign in to Trolleys", exact: true }));
   } finally { release(); }
 });
 
@@ -134,7 +143,7 @@ test("dispute deadline and response state paint together before application scri
     await page.reload();
     expect(await geometry()).toEqual(before);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
-    await exerciseSalesAction(page, page.getByRole("link", { name: "Talk with our team", exact: true }), "/company/contact#payment-review");
+    await exerciseApplicationAction(page, page.getByRole("main").getByRole("link", { name: "Sign in to Trolleys", exact: true }));
   } finally { release(); }
 });
 
@@ -168,7 +177,7 @@ test("merchant and gateway reports paint together before application scripts", a
     await page.reload();
     expect(await geometry()).toEqual(before);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
-    await exerciseSalesAction(page, page.getByRole("link", { name: "Talk with our team", exact: true }), "/company/contact#payment-review");
+    await exerciseApplicationAction(page, page.getByRole("main").getByRole("link", { name: "Sign in to Trolleys", exact: true }));
   } finally { release(); }
 });
 

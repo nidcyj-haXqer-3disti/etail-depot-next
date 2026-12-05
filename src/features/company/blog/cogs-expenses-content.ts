@@ -4,7 +4,7 @@ import type { BlogArticle } from "./content";
 export const cogsExpensesArticle: BlogArticle = {
   path: "/company/blog/cogs-vs-operating-expenses",
   title: "Cost of goods sold vs. operating expenses",
-  description: "Cost of goods sold is the cost assigned to goods sold during the period. Operating expenses cover other costs of running the business, such as selling and administration. Separating them helps explain profit, but the distinction is not the same as variable versus fixed costs.",
+  description: "A lower gross margin can reflect a cost moved between accounts even when the business spent no more money. Cost of goods sold records the cost assigned to goods sold; operating expenses include selling, administration and other operating costs. Read the classification before deciding what changed in the business.",
   summary: "Understand how cost of goods sold and operating expenses affect gross and operating profit, and why inventory purchases are not always an immediate expense.",
   searchTitle: "Cost of goods sold vs. operating expenses",
   relatedPaths: ["/company/blog/profit-and-loss-statement", "/company/blog/cash-vs-accrual-accounting"],

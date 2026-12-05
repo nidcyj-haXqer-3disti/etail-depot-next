@@ -5,6 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, expect, test } from "vitest";
 import { gitChangedFiles, guidanceImpact, guidanceSources, loadGuidanceMap, loadTaskPlanDependencies, taskPlanSourceMap, readSkillDependencies, loadSkillPageDependencies, setupNodeKeys } from "../../tools/review-guidance";
+import { merchantServiceFacts } from "../../src/shared/site/product-facts";
 import { setupGuidanceDependencies } from "../../src/features/agents/setup-paths";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
@@ -230,4 +231,33 @@ test("shared credential artwork affects both platform plans and their private sk
   expect(impact.planReview.map(plan => plan.resultId).sort()).toEqual(["shopify", "woocommerce", "woocommerce-other"]);
   expect(impact.skillReview.map(page => page.sourcePage)).toEqual(["/resources/shopify-gateway-integration", "/resources/woocommerce-gateway-integration"]);
   for (const plan of impact.planReview) expect(plan.changedSourceFiles).toContain(file);
+});
+
+
+test("service facts trigger review across the three journeys, agent plans and private skill", () => {
+  const { folder } = skillFixture();
+  writeFileSync(path.join(folder, "references/service-facts.md"), "# Service facts\n\n## Account operations\n[Account access](https://etaildepot.com/developers/getting-started#portal-access)\n\n## Checkout\n[Create a session](https://etaildepot.com/developers/api-reference#create-session)\n");
+  const file = "src/shared/site/product-facts.ts";
+  const report = guidanceImpact(loadGuidanceMap(root, { skillDirectory: folder }), [file]);
+  expect(report.outsidePilot).not.toContain(file);
+  expect(report.workflows.map(item => item.id)).toEqual(["account-access", "additional-dba"]);
+  const humanFiles = report.workflows.flatMap(item => item.reviewFiles);
+  for (const consumer of [
+    "src/features/use-cases/switch-merchant-services/content.ts",
+    "src/features/use-cases/online-businesses/page-content.tsx",
+    "src/features/developers/getting-started/page-content.tsx",
+  ]) expect(humanFiles).toContain(consumer);
+  const plans = report.planReview.map(item => item.resultId);
+  for (const id of ["switching", "store-planning", "dba", "access", "custom"]) expect(plans).toContain(id);
+  expect(report.skillReview.map(item => item.sourcePage)).toEqual([
+    "/developers/api-reference", "/developers/getting-started", "/resources/merchant-account-setup",
+  ]);
+  for (const workflow of report.workflows) expect(workflow.privateSkill.length).toBeGreaterThan(0);
+});
+
+test("each service fact points to a maintained guide that participates in fact-change review", () => {
+  for (const fact of Object.values(merchantServiceFacts)) {
+    const page = fact.guide.split("#")[0];
+    expect(taskPlanSourceMap[page]?.sourceFiles).toContain("src/shared/site/product-facts.ts");
+  }
 });

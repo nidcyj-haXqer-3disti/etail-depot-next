@@ -1,5 +1,5 @@
 import { resolveSetupPath } from "../../src/features/agents/setup-paths";
-import { exerciseSalesAction, salesActionHref } from "./sales-contact";
+import { exerciseSalesAction } from "./sales-contact";
 import { expectReadOnlyPlatformExample } from "./platform-example";
 import { devices, expect, test, webkit, type Locator, type Page } from "@playwright/test";
 import { openFooterGroup } from "./public-footer";
@@ -148,7 +148,7 @@ test("the shared company header stays consistent and its compact menu works with
   await expect(navigation).toBeHidden();
   await expect(menu).toBeFocused();
 
-  const pageAction = page.locator("main").getByRole("link", { name: "Start now", exact: true });
+  const pageAction = page.locator("main").getByRole("link", { name: "Sign in to Trolleys", exact: true });
   await pageAction.focus();
   await page.setViewportSize({ width: 960, height: 900 });
   await expect(pageAction).toBeFocused();
@@ -260,12 +260,12 @@ test("a new visitor can review payment eligibility and card inquiries without a 
   await expect(mainNavigation.locator("summary").filter({hasText:/^Services$/})).toHaveClass("is-current");
   await closeMainNavigation(page);
   await expect(page.locator(".merchant-hero")).toContainText("Credit card processing and ACH for US businesses in USD, with account setup, online checkout and payment reporting.");
-  await expect(page.locator(".merchant-hero .ec-hero-actions a").first()).toHaveText("Start now");
+  await expect(page.locator(".merchant-hero .ec-hero-actions a").first()).toHaveText("Sign in to Trolleys");
   await expect(page.locator(".merchant-hero .ec-hero-actions a").first()).toHaveAttribute("href", "https://merchantapp.io/etaildepot/UserAccount/Login");
-  await expect(page.locator(".merchant-hero").getByRole("link", { name: "Discuss your business", exact: true })).toHaveAttribute("href", salesActionHref("/company/contact#payment-review"));
+  await expect(page.locator(".merchant-hero").getByRole("link", { name: "Account setup guide", exact: true })).toHaveAttribute("href", "/resources/merchant-account-setup");
   await expectLoadedNetworkMarks(page.getByLabel("Accepted card networks", {exact:true}));
   await expect(page.locator(".merchant-hero")).toContainText("Account approval and setup apply.");
-  const paymentEntry = page.locator(".merchant-hero").getByRole("link",{name:"Start now",exact:true});
+  const paymentEntry = page.locator(".merchant-hero").getByRole("link",{name:"Sign in to Trolleys",exact:true});
   await expect(paymentEntry).toHaveAttribute("href", "https://merchantapp.io/etaildepot/UserAccount/Login");
   await expect(paymentEntry).toHaveAttribute("referrerpolicy", "no-referrer");
   await expect(page.locator('a[href^="/login"], a[href^="/cardholder-services"], a[href^="/merchant-services"]')).toHaveCount(0);
@@ -455,7 +455,7 @@ test("payment previews stay local and the provider handoff drops visitor data", 
   expect(externalRequests).toEqual([]);
 
   await page.goto("/services/merchant-services?handoff_probe=public-example-check");
-  const openTools = page.locator(".merchant-hero").getByRole("link", {name:"Start now", exact:true});
+  const openTools = page.locator(".merchant-hero").getByRole("link", {name:"Sign in to Trolleys", exact:true});
   await expect(openTools).toHaveAttribute("href", "https://merchantapp.io/etaildepot/UserAccount/Login");
   await expect(openTools).toHaveAttribute("referrerpolicy", "no-referrer");
   await expect(openTools).toHaveAttribute("rel", /\bnoreferrer\b/);
@@ -864,34 +864,29 @@ test("mobile navigation preserves the reading position and leaves reference navi
 });
 
 
-test("account actions remain distinct and reachable across mobile menu and desktop breakpoints", async ({ page, browserName }) => {
+test("one merchant sign-in remains reachable across mobile menu and desktop breakpoints", async ({ page, browserName }) => {
   await page.goto("/");
   const header = page.getByRole("banner");
-  const menu = header.getByRole("button", { name: "Menu", exact: true });
-  const start = header.getByRole("link", { name: "Start now", exact: true });
+  const menu = header.getByRole("button", { name: "Menu", exact: true, includeHidden: true });
   const signIn = header.getByRole("link", { name: "Sign in to Trolleys", exact: true });
   const contact = header.getByRole("link", { name: "Contact sales", exact: true });
+  await expect(header.locator('a[href="https://merchantapp.io/etaildepot/UserAccount/Login"]')).toHaveCount(1);
   for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }, { width: 844, height: 390 }]) {
     await page.setViewportSize(viewport);
     await expect(menu).toHaveAttribute("aria-expanded", "false");
     const footerSignIn = await page.locator(".public-footer-sign-in").boundingBox();
     expect(footerSignIn!.width).toBeGreaterThanOrEqual(44);
     expect(footerSignIn!.height).toBeGreaterThanOrEqual(44);
-    await expect(start).toBeHidden();
     await expect(signIn).toBeHidden();
     await menu.click();
-    for (const link of [start, signIn, contact]) {
+    for (const link of [signIn, contact]) {
       await expect(link).toBeInViewport({ ratio: 1 });
       const box = await link.boundingBox();
       expect(box!.height).toBeGreaterThanOrEqual(44);
     }
-    await expect(start).toHaveAccessibleDescription("Your application opens in Trolleys, an Etail Depot service. Enter your email on Welcome to create or continue your account. Merchant account approval is required.");
-    await expect(signIn).toHaveAccessibleDescription("Trolleys is an Etail Depot service. Enter your email on the welcome page to access your merchant account.");
+    await expect(signIn).toHaveAccessibleDescription("Trolleys is an Etail Depot service. Enter your email on Welcome to create or access your account. Merchant account approval is required.");
     await expect(page.locator("main")).toHaveAttribute("inert", "");
-    await start.focus();
-    // WebKit on macOS uses Option+Tab to include links in keyboard navigation.
-    await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
-    await expect(signIn).toBeFocused();
+    await signIn.focus();
     await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
     await expect(contact).toBeFocused();
     await page.keyboard.press("Escape");
@@ -900,12 +895,13 @@ test("account actions remain distinct and reachable across mobile menu and deskt
     expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)).toBe(false);
   }
   await menu.click();
-  await start.focus();
+  await signIn.focus();
   await page.setViewportSize({ width: 1280, height: 900 });
-  await expect(start).toBeHidden();
+  await expect(menu).toHaveAttribute("aria-expanded", "false");
   await expect(signIn).toBeFocused();
   await expect(contact).toBeVisible();
   await expect(menu).toBeHidden();
+  await expect(page.locator("main")).not.toHaveAttribute("inert", "");
   await expect(page.getByRole("contentinfo").getByRole("link", { name: "Sign in to Trolleys", exact: true })).toHaveAttribute("href", "https://merchantapp.io/etaildepot/UserAccount/Login");
 });
 

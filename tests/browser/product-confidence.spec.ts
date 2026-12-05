@@ -4,7 +4,7 @@ test("merchant services explain the lifecycle, pricing and safe account handoff"
   await page.goto("/services/merchant-services");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Accept card\s*and ACH payments\./);
   const fees = page.locator("#fees");
-  for (const [container, name] of [[page.locator(".merchant-hero"), "Start now"]] as const) {
+  for (const [container, name] of [[page.locator(".merchant-hero"), "Sign in to Trolleys"]] as const) {
     const continuation = container.getByRole("link", { name, exact: true });
     await expect(continuation).toBeVisible();
     await expect(continuation).toHaveAttribute("href", "https://merchantapp.io/etaildepot/UserAccount/Login");

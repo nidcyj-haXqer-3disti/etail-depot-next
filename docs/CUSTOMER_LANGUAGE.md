@@ -8,7 +8,7 @@ Use direct, familiar wording and concise supporting text. Keep necessary qualifi
 
 Lead company positioning with merchant services for businesses and software platforms. Use credit card processing, checkout, payment methods, payouts, reconciliation, refunds and disputes where they accurately describe the page. Do not replace precise reference terminology with commercial keywords.
 
-Use the shared Trolleys attribution and brand component where the vendor journey needs context. Sign in and Start now lead to the Welcome page, where the visitor enters their email before the next account action. Inquiry, application, account approval and activation are different events.
+Use the shared Trolleys attribution and brand component where the vendor journey needs context. Use the exact label **Sign in to Trolleys** for every link to the merchant Welcome page, where the visitor enters their email to create or access an account. Keep the provider’s actual Sign In and Register button names in step instructions. Inquiry, application, account approval and activation are different events.
 
 Card applications remain closed. Do not add an application action or imply activation. Preserve existing inquiry routes and approved public wording; do not reintroduce a closed-application notice throughout artwork merely as an implementation reminder.
 

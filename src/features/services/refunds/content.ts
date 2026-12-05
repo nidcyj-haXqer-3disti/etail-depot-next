@@ -1,3 +1,5 @@
+import { merchantAccountGuidance } from "@/shared/site/merchant-account-guidance";
+import { hostedServices } from "@/shared/site/hosted-services";
 import type { ServiceDetailContent } from "@/features/services/shared/content-types";
 
 export const refundsContent = {
@@ -8,8 +10,8 @@ export const refundsContent = {
     "heading": "Manage refunds from the original payment.",
     "intro": "Return all or part of an eligible payment. Keep the refund amount, reference and status linked to the original order.",
     "action": {
-      "label": "Talk with our team",
-      "href": "/company/contact#payment-review"
+      "label": merchantAccountGuidance.entryLabel,
+      "href": hostedServices.payments.registrationUrl
     },
     "art": {
       "title": "A $150 settled card payment linked to a pending $75 partial refund, with a $75 sale balance if completed",

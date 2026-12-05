@@ -18,7 +18,7 @@ export function StripeAlternativesPage() {
       <h2 id="payment-workflow-title">Start with how you sell</h2>
       <p>For an order agreed by email or over the phone, a payment link may cover the payment step. A QR code gives customers another way to open that online payment page. It does not, by itself, provide an inventory system or card reader.</p>
       <p>For an online store, check the connection your website needs. For subscriptions, check repeat charges, saved payment methods and what happens when a payment fails. List those requirements before comparing prices.</p>
-      <p>Etail’s <Link href="/resources/shopify-gateway-integration" prefetch={false}>Shopify</Link> and <Link href="/resources/woocommerce-gateway-integration" prefetch={false}>WooCommerce</Link> guides explain the platform setup. A custom website has a different integration path, described in <Link href="/developers/getting-started" prefetch={false}>Getting started</Link>.</p>
+      <p>For Trolleys, choose the <Link href="/developers/getting-started#checkout" prefetch={false}>setup guide for your website</Link>. Shopify, WooCommerce and custom websites have different connection requirements.</p>
     </section>
     <section id="checkout-options" aria-labelledby="checkout-options-title">
       <h2 id="checkout-options-title">Compare checkout options</h2>
@@ -51,8 +51,8 @@ export function StripeAlternativesPage() {
     <section id="support-and-records" aria-labelledby="support-and-records-title">
       <h2 id="support-and-records-title">Ask about support and records</h2>
       <p>Ask who handles an unsuccessful payment, a refund, a dispute and a delayed payout. Confirm the contact method and any response commitments you depend on. Do not assume every support plan includes the same service.</p>
-      <p>With Trolleys, payment records and gateway actions are in the store’s Cybersource Business Center. The Back Office Operations Portal covers merchant account activity and funding records. Check that your team can access both and identify the right store before going live.</p>
-      <p>When comparing providers, ask to see the reports you will use each day. You should be able to follow an order through its payment record, any refund or dispute, and the relevant funding activity.</p>
+      <p>With Trolleys, payment records and gateway actions are in the store’s Cybersource Business Center. The Back Office Operations Portal covers merchant account activity and funding records. Our <Link href="/developers/getting-started#portal-access" prefetch={false}>portal walkthrough</Link> shows which account to open and how to identify the right store.</p>
+      <p>For setup, the Trolleys implementation team confirms the approved store’s account pairing, access and payment features. Your web team or store administrator connects the website. Review who handles each launch check before planning the move.</p>
     </section>
     <section id="before-switching" aria-labelledby="before-switching-title">
       <h2 id="before-switching-title">Before you switch</h2>
@@ -62,7 +62,7 @@ export function StripeAlternativesPage() {
         <li><strong>Review the account terms.</strong> Compare total fees, payout timing, reserves, cancellation terms and dispute support before committing.</li>
         <li><strong>Verify the new setup.</strong> Confirm approval and test the required payment flow before replacing customer links. Keep access to old records and a way to handle outstanding refunds or disputes.</li>
       </ol>
-      <p>Changing providers does not release funds held by the previous provider or end your existing obligations. If you are considering Trolleys, use our <Link href="/use-cases/switch-merchant-services" prefetch={false}>switching checklist</Link> to prepare for a discussion about your business.</p>
+      <p>Changing providers does not release funds held by the previous provider or end your existing obligations. If you are considering Trolleys, <Link href="/use-cases/switch-merchant-services" prefetch={false}>plan your switch with us</Link> around the website you use and the account questions you need resolved.</p>
       <p>Etail Depot is independent of Stripe. This comparison is published by Etail Depot and should be read alongside each provider’s current documentation and account terms.</p>
     </section>
   </BlogArticlePage>;

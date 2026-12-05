@@ -55,7 +55,7 @@ Official references: [Inline iframe parameters](https://community.calendly.com/d
 
 ## Campaign measurement boundary
 
-The Online businesses page keeps Start now as the primary action. Talk with our team is an optional secondary action using the existing booking panel. It does not add conversion tracking. Opening the panel, loading the iframe and displaying available dates do not establish a completed appointment. Netlify request totals can include bots, reloads and tests; they are not unique prospects.
+The Online businesses page uses Sign in to Trolleys for account access and Set up checkout for the approved-account guide. Optional sales conversations remain available through Contact sales and relevant pricing or platform pages. These links do not add conversion tracking. Opening the panel, loading the iframe and displaying available dates do not establish a completed appointment. Netlify request totals can include bots, reloads and tests; they are not unique prospects.
 
 For an initial campaign, use the existing booking and sales workflow to confirm appointments, qualify new-business enquiries, and confirm later application or activation outcomes. Keep existing-customer support, repeat contacts, cancellations and no-shows separate. A missing source stays unknown; volunteered attribution is self-reported. Compare a consistent enquiry cohort before calculating later conversion rates. Do not forward campaign values or personal information to the configured booking URL or fixed merchant Welcome page.
 

@@ -42,7 +42,7 @@ export function MerchantAccountGuide({ kind }: { kind: "sign-in" | "registration
       <li>Follow the password prompt. If asked to create a password, finish that step for the same email.</li>
       <li id="account-changes">Once signed in, continue or review your existing application.</li>
     </ol>
-    <PaymentPortalLink intent="sign-in" className="text-link" />
+    <PaymentPortalLink className="text-link" showArrow={false} />
     <p className={styles.hint}>Already approved? Use the <Link prefetch={false} href="/developers/getting-started#portal-access">Back Office and gateway portals</Link> for payment activity and reports.</p>
   </div>;
 
@@ -63,8 +63,8 @@ export function MerchantAccountGuide({ kind }: { kind: "sign-in" | "registration
       <li>
         <div className={styles.stepCopy}>
           <div className={styles.stepHeading}><span aria-hidden="true">1</span><h3>Enter your email on Welcome</h3></div>
-          <p>Open <strong>Start now</strong>. Enter your email in the <strong>Email</strong> field, then choose <strong>Register</strong> beneath the Sign In button.</p>
-          <PaymentPortalLink intent="register" className="button primary">Start now</PaymentPortalLink>
+          <p>Open <strong>{merchantAccountGuidance.entryLabel}</strong>. Enter your email in the <strong>Email</strong> field, then choose <strong>Register</strong> beneath the Sign In button.</p>
+          <PaymentPortalLink className="button primary" />
           <p className={styles.hint}>{merchantAccountGuidance.registeredEmail}</p>
         </div>
         <AccountScreenshot screen="welcome" />

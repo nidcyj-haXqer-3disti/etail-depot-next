@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BlogArticlePage } from "./article-page";
 import { firstBankStatementArticle } from "./first-bank-statement-content";
 
@@ -17,7 +18,7 @@ export function FirstBankStatementPage() {
     <section id="launch-timing" aria-labelledby="launch-timing-title">
       <h2 id="launch-timing-title">Keep the launch plan honest about what is ready.</h2>
     <p>Do not borrow the parent company’s statement, use a personal account without confirmation or create a statement-shaped document to satisfy the upload field. Each can replace a timing problem with a question about the applicant’s identity and funding arrangements.</p>
-    <p>For Trolleys merchants, submitting an application and activating processing are separate events. Ask which parts of the review can proceed while bank evidence is outstanding and what still prevents activation. A completed form is not a promise that checkout can open on a chosen date.</p>
+    <p>The Trolleys <Link href="/resources/merchant-account-setup#application-submitted" prefetch={false}>application status guide</Link> shows how to follow review in Merchant Dashboard and respond to any Action needed instructions. If the requested statement does not exist yet, explain that in the existing application discussion and ask which work can proceed with the available evidence. Submission, approval and checkout readiness remain separate events; none follows automatically from the bank’s statement date.</p>
     <p>Meanwhile, the business can finish work that does not depend on accepting payments: product information, delivery terms, refund policies and staff preparation. That keeps the launch moving without treating a document request as permission to process.</p>
     <p>Keep the bank’s expected issue date separate from the date evidence is accepted and processing is activated. The first statement arriving does not, by itself, finish the review. A launch plan built around the bank’s calendar can otherwise repeat the original mistake: treating one completed step as proof that the whole payment arrangement is ready.</p>
     </section>

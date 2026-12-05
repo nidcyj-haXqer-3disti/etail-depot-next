@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { merchantServiceFacts } from "@/shared/site/product-facts";
 import { Icon } from "@/shared/ui/icon";
 import { ReadingGuide } from "@/shared/ui/reading-guide/reading-guide";
 import { developerJsonLd } from "../metadata";
@@ -31,14 +32,14 @@ function PortalAccess() {
       <section className={styles.portal} aria-labelledby="backoffice-title">
         <p className={styles.eyebrow}><Icon name="layers" />Merchant operations</p>
         <h3 id="backoffice-title">Back Office Operations Portal</h3>
-        <p>Follow transactions, funding and disputes for your assigned merchant accounts.</p>
-        <dl><div><dt>Sign in with</dt><dd>The administrator email and password you created during enrollment, or the access supplied to your authorized user.</dd></div><div><dt>Account access</dt><dd>One login for your assigned MIDs. Select the intended store before reviewing its records.</dd></div></dl>
+        <p>{merchantServiceFacts.accountOperations.statement}</p>
+        <dl><div><dt>Sign in with</dt><dd>The administrator email and password you created during enrollment, or the access supplied to your authorized user.</dd></div><div><dt>Account access</dt><dd>Your authorized login can cover more than one assigned MID. Each staff member’s access depends on their permissions.</dd></div></dl>
         <PortalLink href={merchantPortals.backoffice}>Open Back Office</PortalLink>
       </section>
       <section className={styles.portal} aria-labelledby="gateway-title">
         <p className={styles.eyebrow}><Icon name="card" />Payment gateway</p>
         <h3 id="gateway-title">Cybersource Business Center</h3>
-        <p>Manage payment methods, API keys and gateway payment records for the selected store.</p>
+        <p>{merchantServiceFacts.gatewayAdministration.statement}</p>
         <dl><div><dt>Sign in with</dt><dd>The store’s Organization ID, User ID and password. Create the password using its emailed setup link.</dd></div><div><dt>Account access</dt><dd>Use the separate gateway details supplied for each store and environment.</dd></div></dl>
         <PortalLink href={merchantPortals.gateway}>Open Business Center</PortalLink>
       </section>

@@ -56,8 +56,8 @@ export function MerchantCategoryCodesPage() {
         <li><strong>The confirmed outcome.</strong> Keep the provider’s response, any account changes, their effective date and any further instructions. Check that your team uses the updated information.</li>
       </ol>
       <p>Send account documents through the secure method requested by the provider. A general inquiry should not include passwords, verification codes or customer card details.</p>
-      <p>If you are preparing a new application, start with <Link href="/company/blog/get-a-merchant-account" prefetch={false}>what to prepare for a merchant account</Link>. Existing Trolleys merchants can use the account support details on our <Link href="/company/contact" prefetch={false}>Contact page</Link> to ask where their classification is recorded.</p>
-      <p>The aim is a confirmed classification that matches your business, supported by accurate account information.</p>
+      <p>If you are preparing a new application, start with <Link href="/company/blog/get-a-merchant-account" prefetch={false}>what to prepare for a merchant account</Link>. Existing Trolleys merchants can ask <Link href="/company/contact#account-support" prefetch={false}>account support</Link> where their classification is recorded, identifying the affected store and MID.</p>
+      <p>Keep the confirmed code and provider response with that account’s records. When the sales mix changes, your team can show what was reviewed before and explain what is different now.</p>
     </section>
   </BlogArticlePage>;
 }

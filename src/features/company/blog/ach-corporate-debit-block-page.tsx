@@ -37,7 +37,7 @@ export function AchCorporateDebitBlockPage() {
     <section id="next-invoice" aria-labelledby="next-invoice-title">
       <h2 id="next-invoice-title">Make the first collection easier for the next customer</h2>
       <p>A brief question during payment setup can save a long exchange later: does your business bank require an approved originator before accepting ACH debits? If so, identify who handles that step and supply the provider’s verified instructions before the intended collection.</p>
-      <p>For a Trolleys merchant, this belongs in the discussion about <Link href="/services/ach-payments" prefetch={false}>ACH payments for business invoices</Link>. Ask our team to confirm the originating information and support route for the approved arrangement. Share verified instructions with the customer’s finance team before the first collection. Trolleys, an Etail Depot service, can help your business prepare that handoff.</p>
+      <p>For a Trolleys merchant using <Link href="/services/ach-payments" prefetch={false}>ACH for business invoices</Link>, keep the verified originator instructions with the account setup and give them to the customer’s finance team. Confirm them with the account team when the collection arrangement changes. If a debit has already returned, include its payment reference and return information so support can address that entry as well as the next collection.</p>
       <p>The commercial benefit is a smoother payment relationship. A capable business customer should be able to keep sensible bank controls and pay you successfully. Your job is to help the two sets of instructions agree.</p>
     </section>
   </BlogArticlePage>;

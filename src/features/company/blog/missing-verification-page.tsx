@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BlogArticlePage } from "./article-page";
 import { missingVerificationArticle } from "./missing-verification-content";
 
@@ -18,7 +19,7 @@ export function MissingVerificationPage() {
       <h2 id="do-not-invent-the-proof-title">A missing document should not become an invented one.</h2>
     <p>Do not manufacture a statement, backdate a letter or use another company’s record as if it belonged to the applicant. If the business arrangement itself is incomplete, explain that. A company still waiting for its bank account has a different problem from one waiting for its first statement.</p>
     <p>That distinction changes what the owner does next. If an existing fact lacks a record, the work is to obtain acceptable evidence. If the bank account or signing authority does not yet exist, the business arrangement needs attention first. Treating both as an upload problem keeps the team busy while the real decision waits.</p>
-    <p>For Trolleys, the current terms separate starting an application from approval and activation. Ask what work can continue, which item remains blocking and how the reviewer wants the response recorded. Keep the discussion attached to the existing application rather than opening several versions in search of a different answer.</p>
+    <p>For Trolleys, <Link href="/resources/merchant-account-setup#application-submitted" prefetch={false}>check the existing application’s status</Link> in Merchant Dashboard and read any Action needed instructions. If the request is unclear or cannot be met, ask which fact remains unverified and how the reviewer wants the response recorded. Keep the answer with that application. Opening several versions does not resolve the missing evidence, and an application under review is not approval to process.</p>
     </section>
 
     <section id="a-useful-response" aria-labelledby="a-useful-response-title">

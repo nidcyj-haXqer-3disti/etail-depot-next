@@ -1,3 +1,5 @@
+import { merchantAccountGuidance } from "@/shared/site/merchant-account-guidance";
+import { hostedServices } from "@/shared/site/hosted-services";
 import type { ServiceDetailContent } from "@/features/services/shared/content-types";
 
 export const reconciliationContent = {
@@ -8,8 +10,8 @@ export const reconciliationContent = {
   heading: "Confidence in your payment records.",
   intro: "Compare your merchant account reports with your payment gateway reports. Match sales, understand differences and get support when a payment needs a closer look.",
   action: {
-    label: "Talk with our team",
-    href: "/company/contact#payment-review",
+    label: merchantAccountGuidance.entryLabel,
+    href: hostedServices.payments.registrationUrl,
   },
   art: {
     title: "Merchant account and gateway account reports for October 2026 in USD. Both show 12 sales totaling $2,640.00: eight Visa sales totaling $1,860.00 and four Mastercard sales totaling $780.00. The sales total difference is $0.00.",

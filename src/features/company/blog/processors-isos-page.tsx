@@ -12,7 +12,7 @@ const offerChecks = [
 
 export function ProcessorsIsosPage() {
   return <BlogArticlePage article={processorsIsosArticle}>
-    <p>The useful question is what each company will do for your business. A familiar sales contact, a checkout logo and a processing agreement may represent different parts of the same arrangement.</p>
+    <p>The person who sold you payment services may remain your main contact even though another company processes the transactions. That arrangement can work well when the handoffs are clear. Before choosing between offers, establish who connects the store, who investigates a payment and who can decide an account question.</p>
     <section id="understand-the-service-chain" aria-labelledby="understand-the-service-chain-title">
       <h2 id="understand-the-service-chain-title">Identify the roles in the offer</h2>
       <p>In Visa’s acquiring classification, a merchant ISO can refer merchants, sell acceptance services and provide onboarding or customer support on an acquirer’s behalf. The ISO role itself does not include processing transactions or receiving settlement funds. A company performing additional functions may also fall into another registration category.</p>
@@ -47,7 +47,7 @@ export function ProcessorsIsosPage() {
         <li><strong>Define readiness.</strong> What checks confirm that checkout, payment records and the intended payment methods work before launch?</li>
       </ol>
       <p>A clear answer names the next action and its owner. For a payout question, for example, ask whether the support contact can resolve it or must refer it to another team. The person keeping you informed may be different from the party authorized to make the account decision. Ask how that escalation works and how you will receive updates.</p>
-      <p>The Trolleys <Link href="/developers/getting-started" prefetch={false}>after approval guide</Link> separates merchant portal access, gateway access, website connection and testing. It illustrates why an approved account still needs the appropriate setup before a store starts taking payments.</p>
+      <p>In the Trolleys handoff, the implementation team confirms the approved store’s account pairing, access and payment features. The merchant’s web team or store administrator connects the website, with testing and launch checks agreed between the teams. The <Link href="/developers/getting-started#complete-payment" prefetch={false}>after approval guide</Link> gives that division of work a practical starting point.</p>
     </section>
     <section id="review-before-signing" aria-labelledby="review-before-signing-title">
       <h2 id="review-before-signing-title">Keep the relationship clear after signing</h2>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BlogArticlePage } from "./article-page";
 import { processingHistoryBridgeArticle } from "./processing-history-bridge-content";
 
@@ -30,6 +31,7 @@ export function ProcessingHistoryBridgePage() {
     <section id="a-checkable-history" aria-labelledby="a-checkable-history-title">
       <h2 id="a-checkable-history-title">Give the reviewer a route back to the records.</h2>
     <p>For a Trolleys application, label historical processing separately from expected future volume. Explain which sales channels and businesses the history represents. A previous company’s results can describe experience without becoming the applicant’s own sales.</p>
+    <p>For an existing Trolleys account, the <Link href="/services/reconciliation" prefetch={false}>reconciliation workflow</Link> starts with the store’s Cybersource payment reference and matching merchant activity for the correct MID in Back Office. Follow the associated funding record, then verify the bank receipt separately. Agreement between merchant and gateway reports does not itself establish that a deposit arrived.</p>
     <p>Provide the summary and requested authentic evidence through the secure account process. Separate differences supported by records from amounts still under investigation. A total that balances only because the unexplained remainder is labeled other is not a completed explanation. Keep that remainder visible until a record establishes what it represents.</p>
     <p>An accurate history can include complicated movement of money. What makes it convincing is that another person can follow the totals without being asked to take the merchant’s word for the missing amount.</p>
     </section>

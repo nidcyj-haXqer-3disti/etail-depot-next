@@ -4,7 +4,7 @@ import type { BlogArticle } from "./content";
 export const ecommerceCartArticle: BlogArticle = {
   path: "/company/blog/choosing-an-ecommerce-shopping-cart-for-your-store",
   title: "Choosing an ecommerce shopping cart for your store",
-  description: "An ecommerce shopping cart holds the items a customer intends to buy and helps turn them into a correctly priced order. Choose one by testing your actual basket rules: product options, quantities, availability, discounts and delivery choices. An attractive cart is useful only if its totals and promises remain reliable.",
+  description: "A basket qualifies for a discount until the customer removes one item. Whether the cart recalculates the price, explains the change and sends the correct total to payment tells you more than its product demo. Choose an ecommerce shopping cart by testing the baskets your store will actually sell.",
   summary: "Choose an ecommerce shopping cart by testing product options, stock, discounts, delivery and mobile use. Compare maintenance needs before committing.",
   searchTitle: "Choosing an ecommerce shopping cart for your store",
   relatedPaths: ["/company/blog/ecommerce-payment-processing", "/company/blog/optimize-your-mobile-checkout-experience"],

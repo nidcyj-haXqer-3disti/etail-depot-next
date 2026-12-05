@@ -10,7 +10,7 @@ export function OwnershipEvidencePage() {
 
     <section id="what-the-record-proves" aria-labelledby="what-the-record-proves-title">
       <h2 id="what-the-record-proves-title">Existence and ownership are different facts.</h2>
-    <p>A formation document establishes facts about the entity’s creation. It does not necessarily identify everyone who owns it now. Texas, for example, explains that its Secretary of State generally does not maintain corporation shareholder or LLC ownership information. Registry practices vary, so a public search should not be treated as a universal ownership register.</p>
+    <p>A formation document establishes facts about the entity’s creation. It does not necessarily identify everyone who owns it now. Texas, for example, explains that changes to corporation or LLC ownership do not require a filing with its Secretary of State. Registry practices vary, so a public search should not be treated as a universal ownership register.</p>
     <p>The missing evidence may be in the company’s own records: a current ownership register, governing documents or a later transfer. Which records the reviewer accepts depends on the structure and the request. The important gap is between a document that was correct on formation day and a declaration about ownership today.</p>
     <p>If company records disagree, get the discrepancy resolved by the people responsible for them. Choosing the most convenient version transfers an unresolved internal question into a financial application.</p>
     </section>

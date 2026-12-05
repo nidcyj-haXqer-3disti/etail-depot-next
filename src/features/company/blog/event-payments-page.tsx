@@ -50,7 +50,7 @@ export function EventPaymentsPage() {
       <h2 id="closeout-title">Close the event using matched records</h2>
       <p>After the event, compare confirmed ticket sales, refunds and admitted attendees without assuming the totals must be identical: some paid buyers will not attend. Match ticket orders to payment references, then reconcile collected amounts, fees and adjustments to payouts separately. Retain the order references needed to answer later questions.</p>
       <p>Keep unresolved payments and refunds on a follow up list with a responsible person. A refund request is not the same as a completed refund, and closing the event does not resolve a pending payment automatically. Our <Link href="/services/refunds" prefetch={false}>refunds page</Link> explains how to follow a refund through its payment record.</p>
-      <p>Review where staff had to improvise. Missing ticket emails, repeated payment attempts and mismatched vendor reports point to different fixes. Use those findings to choose the next improvement rather than purchasing more payment methods without evidence that attendees need them.</p>
+      <p>Review where staff had to improvise. Missing ticket emails, repeated payment attempts and mismatched vendor reports point to different fixes. Before the next event, rehearse the weakest handoff with the people who own both sides of it. A paid buyer should have a clear route to their ticket, and an unresolved payment should still have an owner after the venue closes.</p>
     </section>
   </BlogArticlePage>;
 }

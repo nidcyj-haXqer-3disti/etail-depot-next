@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BlogArticlePage } from "./article-page";
 import { checkoutEmailArticle } from "./checkout-email-content";
 
@@ -13,7 +14,7 @@ export function CheckoutEmailPage() {
     <p>Requiring a second entry can create more work without catching the mistake: the same wrong address can be typed twice. Paste and autofill deserve a place in the flow. The U.S. guidance discourages repeat entry without a good reason.</p>
     <p>Account verification is a separate decision. A one-time code or confirmation link may be appropriate when the service needs to establish access to a mailbox, but it changes the purchase flow and needs a recovery path. Do not insert compulsory verification into every checkout merely to solve a problem that could be reduced by a visible review and correction.</p>
     <p>After an order exists, changing the recipient needs more care. Support should use the platform’s approved process to establish that the requester is entitled to change the contact details. Knowledge of an email address alone should not expose the order, and a correction should not automatically create a second order or trigger another charge.</p>
-    <p>For a Trolleys merchant, a missing receipt is a reason to locate the order, not to assume the payment failed. Support can establish the result using the appropriate verification and order reference without asking the customer to email card details or buy again.</p>
+    <p>For a Trolleys merchant, start with the store’s order reference and the original operation in its Cybersource account. The <Link href="/developers/developer-tools#account-records" prefetch={false}>account record lookup</Link> explains that match. A missing receipt does not establish a failed payment, and an empty immediate search does not settle the question either. Resolve the original attempt without asking the customer to email card details or buy again.</p>
     <p>The repair has to reach the systems that send later updates. If support changes the order record but the shipping service keeps its earlier copy, the case can look resolved internally while the customer is still missing messages. The useful question is which address the next message will actually use, not merely whether the visible field now looks right.</p>
     <p>An email correction changes where the business sends information. It deserves the same care as correcting a delivery address, even when the difference is only one letter.</p>
   </BlogArticlePage>;

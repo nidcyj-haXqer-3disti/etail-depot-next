@@ -14,6 +14,6 @@ export const invoiceNumberArticle: BlogArticle = {
     { label: "Stripe: Invoice prefixes, merchant accounts and sequence migration", href: "https://docs.stripe.com/invoicing/customize" },
     { label: "Oracle: Supplier invoice numbers and duplicate import checks", href: "https://docs.oracle.com/en/cloud/saas/financials/25d/fappp/invoice-open-interface-table-ap-invoices-interface.html" },
     { label: "Stripe: Issued invoices, revisions and voiding", href: "https://docs.stripe.com/invoicing/overview" },
-    { label: "HMRC: Numbering requirements for full UK VAT invoices", href: "https://www.gov.uk/hmrc-internal-manuals/vat-trader-records/vatrec5010" },
+    { label: "IRS: Supporting invoices and electronic business records", href: "https://www.irs.gov/businesses/small-businesses-self-employed/what-kind-of-records-should-i-keep" },
   ],
 };

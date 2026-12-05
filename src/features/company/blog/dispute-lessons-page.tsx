@@ -4,7 +4,7 @@ import { disputeLessonsArticle } from "./dispute-lessons-content";
 
 export function DisputeLessonsPage() {
   return <BlogArticlePage article={disputeLessonsArticle}>
-    <p>The merchant won the chargeback. The customer had received the order, and the delivery record established it. At the next meeting, someone offers the case as proof that the business handled everything correctly.</p>
+    <p>Consider a merchant who wins a chargeback after submitting evidence that the order reached the customer. At the next meeting, someone offers the result as proof that the business handled everything correctly.</p>
     <p>But the parcel arrived after the date support promised. Two messages went unanswered. The customer disputed the payment before anyone explained the delay.</p>
     <p>The response protected the payment. The customer experience still needs work. A win and a useful lesson can belong to the same case.</p>
 

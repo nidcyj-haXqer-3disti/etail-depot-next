@@ -11,7 +11,6 @@ export const saasInPersonArticle: BlogArticle = {
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [],
   sources: [
-    { label: "Stripe: Hardware, logistics and support for SaaS payments", href: "https://stripe.com/guides/how-to-add-in-person-payments-to-your-saas-platform" },
     { label: "Adyen: Assigning terminals to stores and merchant accounts", href: "https://docs.adyen.com/point-of-sale/managing-terminals/assign-terminals" },
     { label: "Adyen: Recovering a missing payment response", href: "https://docs.adyen.com/point-of-sale/basic-tapi-integration/verify-transaction-status" },
     { label: "Adyen: Returning and replacing payment terminals", href: "https://docs.adyen.com/point-of-sale/managing-terminals/order-terminals" },

@@ -4,7 +4,7 @@ import type { BlogArticle } from "./content";
 export const balanceSheetArticle: BlogArticle = {
   path: "/company/blog/read-a-balance-sheet",
   title: "How to read a balance sheet",
-  description: "A balance sheet shows a business’s recorded assets, what it owes and the owners’ remaining interest at a particular date. Its central relationship is assets = liabilities + equity. Start with the date and accounting policies, then look at what makes up each balance.",
+  description: "A business can own plenty of stock and still be short of cash for a bill due this week. A balance sheet shows its recorded assets, liabilities and owners’ equity at a date. Reading what makes up those totals helps explain why a valuable asset and money available to pay are different things.",
   summary: "Learn how to read assets, liabilities and equity on a balance sheet, check the supporting records and distinguish working capital from available cash.",
   searchTitle: "How to read a balance sheet: assets, liabilities and equity",
   relatedPaths: ["/company/blog/profit-and-loss-statement", "/company/blog/transaction-details-reports"],

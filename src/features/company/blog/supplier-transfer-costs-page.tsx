@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { BlogArticlePage } from "./article-page";
 import { supplierTransferCostsArticle } from "./supplier-transfer-costs-content";
 
@@ -36,8 +35,6 @@ export function SupplierTransferCostsPage() {
       <p>Changing currency also changes the comparison. Get the supplier’s agreement to any revised invoice currency and amount. Confirm that its account can receive the payment as intended. Then compare the complete cost, including the quoted exchange rate. Removing an intermediary deduction is not a saving if a more expensive conversion outweighs it.</p>
       <p>For regular purchases, agreeing a payment schedule with the supplier may reduce the number of separately charged transfers. Price that option rather than assuming it saves money. Earlier payment ties up cash; later payment can breach terms or delay an order. Include invoice references so a combined payment can still be allocated correctly.</p>
       <p>After payment, retain the quote and compare the actual debit with the supplier’s confirmed credit. Ask the bank or payment provider to explain a deduction using the original reference. If a small balance remains, agree how it will be resolved before sending more. A pattern across several receipts is a better basis for changing the arrangement than a cheap headline or one unusually smooth transfer.</p>
-      <p>The same attention to net amounts matters on the sales side of your business. Trolleys, an Etail Depot service, helps merchants understand <Link href="/services/payouts" prefetch={false}>the payments and adjustments behind a payout</Link>. Our <Link href="/services/reconciliation" prefetch={false}>reconciliation service</Link> supports comparison of merchant account and gateway reports, while payout records explain the amount due for deposit.</p>
-      <p>For a Trolleys merchant, bring an unexplained account fee or payout difference to <Link href="/company/contact#account-support" prefetch={false}>account support</Link> with the relevant reference. Our current <Link href="/company/legal/payouts-and-reserves#scope" prefetch={false}>funding arrangements</Link> cover USD payouts to approved US bank accounts. A separate international supplier transfer belongs with the bank or provider handling it.</p>
       <p>A transfer that settles the invoice cleanly lets the supplier get back to fulfilling orders and your team get back to running the business. Judge the price against that result, including the cost of fixing a payment that falls short.</p>
     </section>
   </BlogArticlePage>;

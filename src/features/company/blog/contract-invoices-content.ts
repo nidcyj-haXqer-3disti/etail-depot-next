@@ -12,8 +12,6 @@ export const contractInvoicesArticle: BlogArticle = {
   sections: [],
   sources: [
     { label: "Stripe: Contract invoices and agreed billing events", href: "https://stripe.com/resources/more/contract-invoices-101-what-to-include-and-how-to-handle-invoices" },
-    { label: "Australian Government: Documenting contract changes", href: "https://business.gov.au/people/contractors/prepare-a-contract" },
-    { label: "UK Small Business Commissioner: Invoice descriptions and references", href: "https://www.smallbusinesscommissioner.gov.uk/help-and-guidance/all-advice/a-guide-for-effective-invoicing/" },
     { label: "Stripe: Invoice references, notes and custom fields", href: "https://docs.stripe.com/invoicing/customize" },
   ],
 };

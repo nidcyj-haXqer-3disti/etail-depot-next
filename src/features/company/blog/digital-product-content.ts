@@ -4,7 +4,7 @@ import type { BlogArticle } from "./content";
 export const digitalProductArticle: BlogArticle = {
   path: "/company/blog/start-a-digital-product-business",
   title: "How to start a digital product business",
-  description: "A digital product business sells something delivered electronically, such as a template, course or software tool. Start by defining the customer task, the exact deliverable and the rights that come with purchase. Then prove you can deliver and support it at a price that covers the work involved.",
+  description: "A buyer can receive a download and still be unable to use what they bought. The file may need unfamiliar software, clearer instructions or a permission that was never supplied. A digital product business starts with a useful result and includes the delivery and support needed to make that result possible.",
   summary: "Start a digital product business with a clear offer, usage rights and realistic costs. Plan payment confirmation, delivery, support and a small launch before expanding.",
   searchTitle: "How to start a digital product business",
   relatedPaths: ["/company/blog/create-an-online-shop", "/company/blog/embedded-software-monetization"],

@@ -184,7 +184,7 @@ test("payment specimens cannot collect credentials, submit payments or advance a
 
 test("Trolleys entrance remains fixed and does not inherit a visitor query or fragment", async ({ page }) => {
   await page.goto("/services/merchant-services?account=sample-account&next=https%3A%2F%2Fexample.com#customer-checkout");
-  const links = page.getByRole("link", { name: "Start now", exact: true });
+  const links = page.getByRole("link", { name: "Sign in to Trolleys", exact: true });
   expect(await links.count()).toBeGreaterThanOrEqual(1);
   for (const link of await links.all()) {
     await expect(link).toHaveAttribute("href", "https://merchantapp.io/etaildepot/UserAccount/Login");

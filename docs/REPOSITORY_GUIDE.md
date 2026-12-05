@@ -26,12 +26,12 @@ flowchart TD
     github --> release["Authorized release<br/>Build and publication checks"]
     release --> website["Etail website on Netlify<br/>etaildepot.com"]
     visitors["Visitors"] --> website
-    website -->|Sign in / Start now| portal["Existing vendor merchant portal<br/>Accounts and applications"]
+    website -->|Sign in to Trolleys| portal["Existing vendor merchant portal<br/>Accounts and applications"]
 ```
 
 The [developer workflow](../CONTRIBUTING.md#how-several-developers-work-together) covers branches, PR checks and approval before release. GitHub is public; only the reviewed website package is served on Netlify. Development files stay off the website.
 
-**Sign in** and **Start now** open the fixed vendor Welcome page without referrers or forwarded input. The vendor handles accounts and applications. This repository remains the public marketing website.
+**Sign in to Trolleys** opens the fixed vendor Welcome page without referrers or forwarded input. The vendor handles accounts and applications. This repository remains the public marketing website.
 
 ### Repository at a glance
 

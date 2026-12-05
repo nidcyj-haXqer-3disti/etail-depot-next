@@ -12,7 +12,7 @@ const paymentStages = [
 
 export function AchTimingPage() {
   return <BlogArticlePage article={achTimingArticle}>
-    <p>Nacha describes ACH debits as settling on the same or next banking day. Both credit and debit timing refer to the ACH entry’s settlement, rather than the entire period since a customer clicked Pay. If you are new to the process, our <Link href="/company/blog/ach-payments" prefetch={false}>ACH payments article</Link> explains who sends the instruction and which banks handle it.</p>
+    <p>A customer may be waiting for an invoice to show paid while the merchant waits for a bank deposit. Those waits can start and end at different events. Nacha describes ACH debits as settling on the same or next banking day, but that measures the entry’s settlement, not the entire period since the customer clicked Pay. Our <Link href="/company/blog/ach-payments" prefetch={false}>ACH payments article</Link> explains who sends the instruction and which banks handle it.</p>
     <section id="payment-timeline" aria-labelledby="payment-timeline-title">
       <h2 id="payment-timeline-title">Identify which stage you are waiting for</h2>
       <p>“Processing” can describe several different events. Use the provider’s status definitions and records to establish what has happened, rather than starting a new countdown whenever a label changes.</p>

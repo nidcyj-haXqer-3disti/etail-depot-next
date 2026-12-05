@@ -43,7 +43,7 @@ export function ProcessorAcquirerPage() {
         <li><strong>A refund has not reached the customer.</strong> First confirm its status with the provider. Request a trace reference when available; the customer may need it when contacting their card issuer.</li>
         <li><strong>A dispute needs a response.</strong> Use the case reference, submission channel and deadline in the notice. Ask the designated disputes team what evidence is needed; support cannot promise a successful outcome.</li>
       </ol>
-      <p>Send only the information needed through the approved support channel. Payment references are different from passwords, API secrets or full card details. Our <Link href="/resources/help" prefetch={false}>Help center</Link> provides the current route for Trolleys account and payment questions.</p>
+      <p>Send only the information needed through the approved support channel. Payment references are different from passwords, API secrets or full card details. For an unresolved Trolleys account or payment question, use <Link href="/company/contact#account-support" prefetch={false}>account support</Link> with those references.</p>
     </section>
     <section id="keep-incidents-separate" aria-labelledby="keep-incidents-separate-title">
       <h2 id="keep-incidents-separate-title">Keep a payment issue separate from an account review</h2>
@@ -56,7 +56,7 @@ export function ProcessorAcquirerPage() {
     <section id="keep-account-map" aria-labelledby="keep-account-map-title">
       <h2 id="keep-account-map-title">Keep a clear record of your account arrangement</h2>
       <p>Keep your agreements, fee schedule, merchant IDs, gateway account references and support contacts together. Include the teams responsible for payment investigations, funding, disputes and account changes. For several stores or DBAs, make the store and account mapping explicit.</p>
-      <p>For a Trolleys setup, the welcome email pairs each store’s MID with its gateway login details. The Back Office Operations Portal and Cybersource Business Center serve different purposes; their names do not replace the provider responsibilities in your account documents. The <Link href="/developers/getting-started" prefetch={false}>after approval guide</Link> explains how to match the accounts and access both portals.</p>
+      <p>For a Trolleys setup, the welcome email pairs each store’s MID with its gateway login details. Use Cybersource Business Center to trace that store’s gateway payment, and Back Office to follow merchant activity and funding for the corresponding MID. Access to a record does not give a user authority over every account decision. The <Link href="/developers/getting-started#portal-access" prefetch={false}>portal access guide</Link> explains how to open the correct accounts.</p>
       <p>The <Link href="/company/legal/acquirer-disclosure" prefetch={false}>acquirer disclosure</Link> identifies Etail’s United States arrangement and the limits of each party’s role. An acquiring relationship does not remove the merchant’s obligations for its sales, refunds, disputes or security.</p>
       <p>The practical aim is simple: know which record answers the question, which team investigates it and which party has authority to resolve it.</p>
     </section>

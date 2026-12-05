@@ -35,7 +35,7 @@ export function PaymentWaitingCapacityPage() {
       <h2 id="accept-the-busy-day-title">Accept the store under a slow response</h2>
       <p>Use a controlled simulation or a provider approved arrangement to test the expected promotion with a slow dependency. Observe local pool waits, occupied resources, customer messages and recovery after the dependency improves. A fast sandbox purchase does not measure those conditions.</p>
       <p>Agree who can restrain background work or pause the affected checkout route, and who owns payments already submitted. Trolleys’ <Link href="/developers/developer-tools#support-handoff" prefetch={false}>integration support handoff</Link> keeps the account, operation and safe references available while the website team investigates its capacity.</p>
-      <p>The useful result is a store that remains understandable during a delay, with bounded unfinished work and traceable payment outcomes. That gives the merchant a concrete basis for a capacity purchase or release decision.</p>
+      <p>Before the next promotion, the merchant should know how much work the store can admit, what customers see when that limit is reached and who follows the attempts already submitted. That evidence shows whether to add capacity, change the competing workload or postpone the release.</p>
     </section>
   </BlogArticlePage>;
 }

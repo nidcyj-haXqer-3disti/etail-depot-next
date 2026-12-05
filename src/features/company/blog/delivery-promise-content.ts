@@ -4,7 +4,7 @@ import type { BlogArticle } from "./content";
 export const deliveryPromiseArticle: BlogArticle = {
   path: "/company/blog/write-delivery-promise",
   title: "How to write a delivery promise customers can use",
-  description: "A delivery promise tells customers when to expect an order and what could affect that timing. Build it from available stock, preparation time, carrier transit and the destination. Show when the order is expected to leave separately from when it is expected to arrive.",
+  description: "A customer buying for a particular day needs to know when the order will arrive. A carrier’s transit estimate alone leaves out the wait for stock, packing and collection. A useful delivery promise connects those stages and makes the expected dispatch and arrival dates clear before payment.",
   summary: "Write a clear delivery promise using stock, handling time, carrier transit and order cutoffs. Explain arrival dates, separate parcels and what happens after a delay.",
   searchTitle: "How to write a delivery promise for your online store",
   relatedPaths: ["/company/blog/ecommerce-shipping-efficiency", "/company/blog/create-an-online-shop"],

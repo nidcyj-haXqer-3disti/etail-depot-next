@@ -10,12 +10,12 @@ export const merchantOnboardingContent = {
     "heading": "Apply for your merchant account.",
     "intro": "Complete your business information and check your application status in one place.",
     "action": {
-      "label": "Start now",
+      "label": merchantAccountGuidance.entryLabel,
       "href": hostedServices.payments.registrationUrl
     },
     "secondaryAction": {
-      "label": "Discuss your business first",
-      "href": "/company/contact#payment-review"
+      "label": "Account setup guide",
+      "href": "/resources/merchant-account-setup"
     },
     "note": `${merchantAccountGuidance.application} Account approval and setup are required.`,
     "art": {

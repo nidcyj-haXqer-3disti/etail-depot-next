@@ -12,13 +12,12 @@ export function PrelaunchReviewPage() {
       <h2 id="reviewable-business-title">Make the commercial offer reviewable.</h2>
     <p>An unfinished policy page can reveal an unfinished business decision. If nobody has settled where orders ship from or what delivery period the store can promise, the web team has no accurate wording to finish. Resolve those decisions alongside the actual products, seller, prices or pricing method, currency and customer contact route. Then the site can present the terms intended for launch. Mark any remaining proposal clearly rather than presenting it as an operating fact.</p>
     <p>Ask whether the reviewer can assess a staging or otherwise controlled version, how to provide access and which items must be complete before activation. Do not assume a screenshot of a homepage is enough, or that making an unfinished site public is always required.</p>
-    <p>Stripe states that an incomplete website may prevent activation until the necessary business information is available. That is a specific provider requirement, but it illustrates the distinction: opening an application is different from satisfying the conditions to start selling.</p>
     </section>
 
     <section id="work-in-parallel" aria-labelledby="work-in-parallel-title">
       <h2 id="work-in-parallel-title">Keep the launch dependencies visible.</h2>
     <p>The developer can prepare product pages, order records, customer communications and the supported integration approach while commercial review proceeds. Use approved testing arrangements; a technical demonstration is not live account activation.</p>
-    <p>For Trolleys, confirm the approved business, website, methods and account conditions through the actual setup process. Our <Link href="/developers/getting-started" prefetch={false}>after-approval developer guidance</Link> explains the handoff once the merchant account is ready. Avoid treating a login, gateway credential or completed application as the final permission to open checkout.</p>
+    <p>After Trolleys account approval, the implementation team confirms the store’s merchant and gateway details, access and enabled payment features. The web team or store administrator connects checkout, then completes the agreed tests and launch checks. Our <Link href="/developers/getting-started#complete-payment" prefetch={false}>checkout handoff guidance</Link> explains those responsibilities. A completed application or gateway login does not complete that work.</p>
     <p>Keep a short record of what is still outstanding and who resolves it. A missing shipping policy belongs with the business. A broken page belongs with the web team. An approval condition belongs with the implementation contact and responsible provider. This prevents everyone waiting for a vague task called payments.</p>
     </section>
 

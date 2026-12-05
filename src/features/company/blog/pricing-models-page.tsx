@@ -52,7 +52,7 @@ export function PricingModelsPage() {
       <p>Compare the totals only after the inputs and inclusions match. Flat-rate pricing can make an eligible payment’s cost easier to calculate. Interchange-plus provides a separate view of underlying costs and markup, but requires more detailed statement review.</p>
       <p>Ask your team to explain any difference between the quotes: card mix, provider markup, fixed fees or extra services. If nobody can identify the cause, request clarification before treating it as a saving. Repeat the comparison when your average order size, customer mix or payment channels change.</p>
       <p>The <Link href="/company/blog/payment-processing-rfp" prefetch={false}>payment processing RFP checklist</Link> helps you request comparable answers. The <Link href="/company/blog/choose-a-merchant-services-provider" prefetch={false}>merchant services provider guide</Link> adds support, account terms and operational fit to the decision.</p>
-      <p>For Trolleys’ current offer, use the <Link href="/pricing" prefetch={false}>pricing page</Link> and your accepted account terms. This comparison explains pricing models; it does not introduce a different Trolleys plan. Choose an offer whose full cost you can understand and check against your own records.</p>
+      <p>For Trolleys’ current offer, use the <Link href="/pricing" prefetch={false}>pricing page</Link> and your accepted account terms. Keep the calculation used to compare offers, then check the first statement against the same fee categories and actual activity. A useful quote should leave you able to explain the bill after you switch.</p>
     </section>
   </BlogArticlePage>;
 }

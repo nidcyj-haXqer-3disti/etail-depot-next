@@ -11,7 +11,6 @@ export const invoiceManagementArticle: BlogArticle = {
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [],
   sources: [
-    { label: "UK Small Business Commissioner: Getting invoices processed", href: "https://www.smallbusinesscommissioner.gov.uk/help-and-guidance/all-advice/a-guide-for-effective-invoicing/" },
     { label: "Stripe: Invoice statuses and payments made elsewhere", href: "https://docs.stripe.com/invoicing/overview" },
     { label: "IRS: Supporting business records", href: "https://www.irs.gov/businesses/small-businesses-self-employed/what-kind-of-records-should-i-keep" },
     { label: "FBI IC3: Verifying changes to payment information", href: "https://www.ic3.gov/CrimeInfo/BEC" },

@@ -155,11 +155,9 @@ export function installPublicHeader(root: HTMLElement): PublicHeaderController {
     const focused = active instanceof HTMLElement && root.contains(active) ? active
       : active === document.body && previous && root.contains(previous) && !previous.getClientRects().length ? previous : null;
     const destination = desktop.matches
-      ? focused?.matches(".header-start-now")
-        ? root.querySelector<HTMLElement>(".header-sign-in")
-        : focused === toggle || focused?.matches(".public-nav-back")
-          ? navigation.querySelector<HTMLElement>("details[open] summary") ?? navigation.querySelector<HTMLElement>("summary.is-current") ?? navigation.querySelector<HTMLElement>(":scope > a[aria-current]") ?? navigation.querySelector<HTMLElement>("summary") ?? root.querySelector<HTMLElement>(".brand-link")
-          : null
+      ? focused === toggle || focused?.matches(".public-nav-back")
+        ? navigation.querySelector<HTMLElement>("details[open] summary") ?? navigation.querySelector<HTMLElement>("summary.is-current") ?? navigation.querySelector<HTMLElement>(":scope > a[aria-current]") ?? navigation.querySelector<HTMLElement>("summary") ?? root.querySelector<HTMLElement>(".brand-link")
+        : null
       : focused && menu.contains(focused) ? toggle : null;
     if (!desktop.matches) closeDisclosures();
     setOpen(false);
