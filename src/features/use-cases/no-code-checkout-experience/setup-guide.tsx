@@ -12,7 +12,7 @@ export function NoCodeCheckoutSetup() {
         <div><p className={classic.eyebrow}>Pay by Link setup</p><h2 id="checkout-setup-title">Set up your payment link.</h2></div>
         <p>Start after Trolleys confirms that Pay by Link is enabled for your merchant account. <Link href="/resources/merchant-account-setup" prefetch={false}>Set up your account</Link></p>
       </div>
-      <p className={s.reviewNote}>Instructions checked against Cybersource Help. The live walkthrough and screenshots are still pending.</p>
+      <p className={s.reviewNote}>For the full walkthrough with screenshots, follow <Link href="/resources/no-coding-integration" prefetch={false}>No-code integration</Link>.</p>
       <ol className={s.setupSteps}>
         <li id="open-pay-by-link">
           <div className={s.stepHeading}><span className={s.stepNumber} aria-hidden="true">01</span><h3>Open Pay by Link</h3></div>

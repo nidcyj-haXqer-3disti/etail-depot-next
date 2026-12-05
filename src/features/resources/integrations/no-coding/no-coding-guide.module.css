@@ -1,0 +1,54 @@
+/* Screens follow the shared reading guide; no separate page shell or design system. */
+.content { min-width: 0; }
+.content p { margin: 0 0 1rem; }
+.content .portalLink { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: fit-content; max-width: 100%; box-sizing: border-box; margin: 0 0 1.25rem; padding: .85rem 1rem; border: 1px solid #dce4dd; border-radius: 6px; background: #f2f5ef; color: #244d3b; text-decoration: none; }
+.portalLink > span { min-width: 0; }
+.portalLink strong { display: block; font-size: .95rem; line-height: 1.5; }
+.portalLink small { display: block; margin-top: .2rem; overflow-wrap: anywhere; font-size: .8rem; color: #536358; }
+.portalLink svg { width: 18px; height: 18px; flex: 0 0 auto; }
+.content .portalLink:hover { border-color: #8caa99; }
+.portalLink:focus-visible { outline: 2px solid #236148; outline-offset: 4px; }
+.content h3 { margin: 1.5rem 0 .7rem; color: var(--text-primary, #203e33); font-size: 1.1rem; line-height: 1.4; }
+.brand { display: flex; align-items: center; gap: .6rem; margin: 1rem 0; color: var(--text-secondary, #52645b); font-size: .85rem; }
+.brandMark { width: 27px; height: 27px; flex: 0 0 auto; }
+.figure { margin: 1.3rem 0 1.8rem; min-width: 0; max-width: 100%; border: 1px solid #dce4dd; border-radius: 8px; background: #fff; }
+.compact { width: 100%; max-width: 366px; }
+.imageLink { display: block; position: relative; padding: 12px; background: #fff; border-radius: 0 0 8px 8px; text-decoration: none; overflow: hidden; }
+.imageLink img { display: block; width: 100%; height: auto; }
+.enlarge { display: flex; justify-content: flex-end; align-items: center; gap: .6rem; min-height: 32px; margin-top: 10px; color: #40594e; font-size: .75rem; line-height: 1.4; }
+.figure figcaption { margin: 0; padding: .7rem .9rem; border-radius: 8px 8px 0 0; background: #f2f5ef; color: #304d3e; font-size: .78rem; font-weight: 600; line-height: 1.5; }
+.imageLink:focus-visible, .optional summary:focus-visible, .dialog button:focus-visible, .imageScroll:focus-visible { outline: 2px solid #236148; outline-offset: 4px; }
+.optional { margin: 1.5rem 0; padding: .85rem 1rem; background: #f2f5ef; border-radius: 6px; }
+.optional summary { cursor: pointer; color: #244d3b; font-weight: 600; line-height: 1.6; }
+.optional > div { margin-top: 1rem; }
+.optional .compact { margin-inline: auto; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, .75fr); align-items: start; gap: 2rem; margin: .5rem 0 1rem; }
+.pair h3:first-child { margin-top: .3rem; }
+.pair .figure { margin: .3rem 0; justify-self: end; }
+.fields { display: grid; gap: .85rem; margin: 1rem 0 1.5rem; }
+.fields dt { color: #244737; font-weight: 600; }
+.fields dd { margin: .15rem 0 0; }
+.hint { color: #536358; font-size: .9rem; line-height: 1.65; }
+.checkoutSteps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.checkoutSteps > div { display: grid; grid-template-rows: auto minmax(96px, auto) 1fr; align-content: start; min-width: 0; }
+.checkoutSteps h3 { margin-top: .5rem; }
+.checkoutSteps p { font-size: .9rem; }
+.checkoutSteps .figure { align-self: start; margin-top: .5rem; }
+.sources { margin-top: 2rem; color: #58665e; font-size: .8rem; line-height: 1.6; }
+.sources p { margin-bottom: .2rem; font-weight: 600; }
+.dialog { box-sizing: border-box; width: min(1000px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid #dce4dd; border-radius: 8px; color: #203e33; background: #fff; }
+.dialog::backdrop { background: rgb(16 35 27 / 68%); }
+.dialogHeader { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 16px 20px; }
+.dialogHeader h3 { margin: 0; font-size: 1rem; }
+.dialogHeader button { flex: 0 0 auto; min-height: 44px; padding: 8px 16px; border: 1px solid #c5d1c9; border-radius: 4px; color: #203e33; background: #f3f5f0; font: inherit; cursor: pointer; }
+.imageScroll { max-height: calc(100dvh - 140px); padding: 20px; overflow: auto; }
+.imageScroll img { display: block; width: auto; height: auto; max-width: none; margin-inline: auto; }
+@media (max-width: 760px) {
+  .pair { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+  .pair .figure { justify-self: center; }
+  .checkoutSteps { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+  .checkoutSteps > div { display: block; }
+  .checkoutSteps .figure { margin-inline: auto; }
+  .dialogHeader { padding: 10px 12px; }
+  .imageScroll { padding: 10px; }
+}

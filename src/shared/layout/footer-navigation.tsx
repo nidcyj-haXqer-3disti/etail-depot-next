@@ -9,10 +9,10 @@ import { useCallback, useLayoutEffect, useRef, useSyncExternalStore } from "reac
 import { publicFooterGroups } from "@/shared/site/site-navigation";
 
 const guideBrands = {
-  "/use-cases/no-code-checkout-experience": "cybersource",
   "/resources/merchant-account-setup": "trolleys",
   "/resources/shopify-gateway-integration": "shopify",
   "/resources/woocommerce-gateway-integration": "woocommerce",
+  "/resources/no-coding-integration": "cybersource",
 } as const;
 
 function FooterLinkLabel({ href, label }: { href: string; label: string }) {
@@ -70,7 +70,7 @@ export function FooterNavigation() {
         <li key={link.href}><DestinationLink {...(group.label === "Services" ? {} : { prefetch: false })} href={link.href}><FooterLinkLabel href={link.href} label={link.label} /></DestinationLink></li>
       )}</ul>;
       return (compact === null ? [false, true] : [compact]).map(isCompact =>
-        <nav className={`public-footer-group${group.label === "Services" ? " public-footer-services" : ""}`}
+        <nav className="public-footer-group"
           aria-label={`Footer ${group.label.toLowerCase()}`} data-footer-layout={isCompact ? "compact" : "full"}
           key={`${group.label}-${isCompact ? "compact" : "full"}`}>
         {isCompact ? <details name="footer-directory">

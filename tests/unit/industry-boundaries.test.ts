@@ -15,10 +15,10 @@ describe("industry use cases share the Software platforms page", () => {
     vi.stubEnv("SITE_ID", PUBLIC_INDEXING_APPROVAL.siteId); vi.stubEnv("CONTEXT", "production");
     try {
       expect(localPreviewPageSources.every(page => page.startsWith("legal/"))).toBe(true);
-      expect(localReviewHtmlFiles).toHaveLength(4361);
-      expect(INDEXABLE_PUBLIC_PATHS).toHaveLength(4345);
+      expect(localReviewHtmlFiles).toHaveLength(4362);
+      expect(INDEXABLE_PUBLIC_PATHS).toHaveLength(4346);
       const sitemap = publicSitemap();
-      expect(sitemap).toHaveLength(4345);
+      expect(sitemap).toHaveLength(4346);
       expect(sitemap.filter(item => item.url.includes("#"))).toEqual([]);
       expect(sitemap.filter(item => item.url.includes("/use-cases/"))).toHaveLength(5);
       expect(sitemap.find(item => item.url === `${canonicalOrigin}/use-cases/software-platforms`)?.lastModified).toBe("2026-12-05");

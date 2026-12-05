@@ -239,7 +239,7 @@ test("public service discovery explains eligibility and card inquiries without l
   for(const path of ["/","/use-cases/software-platforms","/services/card-services","/services/merchant-services","/pricing","/resources/help"]){
     await page.goto(path);
     const mainNavigation=await openMainNavigation(page);
-    await expect(mainNavigation.locator("a")).toHaveCount(28);
+    await expect(mainNavigation.locator("a")).toHaveCount(29);
     for(const [name,href] of [["Merchant onboarding","/services/merchant-onboarding"],["Software platforms","/use-cases/software-platforms"],["Online businesses","/use-cases/online-businesses"],["Card services","/services/card-services"],["Getting started","/developers/getting-started"],["Guides","/resources/guides"],["Pricing","/pricing"],["For agents","/agents"]]){
       await expect(mainNavigation.getByRole("link",{name,exact:true,includeHidden:true})).toHaveAttribute("href",href);
     }
@@ -277,8 +277,8 @@ test("public service discovery explains eligibility and card inquiries without l
     await expect(footer.getByRole("navigation",{name:"Footer developers"}).getByRole("link",{name:"Getting started",exact:true})).toHaveAttribute("href","/developers/getting-started");
     await openFooterGroup(page, "Resources");
     const resourceLinks = footer.getByRole("navigation", {name:"Footer resources"}).getByRole("link");
-    await expect(resourceLinks).toHaveText(["Merchant account setup", "Shopify integration", "WooCommerce integration", "Guides", "Help center"]);
-    for (const [index, href] of ["/resources/merchant-account-setup", "/resources/shopify-gateway-integration", "/resources/woocommerce-gateway-integration", "/resources/guides", "/resources/help"].entries()) await expect(resourceLinks.nth(index)).toHaveAttribute("href", href);
+    await expect(resourceLinks).toHaveText(["Merchant account setup", "No-code integration", "Shopify integration", "WooCommerce integration", "Guides", "Help center"]);
+    for (const [index, href] of ["/resources/merchant-account-setup", "/resources/no-coding-integration", "/resources/shopify-gateway-integration", "/resources/woocommerce-gateway-integration", "/resources/guides", "/resources/help"].entries()) await expect(resourceLinks.nth(index)).toHaveAttribute("href", href);
     await expect(footer.locator(".public-footer-company")).toHaveText(`© ${new Date().getUTCFullYear()} Etail Depot US, Inc. All rights reserved.`);
     if(productPage){
       await expect(page.locator("main")).not.toContainText(path==="/services/card-services"?"Trolleys":"Ledgix",{useInnerText:true});

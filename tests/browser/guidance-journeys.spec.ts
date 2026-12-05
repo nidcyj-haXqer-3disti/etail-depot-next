@@ -8,6 +8,13 @@ const start = ["Start or connect checkout", "WooCommerce"];
 const approved = [...start, "My account is approved", "Yes, the details match and I can sign in"];
 const scenarios = [
   {
+    name: "enabled hosted checkout uses the illustrated no-code guide and verified records",
+    choices: ["Start or connect checkout", "A payment link or QR code", "My account is approved", "Yes, the details match and I can sign in"],
+    brief: ["Confirm Pay by Link activation", "Max Quantity per order and Expiration Quantity across orders are different limits", "Authorization alone does not confirm settlement or a bank deposit"],
+    link: "Open No-code integration", href: "/resources/no-coding-integration#open-business-center",
+    section: "#open-business-center", guide: ["Organization ID", "Manage Links", "Ask Trolleys to check access and activation"],
+  },
+  {
     name: "a prospective merchant plans the store accounts before an application",
     choices: ["Add a store or DBA", "A new DBA under the same legal company", "I am new to Trolleys and have not applied"],
     brief: ["Plan the merchant accounts for your stores", "Use the confirmed application route", "For the account discussion:"],

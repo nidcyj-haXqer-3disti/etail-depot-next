@@ -124,6 +124,7 @@ export function NextStep() {
       <nav className={styles.direct} aria-label="Browse guidance">
         <span>Go straight to a guide</span>
         <Link prefetch={false} href="/resources/merchant-account-setup">Account setup</Link>
+        <Link prefetch={false} href="/resources/no-coding-integration">No-code integration</Link>
         <Link prefetch={false} href="/resources/shopify-gateway-integration">Shopify</Link>
         <Link prefetch={false} href="/resources/woocommerce-gateway-integration">WooCommerce</Link>
         <Link prefetch={false} href="/developers/getting-started">Developers</Link>

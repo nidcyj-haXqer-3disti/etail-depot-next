@@ -47,7 +47,7 @@ describe("public search release boundary", () => {
     expect(PUBLIC_INDEXING_APPROVAL).toMatchObject({
       siteId: "cbbb6c24-9dbc-43a2-9234-e4357b5b5280", canonicalOrigin: "https://etaildepot.com",
     });
-    expect(PUBLIC_INDEXING_APPROVAL.reviewReference).toContain("4361 content pages and 4345 search eligible URLs");
+    expect(PUBLIC_INDEXING_APPROVAL.reviewReference).toContain("4362 content pages and 4346 search eligible URLs");
     expect(isApprovedSearchRelease(PUBLIC_INDEXING_APPROVAL, production)).toBe(true);
     expect(isApprovedSearchRelease(null, production)).toBe(false);
     for (const key of Object.keys(production).filter(key => key !== "CONTEXT")) {
@@ -211,7 +211,7 @@ describe("reviewed public metadata", () => {
     expect(Object.keys(PUBLIC_PAGE_MODIFIED)).toEqual(publicPaths);
     expect(PUBLIC_PAGE_MODIFIED["/resources/guides"]).toBe("2026-11-13");
     expect(PUBLIC_PAGE_MODIFIED["/services/merchant-services"]).toBe("2026-12-05");
-    expect(PUBLIC_PAGE_MODIFIED["/resources/help"]).toBe("2026-12-01");
+    expect(PUBLIC_PAGE_MODIFIED["/resources/help"]).toBe("2026-12-06");
     expect(PUBLIC_PAGE_MODIFIED["/"]).toBe("2026-12-05");
     expect(PUBLIC_PAGE_MODIFIED["/services/card-services"]).toBe("2026-11-01");
     for (const date of Object.values(PUBLIC_PAGE_MODIFIED)) {
