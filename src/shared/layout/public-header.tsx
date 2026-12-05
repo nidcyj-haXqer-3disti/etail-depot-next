@@ -37,8 +37,7 @@ export function PublicHeader({ bootstrap }: { bootstrap: string }) {
       <div id="public-header-menu" className="public-header-menu" suppressHydrationWarning>
         <PublicNavigation />
         <div className="header-actions">
-          <PaymentPortalLink intent="register" className="header-start-now" />
-          <PaymentPortalLink intent="sign-in" className="header-sign-in" showArrow />
+          <PaymentPortalLink className="header-sign-in" showArrow />
           <SalesContactLink className="header-contact header-contact-primary" onOpen={closeMenu} returnFocusRef={toggle}>Contact sales</SalesContactLink>
         </div>
       </div>

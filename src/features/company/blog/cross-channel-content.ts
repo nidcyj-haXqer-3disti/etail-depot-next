@@ -12,8 +12,6 @@ export const crossChannelArticle: BlogArticle = {
   sections: [],
   sources: [
     { label: "Apple: Refund identification for Apple Pay purchases", href: "https://support.apple.com/en-us/118270" },
-    { label: "Square: Connecting orders, fulfillment and payment activity", href: "https://developer.squareup.com/docs/orders-api/what-it-does" },
-    { label: "Shopify: Finding online and in-person orders in POS", href: "https://help.shopify.com/en/manual/sell-in-person/shopify-pos/order-management" },
     { label: "Shopify: Partial payments and their restrictions", href: "https://help.shopify.com/en/manual/sell-in-person/shopify-pos/payment-management/multiple-partial-payments" },
     { label: "Shopify: Return permissions, refund limits and order eligibility", href: "https://help.shopify.com/en/manual/sell-in-person/shopify-pos/order-management/complete-refund-orders" },
     { label: "Adyen: Checking a payment when its response is missing", href: "https://docs.adyen.com/point-of-sale/basic-tapi-integration/verify-transaction-status" },

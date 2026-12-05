@@ -38,7 +38,7 @@ export function SubmittedOrderVersionPage() {
       <p>A fast test purchase lets every dependency finish in the expected order. Ask the team to slow the shipping response, change the address while tax is calculating, edit the cart from another tab and return to a saved checkout. Use the supported test environment and inspect the purchase that actually reached the payment request.</p>
       <p>Then delay the payment result and try a staff amendment. The demonstration should show which changes wait, which are rejected for review and how the verified result remains connected to the original purchase. A tidy total after everything settles can hide an incorrect amount submitted earlier.</p>
       <p>For Trolleys merchants, include these cases in the web team’s <Link href="/developers/testing#customer-journey" prefetch={false}>customer journey checks</Link>. The gateway handles the supported payment instruction; your store remains responsible for deciding which instruction represents the customer’s purchase.</p>
-      <p>Keeping checkout responsive is worthwhile. Letting the meaning of the purchase change after the customer commits is a different kind of speed.</p>
+      <p>When an order changes, support should be able to show which delivery choice the customer confirmed, which amount was submitted and how any later amendment was handled. Those records keep a successful payment attached to the purchase the customer actually agreed to.</p>
     </section>
   </BlogArticlePage>;
 }

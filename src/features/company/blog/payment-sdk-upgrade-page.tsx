@@ -37,7 +37,7 @@ export function PaymentSdkUpgradePage() {
       <p>Retain the accepted versions, affected operations and test results with the release. Record the configuration changes separately from the code change. Restoring an earlier package may not restore an earlier credential, gateway setting or external payment state.</p>
       <p>The fallback needs to be supported and usable, not simply old. Where an older version cannot safely resume work created by the update, agree another recovery before releasing. Pending payments remain business obligations while that decision is made.</p>
       <p>For Trolleys merchants, the <Link href="/developers/developer-tools#support-handoff" prefetch={false}>support handoff</Link> brings the account, environment and safe operation references together. Add the installed integration version when a release is relevant. Share diagnostic evidence through the appropriate channel without including credentials or customer card data.</p>
-      <p>Good maintenance reduces the effort of the next change. The merchant can see what was updated, why it was accepted and which real purchase outcomes the evidence supports.</p>
+      <p>The acceptance record should let the next maintainer follow an order through the updated library and explain its result. Keep any operation that remains untested visible. That gives the merchant a basis for approving the change and the support team a starting point if an earlier payment needs investigation.</p>
     </section>
   </BlogArticlePage>;
 }

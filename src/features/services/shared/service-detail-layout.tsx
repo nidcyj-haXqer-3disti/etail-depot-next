@@ -29,7 +29,7 @@ export function ServiceDetailLayout({ path, page, artwork }: { path: Parameters<
   }[page.kind];
   return <Shell><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structured).replace(/</g, "\\u003c") }} /><div className={s.page} data-service-page={page.kind}>
     <ServiceDetailHero label={page.label} title={page.heading} intro={page.intro} note={page.note} actions={<>
-      {page.action.href === hostedServices.payments.registrationUrl ? <PaymentPortalLink intent="register" className={s.primary}>{page.action.label}</PaymentPortalLink> : <CommercialLink className={s.primary} href={page.action.href}>{page.action.label}</CommercialLink>}
+      {page.action.href === hostedServices.payments.registrationUrl ? <PaymentPortalLink className={s.primary} /> : <CommercialLink className={s.primary} href={page.action.href}>{page.action.label}</CommercialLink>}
       {page.secondaryAction && <CommercialLink className={s.secondary} href={page.secondaryAction.href}>{page.secondaryAction.label}</CommercialLink>}
     </>} artwork={artwork} />
     <section id={overview.id} className={s.overview} aria-labelledby="service-section-1"><div className={s.container}>

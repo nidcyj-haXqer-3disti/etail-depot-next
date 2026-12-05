@@ -17,7 +17,7 @@ export function SettlementPayoutsPage() {
       <h2 id="payment-stages-title">Separate the payment from the payout</h2>
       <p>An authorization approves a card payment and can reserve funds on the customer’s card. Capture submits that authorized payment for further processing. Settlement concerns the movement of funds through the processing arrangement. A payout is the transfer to your business’s receiving account.</p>
       <p>These stages do not all finish when the customer sees the order confirmation. Cybersource’s capture documentation explains that the processor handles the later transfer and that merchants should compare their capture requests with processor reports.</p>
-      <p>Adyen likewise describes capture, assignment to a payable batch and bank processing as separate steps. Providers use different models and labels, so read the status definitions for your account rather than assuming that “processed” means the bank has credited you.</p>
+      <p>Suppose the gateway shows a captured sale but the expected bank deposit is missing. Trace the sale into its funding record, then check whether that payout was sent and received. Each record narrows the investigation. Read the status definitions for your account rather than assuming that “processed” means the bank has credited you.</p>
       <p>The <Link href="/company/blog/card-authorization" prefetch={false}>card authorization guide</Link> explains the difference between approval and capture. For the grouped records that follow, see <Link href="/company/blog/how-batch-payment-processing-works" prefetch={false}>how payment batches work</Link>.</p>
     </section>
     <section id="payout-timing" aria-labelledby="payout-timing-title">

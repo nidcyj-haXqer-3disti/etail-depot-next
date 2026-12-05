@@ -5,7 +5,7 @@ import { featureContractTermArticle } from "./feature-contract-term-content";
 export function FeatureContractTermPage() {
   return <BlogArticlePage article={featureContractTermArticle}>
     <p>Imagine a merchant approaching a review of its payment provider when the team asks for a better reporting tool. The feature looks useful, the monthly price looks modest and the owner is ready to approve it. If the new order also extends the wider agreement, that small purchase could settle the larger renewal decision before the review has happened.</p>
-    <p>An upgrade order can start a separate subscription, replace an existing schedule or alter the duration of a broader agreement. The benefit shown in the demonstration tells the owner why the tool might be worth having. It does not show what else the business is being asked to commit to.</p>
+    <p>The demonstration makes the feature easy to evaluate. The wider commitment is less visible. Before approving the purchase, the owner needs to know whether its end date and cancellation terms belong only to the tool or also change the processing agreement.</p>
 
     <section id="the-boundary-of-the-upgrade" aria-labelledby="the-boundary-of-the-upgrade-title">
       <h2 id="the-boundary-of-the-upgrade-title">Find what the new order actually changes</h2>

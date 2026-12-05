@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BlogArticlePage } from "./article-page";
 import { representativeSuccessionArticle } from "./representative-succession-content";
 
@@ -18,7 +19,7 @@ export function RepresentativeSuccessionPage() {
       <h2 id="a-working-handoff-title">A useful handoff includes the next difficult notice.</h2>
     <p>A notice needs both a destination and a person able to act on it. Forwarding the former director’s email can solve delivery while leaving authority unresolved. Confirm where account-review requests, dispute notices and important service messages will arrive, then establish the authorized recipient’s access through the approved process. A message sitting in a shared inbox is still waiting if nobody there can make the required decision.</p>
     <p>Keep staff permissions tied to their jobs. Someone preparing evidence may not need authority to change bank details. Someone reading reports may not need permission to issue refunds. Trolleys’ security terms require access to be limited to the role and removed when no longer needed.</p>
-    <p>If the director has already left and no authorized administrator remains, use the provider’s recovery and authority-verification process. Explain the situation and supply requested evidence securely. Possession of a saved password or verification device is not a substitute for legitimate authority.</p>
+    <p>If the director has already left and no authorized administrator remains, contact <Link href="/company/contact#account-support" prefetch={false}>Trolleys account support</Link> for the recovery and authority verification process. Identify whether access is missing from Back Office, the store’s Cybersource account or both. Explain the situation and supply requested evidence securely. Possession of a saved password or verification device is not a substitute for legitimate authority.</p>
     <p>Do not delay removing inappropriate access simply to preserve convenience. Arrange the replacement and continuing work through the secure account channel. If instructions from former and current officers conflict, make that conflict explicit rather than asking a staff member to choose privately which instruction to follow.</p>
     <p>Before calling the handoff complete, walk a hypothetical verification request through the new arrangement. The recipient should know whose decision is needed, where the supporting record is held and how an authorized response is sent. This exposes the gap a dashboard login cannot reveal: access to yesterday’s sales is different from authority to answer tomorrow’s account question.</p>
     </section>

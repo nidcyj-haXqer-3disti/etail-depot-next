@@ -1,3 +1,5 @@
+import { merchantAccountGuidance } from "@/shared/site/merchant-account-guidance";
+import { hostedServices } from "@/shared/site/hosted-services";
 import type { ServiceDetailContent } from "../shared/content-types";
 
 export const achPaymentsContent = {
@@ -8,8 +10,8 @@ export const achPaymentsContent = {
     "heading": "Accept payments from US bank accounts.",
     "intro": "Offer ACH for invoices and orders. Connect customer authorization, bank account validation and payment status to the amount being collected.",
     "action": {
-      "label": "Discuss ACH for your business",
-      "href": "/company/contact#payment-review"
+      "label": merchantAccountGuidance.entryLabel,
+      "href": hostedServices.payments.registrationUrl
     },
     "note": "ACH availability, fees, limits and payout terms depend on your account.",
     "art": {

@@ -44,7 +44,7 @@ export function AchPaymentsPage() {
       </table>
       <p>A form confirmation is not proof that money arrived. Use the provider’s definitions for submitted, processing, settled and returned entries. Account validation is another check; it does not guarantee that a debit will be collected.</p>
       <p>Keep the invoice reference with the payment from the start. If one receipt covers several invoices, retain the allocation and any agreed credits. The <Link href="/company/blog/edi-payment-how-does-it-differ-from-ach-and-eft" prefetch={false}>EDI and remittance article</Link> explains how payment information helps the recipient make that match.</p>
-      <p>For merchants using Trolleys, an Etail Depot service, <Link href="/services/ach-payments" prefetch={false}>ACH availability, fees, limits and payout terms</Link> depend on the account. Confirm how your team receives status updates and return information before relying on the service.</p>
+      <p>For merchants using Trolleys, an Etail Depot service, the <Link href="/services/ach-payments" prefetch={false}>ACH payment workflow</Link> connects the authorization and account checks to the invoice, then follows processing, completion and any later return. Availability, fees, limits and payout terms depend on the account. Confirm where your team receives these updates so someone can act on a return after the customer leaves checkout.</p>
     </section>
     <section id="trace-payment" aria-labelledby="trace-payment-title">
       <h2 id="trace-payment-title">Trace a missing or returned payment</h2>

@@ -4,10 +4,9 @@ import { invoiceEmailArticle } from "./invoice-email-content";
 
 export function InvoiceEmailPage() {
   return <BlogArticlePage article={invoiceEmailArticle}>
-    <p>The invoice had been sent. The finance team had never received it.</p>
-    <p>That was the problem in a case published by the UK Small Business Commissioner. A small business had completed work for a larger client and was waiting to be paid. Its invoice had reached the business contact but had not been passed to finance. Once it reached the correct department, payment followed that same week.</p>
-    <p>The case does not establish how quickly another customer will pay. It does show why improving an invoice email starts with where the message goes. A beautifully written request cannot help someone who never receives it.</p>
-    <p>Even when the route is right, the next reader may have missed every conversation about the work. The email needs enough context to travel beyond the person who knows you.</p>
+    <p>Imagine sending an invoice to the project manager who approved your work. The subject is “As discussed,” and the message says the bill is attached. It makes sense to the two people who have spent weeks working together.</p>
+    <p>Now imagine that email forwarded to accounts payable. The reader was not in those conversations and may be handling invoices for several departments. They need to recognize the seller, identify the work and find the document without asking the project manager to explain the exchange.</p>
+    <p>Writing an invoice email means preparing for that next reader. Confirm how the customer wants to receive bills, then give the message enough context to travel beyond the person who knows you.</p>
 
     <section id="give-the-next-reader-context" aria-labelledby="give-the-next-reader-context-title">
       <h2 id="give-the-next-reader-context-title">Give the next reader enough to act on</h2>

@@ -17,7 +17,7 @@ export default function Page() {
           <div className={styles.heroCopy} data-home-copy>
             <h1 id="welcome-title">Merchant services.{" "}<br /><span>For your business.</span></h1>
             <p className={styles.intro}>Credit card processing and ACH payments for US businesses and software platforms, from online checkout to payout reporting.</p>
-            <div className={`${styles.heroActions} ec-hero-actions`}><PaymentPortalLink intent="register" className={styles.primary} /><Link className={styles.secondary} href="/use-cases/software-platforms">For software platforms</Link></div>
+            <div className={`${styles.heroActions} ec-hero-actions`}><PaymentPortalLink className={styles.primary} /><Link className={styles.secondary} href="/use-cases/software-platforms">For software platforms</Link></div>
             <p className={styles.note}>{merchantAccountGuidance.application} Merchant accounts require approval. Payment methods, pricing and payout terms vary by account.</p>
           </div>
           <HomeCompanyArt />
@@ -52,7 +52,7 @@ export default function Page() {
         <div className={`${styles.container} ${styles.reviewGrid}`}>
           <div><p className={styles.eyebrow}>Changing providers</p><h2 id="review-title">Need a different{" "}<br /><span>provider?</span></h2></div>
           <div className={styles.reviewCopy}>
-            <p>Application declined or account closed? Trolleys offers credit card processing and ACH, with guidance on account setup, checkout and switching providers.</p>
+            <p>A different provider should solve a real problem for your business. Review Trolleys’ account terms, checkout options and setup support before you move payments.</p>
             <Link className={styles.textLink} href="/use-cases/switch-merchant-services">Switch merchant services</Link>
           </div>
         </div>

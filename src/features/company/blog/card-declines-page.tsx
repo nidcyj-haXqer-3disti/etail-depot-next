@@ -10,7 +10,7 @@ export function CardDeclinesPage() {
       <h2 id="identify-result-title">Confirm which result you have</h2>
       <p>Read the payment record and the provider’s explanation, not just the browser message. An issuer decline, a provider’s fraud block, incorrect request data and a lost connection need different responses. Codes are not universal: use the documentation for your processor and integration.</p>
       <p>Some gateway checks can reject a transaction after the issuer has authorized it. Confirm whether an authorization exists and follow any required reversal steps before requesting another payment.</p>
-      <p>Keep the order reference, amount, currency, attempt time and gateway reference together. With Trolleys, an Etail Depot service, check the relevant store’s transaction in the Cybersource Business Center. Confirm that you are looking at the right account and payment attempt.</p>
+      <p>Keep the order reference, amount, currency, attempt time and gateway reference together. With Trolleys, an Etail Depot service, use the store’s Cybersource Business Center to find that attempt. Match the store’s gateway account to its processing MID before investigating; the <Link href="/developers/getting-started#portal-access" prefetch={false}>portal access guide</Link> explains the two accounts.</p>
       <p>A timeout is not a confirmed decline. The issuer may have approved the payment even though checkout did not receive the response. An empty search result is not conclusive either, because records can take time to appear. Resolve the original attempt through the provider’s status checks or support before collecting again.</p>
       <p>For the difference between approval, capture and payout, see <Link href="/company/blog/payment-processing-systems" prefetch={false}>how credit card processing works</Link>.</p>
     </section>
@@ -36,7 +36,7 @@ export function CardDeclinesPage() {
       <h2 id="customer-message-title">Give the customer a clear next step</h2>
       <p>Keep the message specific to what you know. For a confirmed input error, identify the field to check. For an issuer decline, explain that the payment was not approved and follow the provider’s advice about contacting the issuer or using another method. Do not guess that the customer lacks funds.</p>
       <p>When the result is still unknown, explain that you are checking the payment and ask the customer to wait before submitting again. Do not promise that nothing was charged until the record supports that statement.</p>
-      <p>Give support the order reference and gateway reference so the customer does not have to describe the whole journey again. Keep full card numbers, security codes, passwords and bank verification codes out of email and support messages.</p>
+      <p>If a Trolleys payment remains unresolved, give <Link href="/company/contact#account-support" prefetch={false}>account support</Link> the store, order and gateway references, together with the status already checked. Your team can then continue the same investigation without asking the customer to repeat the payment. Keep full card numbers, security codes, passwords and bank verification codes out of email and support messages.</p>
     </section>
     <section id="review-patterns" aria-labelledby="review-patterns-title">
       <h2 id="review-patterns-title">Improve the part you can control</h2>

@@ -49,8 +49,8 @@ export function EmbeddedSoftwarePage() {
         <li><strong>Connectivity loss.</strong> Define what remains available offline and how usage is handled when connectivity returns. Test the chosen licensing method rather than assuming continuous cloud access.</li>
         <li><strong>Nonpayment and cancellation.</strong> Describe which optional services end, when charges stop, how customers retrieve their data and which included device functions remain available.</li>
       </ul>
-      <p>Review any effect on safety critical or essential device behavior with the relevant engineering and legal specialists. Commercial access rules must fit the product’s obligations. Pilot the complete lifecycle, including support and cancellation, before projecting revenue across every unit shipped.</p>
-      <p>Payment collection is one part of that lifecycle. Our <Link href="/company/blog/saas-payment-processing" prefetch={false}>SaaS payment processing article</Link> covers the relationship between recurring charges, invoices and service access.</p>
+      <p>Review any effect on safety critical or essential device behavior with the relevant engineering and legal specialists. Commercial access rules must fit the product’s obligations, including when support or an optional service ends.</p>
+      <p>Payment collection is one part of that lifecycle. Our <Link href="/company/blog/saas-payment-processing" prefetch={false}>SaaS payment processing article</Link> covers the relationship between recurring charges, invoices and service access. Before extending the model across a fleet, make sure support can explain one device’s bill and restore its valid rights after a replacement. Those ordinary changes reveal whether the pricing model works beyond the first sale.</p>
     </section>
   </BlogArticlePage>;
 }

@@ -17,7 +17,7 @@ export function PaymentCapturePage() {
       <h2 id="capture-and-approval-title">Understand what capture changes</h2>
       <p>Authorization approves a payment and can reserve funds. Capture submits the authorized amount for further processing. Your checkout may request both together, or your setup may support capturing later. An approval alone does not tell you which policy was used.</p>
       <p>Cybersource links a capture to the original authorization using its request ID. Keep that relationship alongside your order reference so staff can distinguish the approval from the operation that follows it.</p>
-      <p>Capture is also separate from money arriving in your bank account. Processing, settlement and payout have their own records and timing. Adyen, for example, distinguishes funds received by Adyen from funds paid out to the merchant. Our <Link href="/company/blog/payment-settlement-and-payouts" prefetch={false}>settlement and payouts article</Link> explains that distinction.</p>
+      <p>Capture is also separate from money arriving in your bank account. Processing, settlement and payout have their own records and timing. If capture is confirmed but the deposit is missing, follow the funding record instead of submitting capture again. Our <Link href="/company/blog/payment-settlement-and-payouts" prefetch={false}>settlement and payouts article</Link> explains that next investigation.</p>
     </section>
     <section id="choose-capture-timing" aria-labelledby="choose-capture-timing-title">
       <h2 id="choose-capture-timing-title">Match capture timing to fulfillment</h2>

@@ -12,7 +12,7 @@ export function ApplicantEntityPage() {
       <h2 id="seller-first-title">Start with the seller customers are buying from.</h2>
     <p>Identify the business responsible for the sale, its contractual obligations and the approved arrangement for receiving funds. Follow that identity through the storefront terms, invoices, bank records and intended merchant agreement. Imagine a customer asking for a refund after the new store opens. If finance must first decide whether the parent or subsidiary made the sale, the application left a business decision unresolved.</p>
     <p>If the new store is another DBA of the same company, the discussion concerns an additional trading name and the appropriate account scope. If a subsidiary is the seller, another legal entity is involved. A parent’s existing merchant approval should not be assumed to cover it.</p>
-    <p>Trolleys’ <Link href="/resources/merchant-account-setup#additional-mid" prefetch={false}>additional location process</Link> is described for another DBA under the same LLC or corporation. A different legal company requires confirmation of the correct application. Using one login to view authorized accounts does not make the underlying companies interchangeable.</p>
+    <p>For another DBA under the same LLC or corporation, Trolleys merchants can use the <Link href="/resources/merchant-account-setup#additional-mid" prefetch={false}>additional DBA guide</Link>: choose + Location beside the existing application in Merchant Dashboard, then submit the new DBA for review. A different legal company requires confirmation of the correct application. Neither a shared login nor an additional application makes the new business approved to process.</p>
     </section>
 
     <section id="new-subsidiary" aria-labelledby="new-subsidiary-title">
@@ -24,7 +24,7 @@ export function ApplicantEntityPage() {
 
     <section id="after-approval" aria-labelledby="after-approval-title">
       <h2 id="after-approval-title">Keep the structure visible after the application.</h2>
-    <p>Once the arrangement is approved, retain the mapping between legal entity, DBA, merchant account, gateway credentials and receiving bank account. Staff need it when finding an order, handling a refund or answering a dispute.</p>
+    <p>Once the arrangement is approved, retain the mapping between legal entity, DBA, MID, gateway credentials and receiving bank account. For two separately approved DBAs under one company, each store uses its assigned gateway credentials. An authorized user selects the corresponding MID in Back Office to follow that store’s payments and funding. The <Link href="/developers/getting-started#integration-access" prefetch={false}>store and account mapping guide</Link> makes that pairing part of checkout setup, so finance and support can follow it afterward.</p>
     <p>The same discipline makes expansion easier. The next store can be added through the right process instead of inheriting a connection whose original scope nobody remembers.</p>
     <p>For a Trolleys merchant, the Service Order records the business and approved account activity. Check that it describes the store you are opening. A group should be able to grow without leaving its customer, accountant or payment provider uncertain about which company made the sale.</p>
     </section>

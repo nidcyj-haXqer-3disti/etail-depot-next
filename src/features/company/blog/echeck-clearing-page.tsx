@@ -12,7 +12,7 @@ const paymentEvents = [
 
 export function EcheckClearingPage() {
   return <BlogArticlePage article={echeckClearingArticle}>
-    <p>This article covers eCheck payments collected from a customer’s bank account through the US ACH network. It does not cover a scanned paper check deposited through a banking app. For the wider timing picture, see <Link href="/company/blog/how-long-do-ach-payments-take-to-process" prefetch={false}>how long ACH payments take</Link>.</p>
+    <p>For a merchant deciding when to ship, “the eCheck cleared” needs a more precise meaning. Was the instruction accepted, did the holding period end or did the proceeds reach the bank? Here, eCheck means a payment collected from a customer’s bank account through the US ACH network, rather than a scanned paper check deposited through a banking app. For the wider timing picture, see <Link href="/company/blog/how-long-do-ach-payments-take-to-process" prefetch={false}>how long ACH payments take</Link>.</p>
     <section id="payment-status" aria-labelledby="payment-status-title">
       <h2 id="payment-status-title">Find out what cleared means</h2>
       <p>Nacha describes ACH debits as settling on the same or next banking day. That measures the entry’s settlement between banks, not the time from checkout to your merchant deposit. A provider can wait to submit the instruction and hold proceeds before funding your account. There is no single clearing deadline that tells every merchant when to ship.</p>

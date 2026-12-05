@@ -24,7 +24,7 @@ export function AchTracePage() {
       <p>A customer’s card payment can lead to a separate ACH payout to the merchant. If the customer payment succeeded but the merchant deposit is missing, the bank inquiry concerns the payout. It does not concern the original card transaction.</p>
       <p>A payout may combine several sales with fees, refunds or other account adjustments. Use the amount of the transfer actually sent to the bank, rather than the total on one customer invoice.</p>
       <p>Check the payout status first. If it is only scheduled, ask the provider when it will be sent. If it was sent, request the transfer method, trace or reference, dates and destination. The <Link href="/company/blog/payment-settlement-and-payouts" prefetch={false}>settlement and payouts article</Link> explains these separate stages.</p>
-      <p>For merchants using Trolleys, an Etail Depot service, the <Link href="/services/payouts" prefetch={false}>payout record</Link> connects included payments and adjustments to the expected deposit. A missing merchant payout is not a reason to charge the customer again.</p>
+      <p>For merchants using Trolleys, an Etail Depot service, select the intended MID in Back Office before reviewing its funding record. Use the <Link href="/services/payouts" prefetch={false}>payout amount and reference</Link> to investigate the expected bank deposit, with access limited to your assigned accounts and permissions. A missing merchant payout is not a reason to charge the customer again.</p>
     </section>
     <section id="prepare-inquiry" aria-labelledby="prepare-inquiry-title">
       <h2 id="prepare-inquiry-title">Build a useful investigation request</h2>

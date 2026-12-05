@@ -4,8 +4,8 @@ import { creditNotesArticle } from "./credit-notes-content";
 
 export function CreditNotesPage() {
   return <BlogArticlePage article={creditNotesArticle}>
-    <p>QuickBooks Online can automatically apply a customer credit to their oldest unpaid invoice. If that setting is enabled, the credit can settle an earlier bill rather than remain available for the purchase the customer just called about.</p>
-    <p>The software may have followed its instructions perfectly. The customer may still be waiting for a refund. “We have credited your account” leaves room for both sides to believe something different happened.</p>
+    <p>A customer returns an item and your team creates a credit note. The accounting balance changes, but the customer is still waiting for money on their card. “We have credited your account” can leave both sides believing something different happened.</p>
+    <p>Software defaults can widen that gap. QuickBooks Online, for example, can automatically apply a customer credit to the oldest unpaid invoice. With that setting enabled, a credit intended to resolve today’s return can settle an earlier bill instead.</p>
     <p>A credit note documents a reduction to an invoice, such as an agreed price correction or credit for returned goods. Some systems use the term credit memo. The document explains the adjustment. It does not, by itself, prove that money reached the customer’s card or bank account.</p>
 
     <section id="decide-where-the-credit-goes" aria-labelledby="decide-where-the-credit-goes-title">

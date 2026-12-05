@@ -15,7 +15,7 @@ export function PaymentServiceProvidersPage() {
     <p>Consider two proposals that both say “online payments.” One includes a hosted checkout and the transaction exports your team needs. The other requires a separate website integration and an additional reporting service. The same description can leave very different amounts of work with the merchant.</p>
     <section id="map-the-package" aria-labelledby="map-the-package-title">
       <h2 id="map-the-package-title">Separate the service into merchant tasks</h2>
-      <p>Stripe and Adyen describe PSPs as providers that help businesses accept electronic payments and connect with the systems behind them. A provider may perform several functions itself or arrange them through other companies.</p>
+      <p>A payment service provider helps businesses accept electronic payments and connects them with the systems behind those payments. It may perform several functions itself or arrange them through other companies. Read the proposal as a division of work: what the provider supplies and what your business still needs to run.</p>
       <p>A gateway connects checkout to payment processing. A processor handles transaction messages and related processing work. An acquirer supports the merchant’s card acceptance relationship. PSP describes the broader service offered to the business; it does not replace those underlying roles.</p>
       <table className={s.comparison}>
         <caption>Four parts of a payment service to check</caption>
@@ -41,7 +41,7 @@ export function PaymentServiceProvidersPage() {
       <p>For each feature you need, record whether it is included, costs extra, requires another provider or must be built by your own team. Include setup, ongoing operation and the ability to retrieve records if you change services later.</p>
       <p>Use that list with the complete fee schedule. A processing rate does not explain every account, software or optional service charge. Trolleys’ <Link href="/pricing" prefetch={false}>pricing page</Link> should be read alongside the terms supplied for your account.</p>
       <p>Ask the provider to demonstrate one sale and one refund. Follow the order reference into the payment record, identify any fees or adjustments and see how the activity appears in the relevant reports. Check payout records separately from confirmation that the deposit reached your bank.</p>
-      <p>Finally, confirm who completes the connection and launch checks. The Trolleys <Link href="/developers/getting-started" prefetch={false}>after approval guide</Link> separates account access from the website setup and testing still needed before launch.</p>
+      <p>For a custom Trolleys website, Cybersource supplies the hosted payment fields while your web team builds the authenticated server session and verifies the payment result. Your store still manages the order and fulfillment. The <Link href="/developers/getting-started" prefetch={false}>after approval guide</Link> also provides the Shopify and WooCommerce connection choices, so you can identify the work your particular store needs.</p>
     </section>
     <section id="keep-your-own-responsibilities-visible" aria-labelledby="keep-your-own-responsibilities-visible-title">
       <h2 id="keep-your-own-responsibilities-visible-title">Know what remains with your business</h2>

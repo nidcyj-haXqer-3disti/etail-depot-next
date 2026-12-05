@@ -25,7 +25,7 @@ export function CardOnFilePage() {
         </tr>)}</tbody>
       </table>
       <p>Explain the intended use before saving the method and obtain the required agreement through the provider’s supported process. For automatic charges, cover the purpose, anticipated timing or triggering event, how the amount is determined and the applicable cancellation arrangements.</p>
-      <p>Keep a record of the terms the customer accepted. Stripe’s saved-payment guidance, for example, requires consent for the specified future use and a record of the written agreement. Follow the requirements for your provider, payment method and business; a general permission to save a card is not unlimited permission to charge it.</p>
+      <p>Keep the accepted terms and consent record connected to the customer’s saved-payment reference. Staff investigating a later charge should be able to find the agreement that covers it. Follow the requirements for your provider, payment method and business; a general permission to save a card is not unlimited permission to charge it.</p>
     </section>
     <section id="keep-the-data-with-the-right-system" aria-labelledby="keep-the-data-with-the-right-system-title">
       <h2 id="keep-the-data-with-the-right-system-title">Use the provider’s supported storage process</h2>

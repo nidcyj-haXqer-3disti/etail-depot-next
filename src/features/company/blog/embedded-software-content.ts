@@ -4,7 +4,7 @@ import type { BlogArticle } from "./content";
 export const embeddedSoftwareArticle: BlogArticle = {
   path: "/company/blog/embedded-software-monetization",
   title: "Embedded software monetization: pricing features inside devices",
-  description: "Embedded software monetization means earning revenue from software functionality associated with a physical device. A manufacturer might sell a permanent feature license, a recurring cloud service or measured usage. This is different from embedded payments, where a software platform helps its customers accept payments and may earn revenue from those payments.",
+  description: "A customer who buys a device needs to know which functions come with it and which depend on another purchase. Embedded software monetization prices those software rights through licenses, subscriptions or usage charges. The commercial model has to remain understandable when the device is offline, replaced or sold to a new owner.",
   summary: "Plan software pricing for physical devices. Compare licenses, subscriptions and usage billing, with clear rules for access, replacements and cancellation.",
   searchTitle: "Embedded software monetization: device pricing and access",
   relatedPaths: ["/company/blog/saas-payment-processing", "/company/blog/card-on-file"],

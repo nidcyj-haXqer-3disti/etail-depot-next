@@ -3,7 +3,7 @@ import type { BlogArticle } from "./content";
 export const annualRenewalCostsArticle: BlogArticle = {
   "path": "/company/blog/annual-renewal-processing-costs",
   "title": "Annual renewal day is a cash event you still have to manage",
-  "description": "A year of scheduled renewals can look reassuring in a forecast. The business receives money only when collection succeeds.",
+  "description": "Scheduled renewals are not available cash. Collection results and the account’s funding terms determine when the money can support the business.",
   "summary": "Annual renewals concentrate collection risk. Separate amounts due, payments collected, refunds and available cash before treating renewal volume as funding.",
   "searchTitle": "Annual renewal payments, fees and cash planning",
   "relatedPaths": [

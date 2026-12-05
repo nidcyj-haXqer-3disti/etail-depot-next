@@ -12,7 +12,7 @@ const receiptDifferences = [
 
 export function BankTransfersPage() {
   return <BlogArticlePage article={bankTransfersArticle}>
-    <p>This article covers transfers that customers initiate, such as ACH credits and wires. Collecting an authorized ACH debit is a different arrangement: the business initiates a debit with the customer’s permission. Decide which process you are offering before writing the invoice instructions.</p>
+    <p>A customer can send the correct amount and still leave your team unable to close an invoice. Receiving bank transfers means planning how customers send the money and how your team identifies what it pays for. This article covers customer initiated transfers, such as ACH credits and wires. Collecting an authorized ACH debit is a different arrangement, which the business starts with the customer’s permission.</p>
     <section id="receiving-instructions" aria-labelledby="receiving-instructions-title">
       <h2 id="receiving-instructions-title">Give instructions for the right transfer</h2>
       <p>Ask your bank or payment provider which incoming methods, currencies and payment amounts your account supports. Obtain its receiving instructions for the selected method. An ACH credit, a domestic wire and an international transfer may require different details.</p>

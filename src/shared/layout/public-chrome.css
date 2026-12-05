@@ -46,7 +46,6 @@
 }
 .public-navigation > a:hover, .public-nav-group > summary:hover { color: var(--public-ink); background: var(--public-tint); }
 .public-navigation > a[aria-current], .public-nav-group > summary.is-current, .public-nav-group[open] > summary { color: var(--public-ink); background: var(--public-tint); }
-.public-header .header-start-now { display: none; }
 .public-header .header-actions { grid-column: 3; grid-row: 1; justify-self: end; display: flex; align-items: center; gap: 20px; margin-left: 0; }
 .public-header .header-help, .public-header .header-sign-in { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 0; border: 0; background: transparent; font-size: 13px; font-weight: 500; line-height: 1.5; gap: 8px; color: var(--public-muted); white-space: nowrap; text-decoration: none; }
 .public-header .header-sign-in { min-width: 44px; color: var(--public-ink); }
@@ -142,8 +141,6 @@
   .public-header .header-actions { grid-column: auto; grid-row: auto; justify-self: stretch; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 4px 12px; padding-block: 12px max(8px, env(safe-area-inset-bottom)); border-top: 1px solid var(--public-line); }
   .public-header .header-sign-in, .public-header .header-contact { justify-content: center; min-height: 48px; padding: 12px 8px; font-size: 14px; line-height: 1.5; white-space: normal; text-align: center; }
   .public-header .header-sign-in { padding-inline: 4px; }
-  .public-header .header-start-now { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 16px; border-radius: 6px; background: var(--public-ink); color: #fff; font-size: 14px; font-weight: 500; line-height: 1.5; text-decoration: none; }
-  .public-header .header-start-now:hover { background: var(--public-hover); }
   .public-header .header-contact-primary { background: transparent; color: var(--public-ink); }
   .public-header .header-contact-primary:hover { background: var(--public-tint); color: var(--public-hover); }
   .public-header.is-menu-open { position: fixed; inset: 0; z-index: 100; height: 100dvh; border: 0; overflow: hidden; }

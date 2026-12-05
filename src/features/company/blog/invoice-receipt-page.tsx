@@ -6,7 +6,7 @@ export function InvoiceReceiptPage() {
   return <BlogArticlePage article={invoiceReceiptArticle}>
     <p>A customer asks for a receipt after paying. Sending the invoice again, this time marked Paid, seems like a reasonable answer. But the person asking may need to show when the payment happened, how much it covered or which card was used. The document can be accurate and still leave their question unanswered.</p>
     <p>The distinction between an invoice and a receipt is about that evidence. An invoice explains the charges and the amount requested. A payment receipt records a payment against a purchase or bill. One describes what the customer owes; the other helps explain how money was paid.</p>
-    <p>The two can share a document. Stripe, for instance, supports itemized paid invoices after a purchase as well as payment receipts. There is no need to insist on two PDFs if one contains the information the customer needs. The problem is treating a label as a substitute for that information.</p>
+    <p>Start with what the customer needs to establish. A buyer claiming an expense may need the itemized charge and the payment date. Someone questioning two card entries needs to identify each payment. One document may answer both questions, or linked records may be clearer. The problem is treating the word Paid as a substitute for the evidence.</p>
 
     <section id="what-cleared-the-balance" aria-labelledby="what-cleared-the-balance-title">
       <h2 id="what-cleared-the-balance-title">What cleared the balance?</h2>

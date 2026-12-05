@@ -78,7 +78,7 @@ test("Documentation connects tasks and keeps account access protected", async ({
   const resourceNav=await openMainNavigation(page,"Resources");
   await resourceNav.getByRole("link",{name:"Merchant account setup",exact:true}).click();
   await expect(page).toHaveURL(/\/resources\/merchant-account-setup$/);
-  const portal = page.getByRole("main").getByRole("link", { name: "Start now", exact: true });
+  const portal = page.locator("#create-account").getByRole("link", { name: "Sign in to Trolleys", exact: true });
   await expect(portal).toHaveAttribute("href", "https://merchantapp.io/etaildepot/UserAccount/Login");
   await expect(portal).toHaveAttribute("referrerpolicy", "no-referrer");
   await expect(page.locator("form, iframe, input")).toHaveCount(0);
@@ -137,7 +137,7 @@ test("online business use case owns the merchant walkthrough and preserves navig
   expect(await (await request.get("/sitemap.xml")).text()).not.toContain("/use-cases/online-businesses");
   await openFooterGroup(page, "Services");
   await expect(page.getByRole("contentinfo").getByRole("link", { name: "Merchant onboarding", exact: true })).toHaveAttribute("href", "/services/merchant-onboarding");
-  const application = page.locator(".online-business-actions").getByRole("link", { name: "Start now", exact: true });
+  const application = page.locator(".online-business-actions").getByRole("link", { name: "Sign in to Trolleys", exact: true });
   await expect(application).toHaveAttribute("href", "https://merchantapp.io/etaildepot/UserAccount/Login");
   const comparison = page.locator(".cw-order-outcome").getByRole("link", { name: "Compare payment records", exact: true });
   await expect(comparison).toHaveAttribute("href", "/services/reconciliation");

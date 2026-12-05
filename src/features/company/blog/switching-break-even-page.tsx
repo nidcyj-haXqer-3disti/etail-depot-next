@@ -26,8 +26,8 @@ export function SwitchingBreakEvenPage() {
     <section id="a-decision-worth-making" aria-labelledby="a-decision-worth-making-title">
       <h2 id="a-decision-worth-making-title">The merchant should be able to choose either answer</h2>
     <p>Trolleys’ <Link href="/use-cases/switch-merchant-services" prefetch={false}>switching guidance</Link> puts account review, approved capabilities and existing obligations into the decision. A new provider cannot release money held by the old one, and approval of the new account should precede reliance on it.</p>
-    <p>For an owner considering Trolleys, the useful proposal connects the improvement to the work required to achieve it. A store spending hours on reconciliation may value a better operating process more than a modest fee saving. A store whose service works well may reasonably decide that the same saving does not justify a move.</p>
-    <p>That choice is the purpose of the calculation. The lowest quote should have to compete for the merchant’s money and attention just as any other business investment does.</p>
+    <p>With Trolleys, the implementation team confirms the approved store’s merchant and gateway details, access and payment features. The merchant’s web team or store administrator connects checkout, and the teams agree testing and launch checks. Put that division of work into the switching estimate. It makes the provider’s help concrete while leaving the merchant’s own time visible in the decision.</p>
+    <p>A store whose present service works well may still decide that the saving does not justify the move. The lowest quote should have to compete for the merchant’s money and attention just as any other business investment does.</p>
     </section>
   </BlogArticlePage>;
 }

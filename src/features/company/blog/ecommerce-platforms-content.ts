@@ -4,7 +4,7 @@ import type { BlogArticle } from "./content";
 export const ecommercePlatformsArticle: BlogArticle = {
   path: "/company/blog/choose-between-ecommerce-platforms",
   title: "How to choose between ecommerce platforms",
-  description: "Choose an ecommerce platform by matching your required selling and operating workflows to what your team can maintain. Start with mandatory capabilities, then compare total cost and control. A platform includes more than the storefront: product data, orders, stock, payments, staff access and integrations all affect the decision.",
+  description: "A storefront can look convincing in a demo. Running the store also means correcting orders, maintaining payment connections and finding the records when something goes wrong. Choose an ecommerce platform by testing that work with the people who will do it, then compare the cost of keeping it reliable.",
   summary: "Choose an ecommerce platform around your store’s requirements, maintenance capacity and total cost. Test daily work, integrations and data exports before committing.",
   searchTitle: "How to choose between ecommerce platforms",
   relatedPaths: ["/company/blog/choosing-an-ecommerce-shopping-cart-for-your-store", "/company/blog/create-an-online-shop"],

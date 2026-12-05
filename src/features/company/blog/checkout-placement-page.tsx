@@ -17,7 +17,8 @@ export function CheckoutPlacementPage() {
 
     <section id="choose-for-the-store" aria-labelledby="choose-for-the-store-title">
       <h2 id="choose-for-the-store-title">Fit the checkout to the store you can operate</h2>
-    <p>For a Trolleys merchant, start with the approved account and the <Link href="/developers/getting-started#checkout" prefetch={false}>connection supported by the website platform</Link>. Our Shopify and WooCommerce guides describe specific Cybersource arrangements. A PayPal product comparison does not establish that those features are included in a Trolleys account.</p>
+    <p>For a Trolleys merchant, start with the approved account and the <Link href="/developers/getting-started#checkout" prefetch={false}>connection supported by the website platform</Link>. Our Shopify and WooCommerce guides describe specific Cybersource arrangements, including the store settings and account details needed to connect them.</p>
+    <p>On a custom website, the <Link href="/developers/api-reference" prefetch={false}>Cybersource checkout connection</Link> divides the work more explicitly: your server creates an authenticated session, Cybersource supplies the hosted payment fields, and your server verifies the result before fulfillment. The form can sit within the store’s design while the web team remains responsible for connecting the payment result to the order. That division of work matters more than where the customer sees the fields.</p>
     <p>A tailored form earns its extra work when it addresses a concrete customer need and the business can support the result. A supported hosted flow may be a better fit for another team. The decision should leave the owner able to explain both why the customer experience works and who will take responsibility when it does not.</p>
     </section>
   </BlogArticlePage>;

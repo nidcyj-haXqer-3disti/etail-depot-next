@@ -29,7 +29,7 @@ export function PickupWalletPage() {
       <h2 id="one-instruction-title">Give the buyer and the store the same instruction.</h2>
     <p>The final order should identify the selected location, what was purchased and the actual next step. Staff should see the same fulfillment choice the customer confirmed. A payment reference attached to the wrong store does not resolve the pickup obligation.</p>
     <p>A location change is not a harmless substitution. Another branch may have stock and still be useless to someone collecting on the way to work. Returning from the wallet should retain the chosen location or ask for clear reconfirmation. If stock has changed, another store can be offered as an option, not silently assigned as the solution.</p>
-    <p>For a business with several DBAs or merchant accounts, confirm the <Link href="/developers/getting-started#integration-access" prefetch={false}>correct account association</Link> as well as the customer-facing collection point. A pickup location is not automatically a separate merchant account.</p>
+    <p>Where Trolleys has separately approved the business’s DBAs, each store uses its assigned gateway credentials. Confirm the <Link href="/developers/getting-started#integration-access" prefetch={false}>store, DBA, MID and gateway pairing</Link> alongside the collection point shown to the customer. A pickup location is not automatically a separate merchant account, and changing the collection point does not by itself authorize moving the payment to another account.</p>
     <p>The last confirmation should give the customer a destination and a reason to leave home, or tell them to wait. A payment receipt on its own does neither.</p>
     </section>
   </BlogArticlePage>;

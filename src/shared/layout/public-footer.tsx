@@ -20,7 +20,7 @@ export function PublicFooter() {
           </div>
         </div>
         <div className="public-footer-utilities">
-          <PaymentPortalLink intent="sign-in" className="public-footer-sign-in" />
+          <PaymentPortalLink className="public-footer-sign-in" showArrow={false} />
           <nav className="public-footer-legal" aria-label="Footer legal">
             <Link prefetch={false} href="/company/privacy">Privacy</Link><Link prefetch={false} href="/company/terms">Terms</Link>
           </nav>

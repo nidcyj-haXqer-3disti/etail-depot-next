@@ -33,7 +33,7 @@ export function WooIncidentEvidencePage() {
     <section id="finish-the-investigation" aria-labelledby="finish-the-investigation-title">
       <h2 id="finish-the-investigation-title">A repair must explain the affected orders</h2>
       <p>Record the finding, correction and result in terms the merchant can use. Our <Link href="/company/blog/payment-gateway-testing" prefetch={false}>gateway testing article</Link> follows the purchase through its order and payment outcome. A shorter error log is not that outcome.</p>
-      <p>For Trolleys, use the <Link href="/resources/woocommerce-gateway-integration" prefetch={false}>maintained WooCommerce guide</Link> to match the approved connection’s order and gateway references. Keep unresolved purchases assigned to someone, and verify the original result before repeating any financial action.</p>
+      <p>For Trolleys, the <Link href="/resources/woocommerce-gateway-integration" prefetch={false}>WooCommerce guide</Link> shows how to take the payment reference from Order notes and find its matching transaction in the store’s Cybersource Business Center. Give the investigating team that reference and the observed result. Keep unresolved purchases assigned to someone, and verify the original result before repeating any financial action.</p>
       <p>The investigation earns its cost when it supports a specific repair and leaves staff able to answer the affected customer. Replacing software may eventually be justified. The evidence should explain why.</p>
     </section>
   </BlogArticlePage>;

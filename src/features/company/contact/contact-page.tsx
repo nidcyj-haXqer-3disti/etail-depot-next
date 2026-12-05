@@ -49,7 +49,7 @@ function ContactOptions() {
     <div className="commercial-contact-list">
       {contacts.map(contact => <section key={contact.id} id={contact.id} className={contactStyles.specialist} aria-labelledby={`${contact.id}-title`}><div><h2 id={`${contact.id}-title`}>{contact.title}</h2><p>{contact.text}</p></div><a className={contactStyles.email} href={contact.href}><span>{contact.email}</span><Icon name="mail" /></a></section>)}
     </div>
-    <div className="contact-application" id="merchant-application"><div><h2>Ready to apply?</h2><p>{merchantAccountGuidance.application} Enter your email on Welcome, then choose Register. Account approval and setup apply.</p></div><PaymentPortalLink intent="register" className="text-link" /></div>
+    <div className="contact-application" id="merchant-application"><div><h2>Ready to apply?</h2><p>{merchantAccountGuidance.application} Enter your email on Welcome, then choose Register. Account approval and setup apply.</p></div><PaymentPortalLink className="text-link" /></div>
   </div>;
 }
 

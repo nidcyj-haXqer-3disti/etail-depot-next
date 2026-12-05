@@ -1,6 +1,6 @@
 import "@/features/use-cases/online-businesses/site-artwork-polish-online.css";
-import { SalesContactLink } from "@/shared/ui/sales-booking/sales-booking-link";
 import Link from "next/link";
+import { merchantServiceFacts } from "@/shared/site/product-facts";
 import { PaymentPortalLink } from "@/shared/ui/merchant-portal-link";
 import { CommercialStructuredData } from "@/shared/seo/commercial-structured-data";
 import { pageDetails } from "./metadata";
@@ -28,8 +28,8 @@ export default function OnlineBusinessesPage() {
           <div className="online-business-copy">
             <p>Adding a store or another brand? Keep each checkout connected to the right merchant account, with payment activity you can follow by store. Trolleys, an Etail Depot service, helps your business plan the account setup before you connect.</p>
             <div className="online-business-actions">
-              <PaymentPortalLink intent="register" />
-              <SalesContactLink className="consumer-text-link">Discuss your store setup</SalesContactLink>
+              <PaymentPortalLink />
+              <Link prefetch={false} className="consumer-text-link" href="/developers/getting-started#checkout">Set up checkout</Link>
             </div>
             <p className="online-business-note">For US businesses accepting USD. Account approval and setup apply. Wallet availability depends on the customer’s card and device. ACH pricing is separate.</p>
           </div>
@@ -44,21 +44,22 @@ export default function OnlineBusinessesPage() {
           <div>
             <p className="eyebrow">Before you connect</p>
             <h2 id="store-setup-title">Another store or brand?</h2>
-            <p>Start with the legal company, <Link prefetch={false} href="/company/blog/payment-provider-separate-brands#recognition-and-accountability">trading name (DBA) and account details</Link>, and the website for each store. Work out which account review applies, which checkout connection your team needs and how to keep each store’s payment activity identifiable.</p>
-            <p className="online-store-support">New to Trolleys? <SalesContactLink>Plan your store setup</SalesContactLink>.</p>
-            <p className="online-store-support">Already with Trolleys? <Link prefetch={false} href="/company/contact#account-support">Get account support</Link>. Approved for this store? <Link prefetch={false} href="/developers/getting-started#integration-access">Match your store and accounts</Link>.</p>
+            <p>{merchantServiceFacts.storeAccountMapping.statement}</p>
+            <p className="online-store-support">New to Trolleys? <PaymentPortalLink className="" showArrow={false} />.</p>
+            <p className="online-store-support">Store approved? <Link prefetch={false} href="/developers/getting-started#integration-access">Match your store and accounts</Link>.</p>
+            <p className="online-store-support">Need help? <Link prefetch={false} href="/company/contact#account-support">Contact support</Link>.</p>
           </div>
           <ul className="online-store-paths">
             <li>
-              <h3><Link prefetch={false} href="/company/blog/add-storefront-domain-payment-account#same-owner">Another website</Link></h3>
+              <h3>Another website</h3>
               <p>Another website for the same company and DBA does not automatically need another merchant ID (MID). Confirm that the account covers the new website, products and customer terms before connecting checkout.</p>
             </li>
             <li>
               <h3><Link prefetch={false} href="/resources/merchant-account-setup#additional-mid">Adding another DBA</Link></h3>
-              <p>Existing Trolleys merchants can use + Location to request another MID for a new DBA under the same LLC or corporation. An approved MID gives that DBA its own payment records. Approval and checkout setup are required.</p>
+              <p>{merchantServiceFacts.additionalDba.statement}</p>
             </li>
             <li>
-              <h3><Link prefetch={false} href="/company/contact#account-support">Different legal company</Link></h3>
+              <h3>Different legal company</h3>
               <p>A different legal company needs an account review, even if the owners are the same. Already with Trolleys? Ask the account team which application to use.</p>
             </li>
           </ul>

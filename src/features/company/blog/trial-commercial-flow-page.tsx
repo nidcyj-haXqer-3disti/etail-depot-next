@@ -24,7 +24,7 @@ export function TrialCommercialFlowPage() {
     <section id="approved-offer" aria-labelledby="approved-offer-title">
       <h2 id="approved-offer-title">Discuss the actual subscription model before launch.</h2>
     <p>Trolleys’ acceptable-use terms include subscriptions, automatic renewals and free trials that convert to paid services among activities requiring specific written approval. Confirm the arrangement for the account before introducing the offer. Recurring-payment functionality alone does not approve every commercial model.</p>
-    <p>Trolleys also requires clear customer disclosures and evidence of the agreed recurring arrangement. Confirm the legal and card-network requirements that apply to your offer.</p>
+    <p>Trolleys supports recurring payments through Cybersource when enabled for the account. The merchant still owns the trial offer and the handoff from cancellation to billing. Keep the customer disclosures and evidence of agreement with that process, and confirm the legal and card network requirements that apply.</p>
     <p>For the review, present the real enrollment and exit journey together. A trial may be the easiest way for a customer to discover a product. Clear terms and a functioning cancellation process are what allow that discovery to remain a voluntary purchase.</p>
     </section>
   </BlogArticlePage>;

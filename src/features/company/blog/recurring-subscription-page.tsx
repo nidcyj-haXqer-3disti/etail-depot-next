@@ -4,9 +4,11 @@ import { recurringSubscriptionArticle } from "./recurring-subscription-content";
 
 export function RecurringSubscriptionPage() {
   return <BlogArticlePage article={recurringSubscriptionArticle}>
-    <p>A customer can receive a subscription credit for time they have not paid for. Stripe documents this possibility when a customer changes plans while the current invoice is unpaid: its proration calculation assumes the earlier invoice will eventually be paid.</p>
-    <p>The calculation can follow the billing rules while the money tells a different story. That is why a subscription business needs more than a schedule that repeats a charge. It needs to know what was promised, what is now owed and what has actually been collected.</p>
+    <p>A customer moves to a cheaper plan halfway through the month. The earlier invoice is still unpaid. Should the next bill include a credit for unused time, collect the old balance, or both? A schedule that charges the same card every month cannot answer that question on its own.</p>
+    <p>The answer depends on the agreement, the service already provided and the payment history. If those records disagree, a perfectly executed card charge can still collect the wrong amount.</p>
     <p>Recurring payments handle repeated collection under an agreed arrangement. Subscription billing determines the charges for continuing access or service as the plan, usage or billing period changes. The two often work together, but they do different jobs.</p>
+
+    <p>Trolleys supports recurring payments through Cybersource when enabled for your account. Cybersource Recurring Billing can define a payment amount and schedule. Your business still needs to decide how plan changes, usage and credits affect what a customer owes, then choose billing software that carries out those rules. For an existing Trolleys account, ask <Link href="/company/contact#account-support" prefetch={false}>account support</Link> to confirm the recurring setup for the intended store and its gateway account, including applicable fees, before moving subscriptions.</p>
 
     <section id="a-subscription-does-not-require-autopay" aria-labelledby="a-subscription-does-not-require-autopay-title">
       <h2 id="a-subscription-does-not-require-autopay-title">A subscription does not have to mean autopay</h2>
@@ -20,7 +22,7 @@ export function RecurringSubscriptionPage() {
       <h2 id="a-plan-change-needs-a-payment-history-title">A plan change needs a payment history</h2>
       <p>A proportional adjustment for a plan change is commonly called proration. Agree when the change takes effect and how unused time will be treated. The customer should be able to see which service period each charge or credit covers.</p>
       <p>Stripe allows a preview of these adjustments. Its documentation also distinguishes creating a credit from refunding money, and calculating an additional amount from collecting it immediately. Previewing the next bill helps you explain the change without promising that a refund or charge has already happened.</p>
-      <p>The unpaid-invoice case deserves particular attention. Before applying an adjustment, check whether the period being credited was paid for. Then resolve the old invoice and the changed plan together. Leaving both available for collection without checking their contents can make the customer pay for overlapping obligations.</p>
+      <p>Stripe documents why the unpaid invoice matters: its proration calculation assumes an earlier invoice will eventually be paid, so a plan change can create credit for time the customer has not paid for. Before applying an adjustment, check whether the period being credited was paid for. Then resolve the old invoice and the changed plan together. Leaving both available for collection without checking their contents can make the customer pay for overlapping obligations.</p>
       <p>This is also a useful way to evaluate billing software. Ask to see a plan change when everything is paid, then the same change with an outstanding invoice. The important result is whether your team can explain both balances afterward. A polished upgrade screen is only the beginning of that job.</p>
     </section>
 

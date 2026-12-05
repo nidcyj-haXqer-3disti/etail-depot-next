@@ -14,7 +14,6 @@ export const posReaderArticle: BlogArticle = {
     { label: "PCI SSC: Matching purchased devices to the approval listing", href: "https://www.pcisecuritystandards.org/wp-content/uploads/2018/11/Bulletin_on_purchasing_PCI_approved_devices_6_Nov_2018.pdf" },
     { label: "PCI SSC: Expired device approvals and payment brand requirements", href: "https://www.pcisecuritystandards.org/faqs/1302/" },
     { label: "Stripe: Ordering readers with the required applications and keys", href: "https://docs.stripe.com/terminal/fleet/order-and-return-readers" },
-    { label: "Stripe: POS software and card reader functions", href: "https://stripe.com/resources/more/pos-vs-card-readers" },
     { label: "Adyen: Taking payments on a standalone terminal", href: "https://docs.adyen.com/point-of-sale/standalone/standalone-use" },
     { label: "Stripe: Running POS apps on smart readers", href: "https://docs.stripe.com/terminal/features/apps-on-devices/overview" },
     { label: "Stripe: Reader compatibility and software updates", href: "https://docs.stripe.com/terminal/smart-readers" },

@@ -45,7 +45,7 @@ export function RecurringAchPage() {
       <p>A billing date passing is not proof of payment. Match each scheduled collection to a submitted transaction and its result. Keep the invoice open, or reopen it when appropriate, if the payment is missing, rejected or returned.</p>
       <p>A debit can pass initial validation and be returned later. Read the reason before deciding what to do: insufficient funds, incorrect bank details and revoked permission require different responses. Follow the provider’s rules for any permitted retry and document a new arrangement with the customer when needed.</p>
       <p>Keep payment status separate from merchant funding. Our <Link href="/company/blog/how-long-does-it-take-an-echeck-to-clear" prefetch={false}>eCheck clearing article</Link> explains why initial acceptance, completion and money in the bank are different events.</p>
-      <p>Trolleys, an Etail Depot service, supports recurring payments through Cybersource when enabled for the account. For recurring <Link href="/services/ach-payments" prefetch={false}>ACH payments</Link>, confirm the supported setup, authorizations, notices and account terms before scheduling the first collection.</p>
+      <p>Trolleys, an Etail Depot service, supports recurring payments through Cybersource when enabled for the account. For recurring <Link href="/services/ach-payments" prefetch={false}>ACH payments</Link>, confirm the supported setup, authorizations, notices and account terms before scheduling the first collection. Assign ongoing ownership too: your billing team maintains the agreed schedule, follows each result and makes sure a cancellation reaches future instructions.</p>
     </section>
   </BlogArticlePage>;
 }

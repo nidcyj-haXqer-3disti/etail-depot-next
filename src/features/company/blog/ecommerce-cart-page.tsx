@@ -52,7 +52,7 @@ export function EcommerceCartPage() {
       </ul>
       <p>For WooCommerce, the official update guidance recommends a current backup and testing changes on a staging copy before production. Include the theme, extensions and payment connection in those checks. Hosted platforms still require you to check your own settings and apps.</p>
       <p>Ask who repairs a broken promotion after an update and how staff can reproduce a customer’s problem without exposing payment details. Evaluate the complete commerce platform separately; cart behavior is one important part of that larger decision.</p>
-      <p>Once you have chosen the platform and <Link href="/developers/getting-started#portal-access" prefetch={false}>confirmed account access</Link>, our <Link href="/resources/shopify-gateway-integration" prefetch={false}>Shopify integration</Link> and <Link href="/resources/woocommerce-gateway-integration" prefetch={false}>WooCommerce integration</Link> guides explain the payment connection. They do not replace configuring your products, stock, delivery and promotions.</p>
+      <p>Once you have chosen the platform and <Link href="/developers/getting-started#portal-access" prefetch={false}>confirmed access to your approved Trolleys account</Link>, our <Link href="/resources/shopify-gateway-integration" prefetch={false}>Shopify integration</Link> and <Link href="/resources/woocommerce-gateway-integration" prefetch={false}>WooCommerce integration</Link> guides explain the payment connection. Repeat your basket tests after connecting it. The cart you choose must carry the agreed products, discounts and delivery total through to the recorded order and payment.</p>
     </section>
   </BlogArticlePage>;
 }

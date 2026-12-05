@@ -13,7 +13,7 @@ export const purchaseReturnTermsArticle: BlogArticle = {
   "sources": [
     {
       "label": "Michigan Attorney General: Packaging conditions and defective goods",
-      "href": "https://www.michigan.gov/consumerprotection/protect-yourself/consumer-alerts/shopping/avoiding-unhappy-returns"
+      "href": "https://www.michigan.gov/en/consumerprotection/Protect-Yourself/consumer-alerts/shopping/Avoiding-Unhappy-Returns"
     },
     {
       "label": "FTC: Return shipping responsibility and purchase records",

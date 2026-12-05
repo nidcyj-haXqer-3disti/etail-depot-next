@@ -11,8 +11,6 @@ export const paymentReminderArticle: BlogArticle = {
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [],
   sources: [
-    { label: "Stripe: What to include in an overdue invoice letter", href: "https://stripe.com/resources/more/how-to-strategically-write-and-use-an-outstanding-payment-letter" },
-    { label: "UK Small Business Commissioner: Following up on unpaid invoices", href: "https://www.smallbusinesscommissioner.gov.uk/help-and-guidance/all-advice/help-with-unpaid-invoices/" },
     { label: "Stripe: Invoice emails and reminder settings", href: "https://docs.stripe.com/invoicing/send-email" },
   ],
 };

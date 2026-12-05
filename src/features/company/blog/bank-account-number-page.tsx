@@ -12,7 +12,7 @@ const bankDetails = [
 
 export function BankAccountNumberPage() {
   return <BlogArticlePage article={bankAccountNumberArticle}>
-    <p>For a business, the practical task is to copy the right details, preserve them accurately and verify who supplied them. A payment form accepting an entry does not prove the money will reach the intended account.</p>
+    <p>An account number can be correct when the bank supplies it and wrong by the time your team uploads a payment file. Copying, spreadsheet formatting and changes to saved instructions all deserve attention. A payment form accepting an entry does not prove the money will reach the intended account.</p>
     <section id="locate" aria-labelledby="locate-title">
       <h2 id="locate-title">Get the number from your bank</h2>
       <p>Open your bank’s app or website directly and sign in. Look for the account details or receiving instructions for the account you intend to use. Nacha recommends getting account and routing numbers from your bank or credit union; a personal check can also show them.</p>

@@ -6,7 +6,7 @@ export function BillingPortalsPage() {
   return <BlogArticlePage article={billingPortalsArticle}>
     <p>A customer replaces an expired card, sees a confirmation and closes the tab. If the overdue invoice is still unpaid, have you helped them solve the problem they came to fix?</p>
     <p>The payment details may be correct now. The customer may still owe you money. Both can be true, and a message that says only saved leaves the customer to discover the difference in the next reminder.</p>
-    <p>This is where a customer billing portal earns its place. It gives buyers access to their own invoices, payment details and subscriptions. But moving those controls out of your support inbox does not, by itself, make billing easier. The customer needs to understand what an action changes and whether anything remains to be done.</p>
+    <p>This is where a customer billing portal earns its place. It gives buyers access to their own invoices, payment details and subscriptions. It is part of the billing experience you provide to customers, separate from the merchant portals your staff use to manage payment accounts. Moving those controls out of your support inbox helps only when the customer understands what an action changes and whether anything remains to be done.</p>
 
     <section id="saved-is-not-paid" aria-labelledby="saved-is-not-paid-title">
       <h2 id="saved-is-not-paid-title">Saved is not paid</h2>

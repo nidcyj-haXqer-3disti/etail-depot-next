@@ -13,7 +13,7 @@ export const pricingContent = {
     description: "Review Trolleys’ credit card processing fees, estimate the cost of domestic online payments and check additional charges, ACH pricing and platform terms.",
     heading: "Clear pricing for card processing.",
     intro: "Compare processing costs when you change providers or add stores. Already approved? Go straight to the checkout setup guidance.",
-    action: { label: "Start now", href: hostedServices.payments.registrationUrl },
+    action: { label: merchantAccountGuidance.entryLabel, href: hostedServices.payments.registrationUrl },
     secondaryAction: { label: "Discuss your processing costs", href: "/company/contact#payment-review" },
     note: merchantAccountGuidance.application,
     art: { title: "A complete view of payment costs", caption: "The card processing estimate is not a guaranteed bank deposit.", steps: [

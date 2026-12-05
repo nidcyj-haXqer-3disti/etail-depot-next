@@ -35,7 +35,7 @@ export function WooExistingOrderPaymentPage() {
       <h2 id="finish-original-order-title">Finish against the original order</h2>
       <p>Complete the supported test flow and verify the resulting payment reference, amount, currency and order state. Distinguish authorization from capture and check what the customer sees afterward. For Trolleys merchants, the <Link href="/resources/woocommerce-gateway-integration" prefetch={false}>WooCommerce guide</Link> explains the approved Visa Acceptance Solutions connection and the corresponding gateway records.</p>
       <p>If the return is interrupted, preserve the existing operation and establish its outcome before requesting payment again. Cybersource’s guidance treats uncertainty as a reason to investigate, rather than evidence that a new invoice should be collected.</p>
-      <p>The merchant can accept this part of the migration when the intended customer can finish the existing purchase and staff can trace its result. The success of a new order is welcome evidence about another route.</p>
+      <p>The earlier invoice is part of the migration until its customer can finish the same purchase and staff can trace the result. Keep outstanding orders in the handover, so an email sent before the change does not become a sale nobody can finish afterward.</p>
     </section>
   </BlogArticlePage>;
 }

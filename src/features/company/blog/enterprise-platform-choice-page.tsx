@@ -4,8 +4,8 @@ import { enterprisePlatformChoiceArticle } from "./enterprise-platform-choice-co
 
 export function EnterprisePlatformChoicePage() {
   return <BlogArticlePage article={enterprisePlatformChoiceArticle}>
-    <p>A software business puts PayPal Enterprise Payments and a payment facilitator partnership on the same shortlist. The labels sound like competing answers to the same question.</p>
-    <p>They describe different dimensions of the decision. One names a provider’s product offering. The other describes a relationship through which merchants receive payment services. A platform has to define the intended relationship before it can compare the products that might support it.</p>
+    <p>A software company may need to collect its own invoices, help merchants accept customer payments, or do both. An enterprise payment product on its shortlist does not settle which role the company will be approved to perform.</p>
+    <p>PayPal Enterprise Payments names a provider’s product offering. A payment facilitator partnership describes a relationship through which merchants receive payment services. A platform has to define the intended relationship before it can compare the products that might support it.</p>
 
     <section id="start-with-the-seller" aria-labelledby="start-with-the-seller-title">
       <h2 id="start-with-the-seller-title">Start with the seller, then the service</h2>

@@ -17,6 +17,7 @@ export const additionalDbaSource = {
   "id": "additional-dba",
   "title": "Another DBA, website or legal company",
   "sourceFiles": [
+    "src/shared/site/product-facts.ts",
     "src/features/resources/merchant-account-setup/content.ts",
     "src/features/resources/merchant-account-setup/application-guide-steps.tsx",
     "src/features/resources/merchant-account-setup/merchant-account-guide.tsx",
@@ -28,6 +29,8 @@ export const additionalDbaSource = {
     "/company/blog/add-storefront-domain-payment-account"
   ],
   "reviewWith": [
+    { "file": "src/features/use-cases/online-businesses/page-content.tsx", "guides": ["/use-cases/online-businesses#plan-your-store"] },
+    { "file": "src/features/company/blog/brand-account-records-page.tsx", "guides": ["/company/blog/payment-provider-separate-brands"] },
     {
       "file": "src/features/developers/getting-started/content.ts",
       "guides": [

@@ -45,7 +45,7 @@ export function AchDebitPage() {
       <h2 id="timing-costs-title">Confirm timing and costs with the provider</h2>
       <p>ACH supports regular and Same Day processing. Ask separately about the submission cutoff, expected settlement date and when your provider makes collected funds available. Same Day ACH does not automatically promise a same-day merchant bank deposit.</p>
       <p>Banking days, eligibility and account conditions matter. A submitted debit can still be returned, including for insufficient funds or account problems. Use the recorded payment status when deciding whether to update an invoice or release an order.</p>
-      <p>For merchants using Trolleys, an Etail Depot service, <Link href="/services/ach-payments" prefetch={false}>ACH payments</Link> depend on account availability, fees, limits and payout terms. Confirm the charge for a collection, the treatment of returned payments and any separately priced services before relying on a cost estimate. Card pricing does not establish the price of ACH.</p>
+      <p>Trolleys, an Etail Depot service, supports <Link href="/services/ach-payments" prefetch={false}>ACH payments</Link> for invoices and orders, subject to account availability and terms. Confirm the fees, limits and payout arrangement for the collections you intend to make, including the treatment of returned payments and any separately priced services. Card pricing does not establish the price of ACH.</p>
     </section>
     <section id="before-use" aria-labelledby="before-use-title">
       <h2 id="before-use-title">Submit the debit and follow the result</h2>

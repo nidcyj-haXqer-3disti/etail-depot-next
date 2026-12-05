@@ -25,7 +25,7 @@ export function CommercialPage({ path, page, hero, artwork, offer, source }: { p
   return <Shell><CommercialStructuredData path={path} page={page} /><div className={`brand-page commercial-page enterprise-support${attention}${refined ? ` service-craft cw-commercial${page.art.layout || path === "/pricing" ? " service-craft-wide" : ""}` : ` company-context cw-company company-context-${contextKind ?? "contact"}`}`}>
     {hero ?? <section className="commercial-hero"><div className="container">
       <div className="commercial-hero-copy"><div>{page.label !== page.heading.replace(/\.$/, "") && <p className="eyebrow">{page.label}</p>}<h1>{page.heading}</h1></div><div><p className="commercial-lead">{page.intro}</p>
-        <div className="commercial-action">{page.action.href === hostedServices.payments.registrationUrl ? <PaymentPortalLink intent="register" className="cta">{page.action.label}</PaymentPortalLink> : <CommercialLink className="cta" href={page.action.href}>{page.action.label}<Icon name="arrow" /></CommercialLink>}{page.secondaryAction && <CommercialLink className="text-link" href={page.secondaryAction.href}>{page.secondaryAction.label}</CommercialLink>}</div>
+        <div className="commercial-action">{page.action.href === hostedServices.payments.registrationUrl ? <PaymentPortalLink className="cta" /> : <CommercialLink className="cta" href={page.action.href}>{page.action.label}<Icon name="arrow" /></CommercialLink>}{page.secondaryAction && <CommercialLink className="text-link" href={page.secondaryAction.href}>{page.secondaryAction.label}</CommercialLink>}</div>
         {page.note && <p className="commercial-note">{page.note}</p>}
       </div></div>
       {artwork}

@@ -52,10 +52,10 @@ export function PayfacIsoPage() {
     <section id="what-trolleys-offers" aria-labelledby="what-trolleys-offers-title">
       <h2 id="what-trolleys-offers-title">What that means when you consider Trolleys</h2>
       <p>Trolleys, an Etail Depot service, provides <Link href="/services/payment-facilitator" prefetch={false}>merchant services through a payment facilitator model</Link>. Our role includes merchant onboarding, payment acceptance and account support through our acquiring relationships. Your business is reviewed before payment acceptance is enabled, and the applicable agreement sets the permitted activity, fees and account conditions.</p>
-      <p>For a Trolleys merchant, that conversation starts with the business itself. What do you sell? How do buyers order? When do you deliver? What is difficult about your current setup? Those answers help us discuss the account, checkout and operational support you need.</p>
-      <p>We would rather discuss those details than ask you to choose Trolleys because a PayFac sounds more modern than an ISO. A good merchant service should be able to explain its value in the work it helps your company do.</p>
+      <p>The second storefront example has a defined path. An existing Trolleys merchant adding another DBA under the same LLC or corporation can use <Link href="/resources/merchant-account-setup#additional-mid" prefetch={false}>+ Location to request an additional MID</Link>. Keep the legal company name and provide the new DBA and website. The request needs its own approval; the web team then connects that store using its assigned gateway details.</p>
+      <p>That is the level of detail to ask of either proposal. Your staff need to know how the next store will be reviewed, connected and supported. The provider’s category alone cannot answer those operating questions.</p>
       <p>If you are considering a change, our <Link href="/use-cases/switch-merchant-services" prefetch={false}>switching merchant services page</Link> explains the review and transition considerations. Bring your current statement, website and any provider notices to the discussion. New account approval and setup come before moving live payments.</p>
-      <p><Link href="/company/contact" prefetch={false}>Talk with our team about your merchant service needs</Link>. Choose the arrangement you can understand and operate confidently, with the responsibilities and terms clear before your customers depend on it.</p>
+      <p>Choose the arrangement your team can explain using its own sales, its next business change and the support it will need. Keep those answers with the written offer so the service you activate matches the one you compared.</p>
     </section>
   </BlogArticlePage>;
 }

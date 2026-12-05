@@ -99,7 +99,7 @@ test("existing guidance stays distinct from unavailable Etail APIs",async({page}
  for(const slug of ["getting-started","api-reference","webhooks","testing","developer-tools"]){
   await page.goto('/developers/'+slug);
   if(slug==="getting-started"){
-   await expect(page.locator('#checkout')).toContainText('Connect Cybersource Unified Checkout');
+   await expect(page.locator('#checkout')).toContainText('authenticated Cybersource checkout session');
    await expect(page.locator('#checkout')).toContainText('No API integration with the portal is required for this setup.');
   }else if(slug==="api-reference")await expect(page.locator('#api-credentials')).toContainText('It is not an Etail API.');
   else if(slug==="webhooks")await expect(page.locator('#event-domains')).toContainText('It is not an Etail webhook service.');
@@ -380,8 +380,9 @@ test("documentation distinguishes approval, payment results and bank receipt",as
  await expect(page.locator('#application-review')).toContainText('Creating a login is not approval to accept payments.');
  await expect(page.locator('#account-readiness')).toContainText('Wait for account approval and confirmation that your payment setup is ready.');
  await page.goto('/developers/getting-started');
- await expect(page.locator('#checkout')).toContainText('a secure server to create checkout sessions and verify payment results');
- await expect(page.locator('#complete-payment')).toContainText('Account approval does not turn on website checkout.');
+ await expect(page.locator('#checkout')).toContainText('your server verifies the result before the order is fulfilled');
+ await expect(page.locator('main')).toContainText('Account approval alone does not activate website checkout.');
+ await expect(page.locator('#complete-payment')).toContainText('Agree the tests and launch checks before moving new payments.');
  await expect(page.locator('#complete-payment')).toContainText('A browser redirect alone does not prove payment.');
  await expect(page.locator('#complete-payment')).toContainText('check the original attempt in Cybersource before trying another charge');
  await page.goto('/developers/api-reference');
@@ -427,7 +428,9 @@ test("merchant guidance retains recovery and reconciliation without fabricated r
 
 test("account setup and payment guidance retain native disclosures and distinct provider roles", async ({page}) => {
  await page.goto('/developers/getting-started');
- await expect(page.locator('#portal-access')).toContainText('One login for your assigned MIDs.');
+ await expect(page.locator('#portal-access')).toContainText('Your authorized login can cover more than one assigned MID.');
+ await expect(page.locator('#portal-access')).toContainText('Each staff member’s access depends on their permissions.');
+ await expect(page.locator('#portal-access')).toContainText('Select the intended MID before reviewing its records.');
  await expect(page.locator('#portal-access')).toContainText('Organization ID, User ID');
  const wallet=page.locator('#payment-methods details');
  await wallet.locator('summary').focus();await page.keyboard.press('Enter');
@@ -460,7 +463,7 @@ test("blank registration email help leads to the illustrated recovery steps", as
  await expect(recovery.getByRole('img')).toHaveAttribute('src',/^\/_next\/static\/media\/blank-registration\.[^/]+\.jpg$/);
  await expect.poll(() => recovery.getByRole('img').evaluate(image => image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0)).toBe(true);
  await expect(page.locator('main form,main input,main iframe')).toHaveCount(0);
- await expect(page.getByRole('main').getByRole('link', {name:'Start now',exact:true})).toHaveAttribute('href','https://merchantapp.io/etaildepot/UserAccount/Login');
+ await expect(page.locator('#create-account').getByRole('link', {name:'Sign in to Trolleys',exact:true})).toHaveAttribute('href','https://merchantapp.io/etaildepot/UserAccount/Login');
 });
 
 test("account screenshot instructions work without JavaScript at desktop and phone widths", async ({ browser }, testInfo) => {
@@ -480,7 +483,7 @@ test("account screenshot instructions work without JavaScript at desktop and pho
    expect(await image.getAttribute('alt')).toBeTruthy();
   }
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
-  const entry=guide.getByRole('link',{name:'Start now',exact:true});
+  const entry=guide.getByRole('link',{name:'Sign in to Trolleys',exact:true});
   await expect(entry).toHaveAttribute('referrerpolicy','no-referrer');
   await expect(entry).toHaveAttribute('rel',/noreferrer/);
   await page.goto('http://127.0.0.1:3100/resources/merchant-account-setup#create-account');
@@ -505,7 +508,7 @@ test("Help separates returning account access from new registration", async ({ p
   await expect(page).toHaveURL(new RegExp('/resources/merchant-account-setup#'+fragment+'$'));
   const section=page.locator('#'+fragment);
   await expect(section.getByRole('heading',{level:2})).toBeInViewport();
-  const action=section.getByRole('link',{name:fragment==='sign-in'?'Sign in to Trolleys':'Start now',exact:true});
+  const action=section.getByRole('link',{name:'Sign in to Trolleys',exact:true});
   await expect(action).toHaveAttribute('href','https://merchantapp.io/etaildepot/UserAccount/Login');
   await expect(action).toHaveAttribute('referrerpolicy','no-referrer');
   await expect(action).toHaveAttribute('rel',/noreferrer/);
@@ -523,7 +526,7 @@ test("Guides shows references while Resources leads to email first account setup
  await expect(page).toHaveURL(/\/resources\/merchant-account-setup$/);
  await expect(page.locator('#create-account')).toContainText('Enter your email in the Email field, then choose Register');
  await expect(page.locator('#create-account')).toContainText('If Welcome says your email is already registered, choose Sign In.');
- const start=page.locator('#create-account').getByRole('link',{name:'Start now',exact:true});
+ const start=page.locator('#create-account').getByRole('link',{name:'Sign in to Trolleys',exact:true});
  await expect(start).toHaveAttribute('href','https://merchantapp.io/etaildepot/UserAccount/Login');
  await expect(start).toHaveAttribute('referrerpolicy','no-referrer');
  await page.getByRole('link',{name:'Return to Welcome to correct it.',exact:true}).click();

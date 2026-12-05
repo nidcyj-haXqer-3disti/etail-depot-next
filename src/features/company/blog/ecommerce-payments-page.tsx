@@ -36,13 +36,13 @@ export function EcommercePaymentsPage() {
         <li><strong>Follow the reporting.</strong> Match the processed payment to the merchant records and, when included in a payout, review the payout detail.</li>
       </ol>
       <p>A payout can combine several sales with refunds, fees or other adjustments. A deposit below an order’s total does not by itself mean the customer underpaid. Identify the transactions and deductions in the relevant report before explaining the difference.</p>
-      <p>For merchants using Trolleys, an Etail Depot service, <Link href="/services/reconciliation" prefetch={false}>payment reconciliation</Link> compares merchant account reports with gateway reports. Matching a payout to its bank receipt is a separate check. Use the corresponding business, currency and reporting period in each comparison.</p>
+      <p>For merchants using Trolleys, an Etail Depot service, <Link href="/services/reconciliation" prefetch={false}>payment reconciliation</Link> starts with the intended MID in Back Office and the corresponding store’s Cybersource account. Match the gateway payment reference to the merchant activity using the same currency and reporting period. Follow the funding record next; matching the payout to its bank receipt is a separate check. Access remains limited to your assigned accounts and permissions.</p>
       <p>If the customer later cancels or returns an item, retain the connection to the original order and payment. Ask which operation applies to its current status. Releasing an authorization, canceling a capture and refunding a completed payment are not interchangeable actions.</p>
     </section>
     <section id="uncertain-results" aria-labelledby="uncertain-results-title">
       <h2 id="uncertain-results-title">Check an uncertain result before collecting again</h2>
       <p>A browser timeout does not prove that a payment failed. The request may have reached the provider even though the customer never received the confirmation. Find the original attempt and its verified result before requesting another payment.</p>
-      <p>Stripe’s Payment Intents documentation illustrates one provider’s approach: reuse the payment record when an interrupted checkout resumes, and use server notifications to follow outcomes. Other providers have their own recovery mechanisms. Ask your integration team how your store resolves the original attempt.</p>
+      <p>For Trolleys checkout, preserve the original order attempt and trace it in the correct store’s Cybersource account. Your web team should recover the verified result and apply it to that same attempt. Search and reports can lag, so a missing row is not proof of failure. The <Link href="/developers/api-reference#uncertain-result" prefetch={false}>checkout recovery guide</Link> explains this handoff.</p>
       <ul>
         <li><strong>Confirmed failure.</strong> Keep the order unpaid and explain the next permitted action, such as choosing another payment method.</li>
         <li><strong>Pending or unknown.</strong> Keep the order identifiable, investigate the existing attempt and avoid a fresh collection while its outcome is unresolved.</li>
@@ -52,9 +52,9 @@ export function EcommercePaymentsPage() {
     </section>
     <section id="choose-fit" aria-labelledby="choose-fit-title">
       <h2 id="choose-fit-title">Evaluate the whole operating flow</h2>
-      <p>Ask a prospective provider to demonstrate an approved payment, a decline, an interrupted checkout, a cancellation and a refund using your store’s integration. Include the person who answers customer questions and the person who reconciles payment reports.</p>
+      <p>For an approved Trolleys account, the implementation team confirms the store’s merchant and gateway details, access and payment features. Your web team or store administrator connects checkout. Agree the tests and launch checks together, including who answers customer questions and who reconciles the reports.</p>
       <p>Start in the sandbox and agree any live validation separately. On desktop and mobile, check whether a returning customer can understand the order’s status, whether staff can find the original payment, and whether repeated messages or clicks can duplicate a charge or fulfillment action. Our <Link href="/developers/testing" prefetch={false}>checkout testing guide</Link> covers those checks.</p>
-      <p>Before choosing the service, review supported methods, total charges, capture settings, payout arrangements and who handles exceptions. Ask for the reports your team will actually receive, including their references and status definitions.</p>
+      <p>Work through an approved payment, a decline, an interrupted checkout, a cancellation and a refund. Review the reports your team will actually use, including their references and status definitions. If you are switching providers, make these part of the comparison alongside supported methods, charges, capture settings and payout arrangements.</p>
       <p>Payment success, delivery success and profitability are different outcomes. Track each one, and make sure the people responsible can connect them without reconstructing the sale from emails.</p>
     </section>
   </BlogArticlePage>;

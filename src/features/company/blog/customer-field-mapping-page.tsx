@@ -35,7 +35,7 @@ export function CustomerFieldMappingPage() {
       <h2 id="accept-realistic-details-title">Approve the connection with realistic details</h2>
       <p>A launch test should include the kinds of names and addresses the business intends to serve, using appropriate test data rather than customer records. Include a long address, a unit, a leading postal zero and a country change. Follow each value through the supported test flow and inspect the actual request mapping and resulting records.</p>
       <p>For a Trolleys merchant, bring a reproducible field problem to the web team and <Link href="/developers/developer-tools#support-handoff" prefetch={false}>integration support</Link> with the affected operation, field and safe error details. Keep personal addresses and payment credentials out of ordinary troubleshooting messages. If a payment may already exist, establish its result before inviting another attempt.</p>
-      <p>The acceptance question is whether the connection can carry a real customer’s answer accurately within its documented constraints. The customer should be correcting their own mistake, not compensating for yours.</p>
+      <p>For the customer with the long building name, the repair is complete when the supported mapping preserves the address’s meaning and any required correction is clear. Repeatedly entering the same valid address should no longer be the store’s answer to a translation error.</p>
     </section>
   </BlogArticlePage>;
 }

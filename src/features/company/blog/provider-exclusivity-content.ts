@@ -3,7 +3,7 @@ import type { BlogArticle } from "./content";
 export const providerExclusivityArticle: BlogArticle = {
   "path": "/company/blog/payment-provider-exclusivity-clause",
   "title": "Before adding a second processor, read what you promised the first",
-  "description": "Technical compatibility is only one permission. The existing commercial agreement may also matter when payment volume moves.",
+  "description": "A working integration answers the technical question. The existing commercial agreement may also matter when payment volume moves.",
   "summary": "Review processor exclusivity, volume commitments and account approval before adding another provider. A working integration does not settle the contractual question.",
   "searchTitle": "Exclusivity clauses and a second payment processor",
   "relatedPaths": [

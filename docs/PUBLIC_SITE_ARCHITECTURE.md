@@ -32,7 +32,7 @@ The earlier discovery review added search eligibility for twenty individually re
 
 A private instruction-only Trolleys Checkout Setup skill is stored under ignored `.local/ai-discovery-20261124/skills/`. It uses current public guides for postapproval setup planning. It is not an account connector, payment runtime, backend or published plugin, and is excluded from GitHub and website packages.
 
-The website explains Etail's services and directs visitors to approved vendor services. The account-system boundary is the Sign in or Start now link. The vendor portal handles the subsequent account workflow. There is no Etail financial backend in this repository.
+The website explains Etail's services and directs visitors to approved vendor services. The account-system boundary is the Sign in to Trolleys link. The vendor portal handles the subsequent account workflow. There is no Etail financial backend in this repository.
 
 The first Blog expansion batch added 25 articles about processing costs and quote comparisons. Their source stays in `src/features/company/blog/`, with individual `/company/blog/` routes and the existing article presentation. `cost-comparison-articles.ts` groups their metadata internally; it does not add a public category. The batch originally remained local and noindex pending separate publication and search decisions. Current eligibility is owned by the explicit route allowlist described above.
 

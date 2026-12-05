@@ -27,7 +27,7 @@ export function CardNetworksPage() {
         <li><strong>After the payment:</strong> Confirm that your team can find the transaction, follow its status and handle a supported refund.</li>
       </ul>
       <p>A successful domestic test does not establish that every international card will work. It verifies the particular case tested. Keep the displayed payment options consistent with what the account and checkout actually support.</p>
-      <p>Trolleys’ <Link href="/services/payment-methods" prefetch={false}>payment methods page</Link> lists cards through the configured checkout, with availability dependent on account setup. It is the starting point for a setup discussion, not a promise that every brand and transaction type is automatically enabled.</p>
+      <p>Trolleys supports Visa, Mastercard, American Express and Discover through its configured checkout. The <Link href="/services/payment-methods" prefetch={false}>payment methods page</Link> explains the account conditions. For an approved store, confirm its enabled brands and use its assigned gateway account for the checkout checks; another store’s setup does not establish this one’s coverage.</p>
     </section>
     <section id="cost" aria-labelledby="cost-title">
       <h2 id="cost-title">Read fees at the right level</h2>

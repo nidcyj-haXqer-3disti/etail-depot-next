@@ -11,7 +11,7 @@ export function ShopifyGatewayFitPage() {
       <h2 id="name-the-connection-title">Start with the connection the store would actually use</h2>
       <p>For Trolleys, an Etail Depot service, the documented Shopify connection uses Cybersource. The merchant service name, the Shopify payment app and the gateway account have distinct roles. Searching for the commercial service name alone can leave a merchant looking for the wrong entry.</p>
       <p>Our <Link href="/resources/shopify-gateway-integration#before-you-start" prefetch={false}>Shopify connection guide</Link> starts after Trolleys confirms that the store’s Cybersource account is ready for live payments with Shopify. Merchant approval alone does not confirm that readiness. Cybersource CAS is the separate testing app; test credentials cannot be substituted into the live app.</p>
-      <p>The store owner should know which Shopify store is being connected and which approved gateway account will receive its payment activity. A login that opens successfully can still belong to the wrong store or environment. An unfamiliar account mapping is a reason to resolve the account identity with support before completing the connection.</p>
+      <p>The store owner can use the welcome details to match the Shopify store and DBA with its processing MID, Cybersource Organization ID and User ID. For separately approved stores, keep each pairing distinct when connecting its account. A login that opens successfully can still belong to the wrong store or environment. Resolve a missing or unfamiliar pairing with the implementation team before completing the connection.</p>
     </section>
 
     <section id="missing-provider" aria-labelledby="missing-provider-title">

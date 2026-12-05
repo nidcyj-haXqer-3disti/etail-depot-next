@@ -1,3 +1,4 @@
+import { merchantServiceFacts } from "../../../shared/site/product-facts.ts";
 import type { DocArticle } from "@/shared/ui/reading-guide/types";
 
 export const apiReferenceArticle: DocArticle = {
@@ -5,7 +6,7 @@ export const apiReferenceArticle: DocArticle = {
   prerequisites: [],
   sections: [
     { id: "api-credentials", title: "1. Plan the four parts", outcome: "Your team has the correct sandbox account, an HTTPS checkout and protected server storage for orders, attempts and credentials." },
-    { id: "create-session", title: "2. Create a checkout session", paragraphs: ["Your server calculates the order total and creates a session using the matching Cybersource account and environment. Never accept a price or merchant account chosen by the browser without validating it."], outcome: "A verified session belongs to one saved order attempt, with the correct amount, account and checkout origin." },
+    { id: "create-session", title: "2. Create a checkout session", paragraphs: [merchantServiceFacts.unifiedCheckout.statement, "Calculate the order total on your server and use the matching account and environment. The sessions endpoint accepts authenticated server requests; it is not a sign-in page or a payment link to share with customers."], outcome: "A verified session belongs to one saved order attempt, with the correct amount, account and checkout origin." },
     { id: "display-checkout", title: "3. Display the hosted checkout", paragraphs: ["Your page provides the space for checkout. Cybersource provides the payment fields. Keep card data out of your own form fields, analytics and logs."], outcome: "The form renders on the intended website, and success, cancellation and connection errors have a defined next action." },
     { id: "payment-status", title: "4. Verify the payment", aliases: ["find-payment", "read-status"], paragraphs: ["Send the checkout result to your server. A browser message, redirect or decoded token is not sufficient evidence to fulfill an order."], outcome: "The server can establish the payment state, match it to the order and apply it without repeating fulfillment." },
     {
@@ -21,7 +22,7 @@ export const apiReferenceArticle: DocArticle = {
       link: { label: "Set up payment notifications", href: "/developers/webhooks" },
     },
     { id: "refunds-and-disputes", title: "6. Manage the payment", aliases: ["choose-action"], paragraphs: ["Use the original operation ID and check its current state before taking another action. Permissions, payment method and processor rules determine which actions are available."], outcome: "Each follow-up action uses the correct operation ID and retains its own confirmed or unresolved result." },
-    { id: "payouts", title: "7. Match the account records", aliases: ["financial-impact", "funding-status", "payout-help", "funding-instructions", "support-reference"], paragraphs: ["Cybersource records the gateway operations. The Back Office Operations Portal provides merchant activity, funding and dispute records for your assigned MIDs. Match the correct store, reporting period and references."], outcome: "Your operations team can trace an order across gateway and merchant records, with funding checked separately." },
+    { id: "payouts", title: "7. Match the account records", aliases: ["financial-impact", "funding-status", "payout-help", "funding-instructions", "support-reference"], paragraphs: [merchantServiceFacts.paymentRecords.statement, "Match the store, reporting period and references. Reports may update at different times."], outcome: "Your operations team can trace an order across gateway and merchant records, with funding checked separately." },
   ],
 };
 

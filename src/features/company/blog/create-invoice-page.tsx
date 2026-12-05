@@ -4,9 +4,8 @@ import { createInvoiceArticle } from "./create-invoice-content";
 
 export function CreateInvoicePage() {
   return <BlogArticlePage article={createInvoiceArticle}>
-    <p>In a case reported by the UK Small Business Commissioner, a small business was waiting for payment of more than £5,000. The customer said the invoice did not make clear what the services were. After the details were confirmed and the invoice was reissued with a fuller description, the business received full payment.</p>
-    <p>The published account does not name the businesses or give a collection timeline. It does identify what changed: the customer received enough information to understand the charge. Another copy of the same vague bill would have left that question unanswered.</p>
-    <p>That does not make every late payment the supplier’s fault. It does give a business something useful to examine before sending an invoice: how much knowledge does this document assume its reader already has?</p>
+    <p>Consider a maintenance business billing for visits to three of a customer’s stores. Its invoice has one line: maintenance services. The total matches the agreed price, but someone in accounts payable still has to work out which stores were visited and which work the charge covers.</p>
+    <p>In that situation, sending another copy gives the reader the same unresolved question. Identifying the locations, service dates and work performed gives them something to compare with the order and service records. The amount can stay the same while the bill becomes much easier to check.</p>
     <p>The person preparing the bill remembers the work. The person approving it may have only the document. Creating an invoice means carrying enough of the agreement into that document for someone else to check it.</p>
 
     <section id="describe-the-charge" aria-labelledby="describe-the-charge-title">

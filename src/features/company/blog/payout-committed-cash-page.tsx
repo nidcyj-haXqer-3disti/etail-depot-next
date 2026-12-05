@@ -4,7 +4,7 @@ import { payoutCommittedCashArticle } from "./payout-committed-cash-content";
 
 export function PayoutCommittedCashPage() {
   return <BlogArticlePage article={payoutCommittedCashArticle}>
-    <p>A deposit clears, and a purchase that looked difficult yesterday suddenly feels affordable. Before committing the money, it is worth asking what traveled inside that deposit. The customer may have paid for more than the product.</p>
+    <p>A deposit clears, and a stock purchase that looked difficult yesterday suddenly feels affordable. Before placing the order, finance needs to know which obligations the deposit also has to cover. The customer may have paid for more than the product.</p>
     <p>Employee tips, collected sales tax and shipping charges can all contribute to the amount processed. They do not have the same legal treatment or commercial purpose. Treating the whole deposit as free spending money can leave the business short when its next obligation falls due.</p>
 
     <section id="money-owed" aria-labelledby="money-owed-title">

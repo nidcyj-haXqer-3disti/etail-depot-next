@@ -34,8 +34,8 @@ export function MicroformDeploymentAcceptancePage() {
     <section id="finish-the-deployed-purchase" aria-labelledby="finish-the-deployed-purchase-title">
       <h2 id="finish-the-deployed-purchase-title">Acceptance ends with the deployed purchase</h2>
       <p>Once the fields load, follow a supported test purchase through token collection, the chosen payment processing flow and the verified order result. A rendered form does not establish that the payment completed. Include an interrupted attempt so staff can locate its outcome without asking the customer to pay twice.</p>
-      <p>Use the agreed <Link href="/company/blog/payment-gateway-testing" prefetch={false}>payment testing and launch process</Link> for the account. Keep the accepted origin, product version, environment and maintenance owner with the handoff. Etail’s maintained Developers instructions cover Unified Checkout; a proposed Microform connection needs its own confirmed account support and implementation scope.</p>
-      <p>The useful delivery is a store the business can operate at its real address, with enough evidence to explain why the same connection will remain maintainable after the developer closes the local demo.</p>
+      <p>Use the agreed <Link href="/company/blog/payment-gateway-testing" prefetch={false}>payment testing and launch process</Link> for the account. Keep the accepted origin, product version, environment and maintenance owner with the handoff. Etail’s checkout integration guide covers Unified Checkout; a proposed Microform connection needs its own confirmed account support and implementation scope.</p>
+      <p>When the business next moves checkout, those records make the payment requirements visible before the page goes live.</p>
     </section>
   </BlogArticlePage>;
 }

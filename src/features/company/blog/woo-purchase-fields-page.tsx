@@ -5,7 +5,7 @@ import { wooPurchaseFieldsArticle } from "./woo-purchase-fields-content";
 export function WooPurchaseFieldsPage() {
   return <BlogArticlePage article={wooPurchaseFieldsArticle}>
     <p>Imagine a store that needs a delivery appointment reference for a particular service. After a checkout redesign, the familiar box is still visible and a test payment succeeds. But the dispatch export has an empty reference, so staff must contact the buyer before arranging the delivery they already sold.</p>
-    <p>The field passed a visual review. The purchase did not carry its required information into the business. Moving WooCommerce checkout fields deserves an acceptance decision about the answer: who supplies it, what purchase it describes and where it must remain available.</p>
+    <p>Before approving the redesigned checkout, the merchant needs to follow that reference beyond the form. Who supplies it, which delivery does it describe and can dispatch find it without asking the buyer again? Those answers determine whether the field has survived the move.</p>
 
     <section id="what-the-answer-belongs-to" aria-labelledby="what-the-answer-belongs-to-title">
       <h2 id="what-the-answer-belongs-to-title">Decide what the answer belongs to</h2>

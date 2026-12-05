@@ -33,10 +33,6 @@ export const seasonalCapacityArticle: BlogArticle = {
     {
       "label": "Trolleys: Activities requiring written approval",
       "href": "/company/legal/acceptable-use#review"
-    },
-    {
-      "label": "PayPal: Requests for business information",
-      "href": "https://www.paypal.com/us/cshelp/article/why-is-paypal-requesting-information-about-my-business-help545"
     }
   ]
 };

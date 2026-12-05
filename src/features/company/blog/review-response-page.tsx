@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BlogArticlePage } from "./article-page";
 import { reviewResponseArticle } from "./review-response-content";
 
@@ -18,7 +19,7 @@ export function ReviewResponsePage() {
       <h2 id="one-current-response-title">Several people can help. Someone must reconcile their answers.</h2>
     <p>The owner knows the commercial plan. Finance has the statements. Operations knows the delivery backlog. Assign one person to assemble the response and resolve conflicts before it is sent, without giving that person authority they do not hold.</p>
     <p>A forecast prepared last month and a new launch plan may both be genuine. If they disagree, explain the change. Do not make the reviewer discover it by comparing attachments. Record who supplies each outstanding answer and when it can realistically be ready. If the stated deadline cannot be met, raise that before it passes; do not assume an extension.</p>
-    <p>Trolleys requires accurate, current information and responses by the reasonable deadline stated in the request. Use the designated secure account service for sensitive records. A short status list can identify the request and owner without circulating passports, full bank details or private statements to everyone involved.</p>
+    <p>Trolleys requires accurate, current information and responses by the reasonable deadline stated in the request. For an application under review, follow the instructions attached to an Action needed request in Merchant Dashboard; our <Link href="/resources/merchant-account-setup#application-submitted" prefetch={false}>application status guide</Link> explains where to look. For a review of an approved account, follow the request’s designated channel or contact <Link href="/company/contact#account-support" prefetch={false}>account support</Link>. If a request has no instructions, ask Trolleys for the next step. Keep sensitive records in the designated secure process. The team’s status list needs the request and owner, not copies of passports or bank statements.</p>
     <p>When the business has answered, distinguish delivery of the response from resolution of the request. Ask whether the stated fact and evidence satisfy the requirement or leave something outstanding. An internal task can be complete because finance uploaded its file while the underlying question remains open; the person coordinating the response needs to track both.</p>
     <p>The best response may be shorter than the first one. A clear explanation of the two delivery schedules, tied to the relevant records, does more work than another unlabeled warehouse attachment. The merchant has answered the question instead of merely proving that files were sent.</p>
     </section>

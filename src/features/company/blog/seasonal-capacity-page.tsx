@@ -14,7 +14,6 @@ export function SeasonalCapacityPage() {
     <p>A seasonal rise is not proof of a problem. The revealing figure may be the number of paid orders still waiting to leave. If the campaign accepts orders faster than the team packs them, that queue grows even while parcels go out every day. A quiet sales day afterward does not mean the busy period is over; the team still has the accumulated work.</p>
     <p>Returns, refunds and customer questions can arrive after advertising stops and seasonal staff leave. Explain how the business handles that period. A busy December followed by an understaffed January can create a different customer experience from the one the launch team promised.</p>
     <p>If the business has prior history, use comparable periods and identify changes in products, prices, delivery or sales channels. Last year’s successful store collection campaign does not fully describe this year’s nationwide shipping launch.</p>
-    <p>PayPal notes that changes in selling patterns or buyer complaints can prompt requests for additional business information. That is one provider’s process, but it illustrates why the story after the sale matters alongside the headline volume.</p>
     </section>
 
     <section id="before-the-first-rush" aria-labelledby="before-the-first-rush-title">

@@ -1,3 +1,6 @@
+import { merchantAccountGuidance } from "@/shared/site/merchant-account-guidance";
+import { hostedServices } from "@/shared/site/hosted-services";
+import { merchantServiceFacts } from "@/shared/site/product-facts";
 import type { CommercialPage } from "@/shared/ui/page-content-types";
 
 export const switchMerchantServicesContent = {
@@ -6,8 +9,7 @@ export const switchMerchantServicesContent = {
   description: "Switch from Stripe or another payment provider with a plan for costs, checkout and responsibilities. Explore Trolleys for your US online business.",
   heading: "Switch payment providers. With a clear plan.",
   intro: "Before you move payments, understand the costs, checkout changes and work involved. Trolleys, an Etail Depot service, helps your US online business review the account fit and plan the connection with your web team.",
-  action: { label: "Plan your switch", href: "/company/contact#payment-review" },
-  secondaryAction: { label: "Already with Trolleys? Get account support", href: "/company/contact#account-support" },
+  action: { label: merchantAccountGuidance.entryLabel, href: hostedServices.payments.registrationUrl },
   note: "New accounts require review and approval. Etail Depot is independent of Stripe.",
   art: {
     layout: "transition",
@@ -21,12 +23,12 @@ export const switchMerchantServicesContent = {
   },
   sections: [
     {
-      title: "What we work through with you.",
-      intro: "Start with your website, checkout platform and reason for changing providers. Have your recent processing statements and current terms available for a fuller comparison. If your account was declined or restricted, tell us what the provider’s notice says.",
+      title: "Know what changes for your business.",
+      intro: "With Trolleys, your approved store has a merchant account for activity and funding, a Cybersource account for checkout, and an implementation team to help with the connection. Compare that setup with what you need from your next provider. Have your website, platform and current terms ready; include any decline or restriction notice if relevant.",
       items: [
-        { title: "Costs for your business", href: "/pricing", text: "Review the Trolleys fees and account terms that apply to how you sell. Compare them with your current charges, payout conditions, reserves and any exit costs before deciding whether to move." },
-        { title: "A connection that fits your website", href: "/developers/getting-started#checkout", text: "Identify the supported path for Shopify, WooCommerce or a custom website. Confirm the payment methods your account can use and what your store administrator or web team will configure." },
-        { title: "Agree who handles each step", href: "/developers/getting-started#complete-payment", text: "After approval, our implementation team confirms the store’s merchant and gateway details, access and payment features. Your web team or store administrator connects checkout. Agree the tests and launch checks before moving new payments." },
+        { title: "Compare the full cost", href: "/pricing", text: "Review the Trolleys fees and account terms that apply to how you sell. Compare them with your current charges, payout conditions, reserves and any exit costs before deciding whether to move." },
+        { title: "See how your website connects", href: "/developers/getting-started#checkout", text: "Preview the setup guide for Shopify, WooCommerce or a custom website. See the account details and configuration each path needs, then confirm the payment methods available to your business." },
+        { title: "Know who handles setup", href: merchantServiceFacts.accountHandoff.guide, text: merchantServiceFacts.accountHandoff.statement },
       ],
     },
     {

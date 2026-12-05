@@ -11,7 +11,6 @@ export const invoiceEmailArticle: BlogArticle = {
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [],
   sources: [
-    { label: "UK Small Business Commissioner: Invoice routing and a reported payment case", href: "https://www.smallbusinesscommissioner.gov.uk/help-and-guidance/all-advice/a-guide-for-effective-invoicing/" },
     { label: "Stripe: Writing an invoice email", href: "https://stripe.com/resources/more/how-to-write-an-invoice-email" },
     { label: "FBI: Verifying payment requests and changed instructions", href: "https://www.fbi.gov/how-we-can-help-you/common-frauds-and-scams/business-email-compromise" },
     { label: "Stripe: Invoice emails, reminders and payment receipts", href: "https://docs.stripe.com/invoicing/send-email" },

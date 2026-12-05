@@ -6,7 +6,7 @@ The public website for Etail Depot US, Inc. It explains merchant services, softw
 
 ## Project boundary
 
-This repository runs the public website. Merchant sign in and registration open the fixed [Trolleys Welcome page](https://merchantapp.io/etaildepot/UserAccount/Login), where visitors enter their email. The vendor service handles account access and applications. This website does not implement merchant authentication, account processing, payments, KYC, a ledger or a database. Card applications remain closed; card pages provide information and inquiry routes.
+This repository runs the public website. Merchant sign in and registration use [Sign in to Trolleys](https://merchantapp.io/etaildepot/UserAccount/Login), which opens the fixed Welcome page for visitors to enter their email. The vendor service handles account access and applications. This website does not implement merchant authentication, account processing, payments, KYC, a ledger or a database. Card applications remain closed; card pages provide information and inquiry routes.
 
 The website uses Next.js, React and TypeScript, exports static pages, and runs on the existing Netlify project with one shared request boundary. The enabled Netlify Emails extension retains its pinned authenticated handler; public pages do not call it.
 

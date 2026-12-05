@@ -18,7 +18,6 @@ export function PrivateStoreReviewPage() {
       <h2 id="protect-real-accounts-title">Keep the demonstration separate from customer access.</h2>
     <p>Do not provide a real customer’s login or an administrator credential just because it is the quickest way to show the page. Use an approved process with the minimum necessary access, and identify any simulated data clearly in the review material.</p>
     <p>If a demonstration involves a payment screen, make clear whether it is a noncharging environment. Showing the interface does not authorize a test charge or establish live processing approval.</p>
-    <p>Provider rules differ. Stripe’s website activation guidance requires an accessible page without a password; a Trolleys merchant needs its own review instructions. Opening real customer areas to satisfy a rule read elsewhere would solve the wrong problem.</p>
     </section>
 
     <section id="same-journey" aria-labelledby="same-journey-title">

@@ -1,3 +1,5 @@
+import { merchantAccountGuidance } from "@/shared/site/merchant-account-guidance";
+import { hostedServices } from "@/shared/site/hosted-services";
 import type { ServiceDetailContent } from "@/features/services/shared/content-types";
 
 export const disputesContent = {
@@ -8,8 +10,8 @@ export const disputesContent = {
     "heading": "Manage chargebacks with a clear record.",
     "intro": "Keep the claim, deadline and supporting records with the original payment. Review your response and follow the case through its outcome.",
     "action": {
-      "label": "Talk with our team",
-      "href": "/company/contact#payment-review"
+      "label": merchantAccountGuidance.entryLabel,
+      "href": hostedServices.payments.registrationUrl
     },
     "art": {
       "title": "Dispute D1046: $240 for order 1046, product not received, response due 18 November 2026. Supporting records are collected but not submitted.",

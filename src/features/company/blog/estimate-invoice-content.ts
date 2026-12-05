@@ -11,8 +11,6 @@ export const estimateInvoiceArticle: BlogArticle = {
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [],
   sources: [
-    { label: "Stripe: Reviewing estimates before invoicing and explaining price changes", href: "https://stripe.com/resources/more/how-can-you-convert-an-estimate-to-an-invoice" },
-    { label: "Australian Government: Clear scope, costs and terms in quotes", href: "https://business.gov.au/people/contractors/prepare-quotes" },
     { label: "Intuit: Connecting estimates and progress invoices", href: "https://quickbooks.intuit.com/learn-support/en-us/help-article/invoicing/set-send-progress-invoices-quickbooks-online/L0Ymm6WjR_US_en_US" },
   ],
 };

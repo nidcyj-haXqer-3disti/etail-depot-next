@@ -59,7 +59,7 @@ export function ProfitLossPage() {
       <h2 id="read-it-title">Find what changed the result</h2>
       <p>Compare equivalent periods using the same accounting basis and categories. If sales rise while operating profit falls, look at the cost of sales and operating expenses separately. Higher sales do not necessarily produce higher profit.</p>
       <p>Keep a large unusual item visible and explain its effect. Compare the actual figures with a separately labeled budget or forecast, then investigate the underlying records. Do not change the classification merely to make the result look better.</p>
-      <p>Payment acceptance and collection reports can help investigate a particular problem, but they answer different questions from a P&L. Our <Link href="/company/blog/payment-analytics" prefetch={false}>payment analytics article</Link> explains how to identify what each metric measures before using it to make a decision.</p>
+      <p>Start the next review with the largest unexplained change. Did a discount reduce sales income, did fulfillment cost more, or did an expense enter a different period? Trace that question to the supporting records before changing prices or spending. Payment acceptance and collection reports can help with their part of the explanation; our <Link href="/company/blog/payment-analytics" prefetch={false}>payment analytics article</Link> explains what those measures can tell you.</p>
     </section>
   </BlogArticlePage>;
 }

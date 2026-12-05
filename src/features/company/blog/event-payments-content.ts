@@ -4,7 +4,7 @@ import type { BlogArticle } from "./content";
 export const eventPaymentsArticle: BlogArticle = {
   path: "/company/blog/event-payment-processing",
   title: "Event payment processing: plan from ticket sale to closeout",
-  description: "Event payment processing covers collecting money for tickets and other event sales, confirming what each buyer may receive, and reconciling proceeds afterward. Organizers need a plan for the moments when an uncertain payment, a ticket lookup or a venue outage would otherwise become a queue at the entrance.",
+  description: "A buyer has paid for two tickets but cannot find the confirmation email. At the entrance, that payment problem becomes an admission problem. Event payment processing needs to connect the original order, its confirmed payment and the right to enter, then keep refunds and proceeds traceable after the venue closes.",
   summary: "Plan event payments from ticket sale to closeout. Handle missing tickets, interrupted payments, venue outages, refunds and matching records.",
   searchTitle: "Event payment processing: tickets, refunds and closeout",
   relatedPaths: ["/company/blog/ecommerce-payment-processing", "/company/blog/payment-capture"],

@@ -53,7 +53,7 @@ export function NonprofitDonationsPage() {
         <li><strong>Access and privacy.</strong> Collect only the information needed and limit access to donor records to the people responsible for the work.</li>
       </ul>
       <p>Keep recurring consent and payment results together. If bank debits are offered, check the applicable authorization and cancellation process; our <Link href="/company/blog/how-recurring-ach-payments-work" prefetch={false}>recurring ACH article</Link> covers those distinctions.</p>
-      <p>Confirm account eligibility, supported methods, charges, payout arrangements and support before choosing a provider. A promotional nonprofit rate is useful only if the organization qualifies and the rest of the process fits.</p>
+      <p>Confirm account eligibility, supported methods, charges, payout arrangements and support before choosing a provider. A usable donation process should let staff trace a gift from the donor’s instruction to the campaign record, acknowledgment and eventual payout. Judge the setup by whether the people doing that work can explain the amounts and resolve a mistake.</p>
     </section>
   </BlogArticlePage>;
 }

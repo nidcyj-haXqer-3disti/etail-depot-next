@@ -12,10 +12,10 @@ const preventionChecks = [
 
 export function AchFailuresPage() {
   return <BlogArticlePage article={achFailuresArticle}>
-    <p>A payment can pass an initial check and still be returned later. Cybersource’s eCheck guidance separates funding problems, authorization issues and administrative returns such as closed accounts. The response should fit the recorded reason.</p>
+    <p>One returned debit needs a response. Several returns after a billing change also need a review of the rule that produced those collections. A payment can pass an initial check and still be returned later, so investigate the recorded reason before deciding that another attempt will solve it.</p>
     <section id="patterns" aria-labelledby="patterns-title">
       <h2 id="patterns-title">Find the cause behind the return</h2>
-      <p>Keep each payment investigation with the bank or provider, but also review patterns across collections. Compare the return reason, billing run, account entry method, recent bank changes and customer agreement. A cluster after a billing update deserves attention even if individual returns look unrelated.</p>
+      <p>Keep each payment investigation with the bank or provider, and compare its return reason with the billing run, account entry method, recent bank changes and customer agreement. Grouping the affected collections can reveal which part of the process needs correction.</p>
       <figure>
         <figcaption>Match the preventive check to the payment problem</figcaption>
         <dl className={s.diagnosticList}>

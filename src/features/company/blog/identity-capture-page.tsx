@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BlogArticlePage } from "./article-page";
 import { identityCaptureArticle } from "./identity-capture-content";
 
@@ -23,7 +24,7 @@ export function IdentityCapturePage() {
 
     <section id="resubmit-with-a-purpose" aria-labelledby="resubmit-with-a-purpose-title">
       <h2 id="resubmit-with-a-purpose-title">Make the next attempt answer the actual request.</h2>
-    <p>For a Trolleys application, report the error or document question through the agreed support channel and submit sensitive records through the approved secure process. A description of the problem can start the conversation without attaching the ID to it.</p>
+    <p>For a Trolleys application, give <Link href="/company/contact#account-support" prefetch={false}>account support</Link> the application reference and the error or missing detail the reviewer identified. Confirm how to submit the requested record securely. That description lets the team investigate the failed step without another copy of the ID traveling through email.</p>
     <p>A fresh photograph that removes glare from a date reveals information already on the original. Retouching that date or reconstructing missing information changes the evidence instead. Keep the correction tied to the reason given, and ask for clarification if that reason remains unclear.</p>
     <p>The goal is a genuine record the reviewer can assess. Once you know what prevented that assessment, the next upload has a reason to be different.</p>
     </section>

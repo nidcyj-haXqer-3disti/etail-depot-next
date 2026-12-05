@@ -11,6 +11,7 @@ export const recurringSubscriptionArticle: BlogArticle = {
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [],
   sources: [
+    { label: "Cybersource: Recurring Billing plans and subscriptions", href: "https://developer.cybersource.com/docs/cybs/en-us/recurring-billing/user/all/rest/recurring-billing-user.html" },
     { label: "Stripe: Subscription invoices, collection methods and statuses", href: "https://docs.stripe.com/billing/subscriptions/overview" },
     { label: "Stripe: Plan changes, prorations and unpaid invoices", href: "https://docs.stripe.com/billing/subscriptions/prorations" },
     { label: "Stripe: Permission for future payment collection", href: "https://docs.stripe.com/payments/save-and-reuse" },

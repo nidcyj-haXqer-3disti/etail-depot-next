@@ -5,7 +5,7 @@ import { customerReentryArticle } from "./customer-reentry-content";
 export function CustomerReentryPage() {
   return <BlogArticlePage article={customerReentryArticle}>
     <p>A customer who has paid reliably for months receives an email asking them to update their payment details. From the business’s perspective, it is routine migration work. From the customer’s perspective, it may look like a phishing attempt or an unexpected change to the service.</p>
-    <p>That gap is a commercial risk the migration plan should address.</p>
+    <p>A customer who distrusts the request may ignore it until a renewal fails. Someone who attempts an update twice may not know whether either attempt worked. The migration needs a recognizable way to act and a clear confirmation when the work is done.</p>
 
     <section id="ask-only-the-affected-customers" aria-labelledby="ask-only-the-affected-customers-title">
       <h2 id="ask-only-the-affected-customers-title">First establish who actually needs to act</h2>

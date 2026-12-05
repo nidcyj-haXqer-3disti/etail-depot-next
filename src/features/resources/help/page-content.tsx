@@ -67,7 +67,7 @@ const topics = [
     questions: [
       { q: "Where do I sign in to my merchant account?", a: <>To create or continue an application, choose Sign in to Trolleys. On a phone, open Menu first. {merchantAccountGuidance.signIn} See the <Link href="/resources/merchant-account-setup#sign-in">sign in instructions</Link>. After approval, use the separate <Link prefetch={false} href="/developers/getting-started#portal-access">portal links in your welcome email</Link> for payments and reports.</> },
       { q: "Which login do I use after approval?", a: <>Use your administrator email and enrollment password for the Back Office Operations Portal to view activity, funding and disputes across your assigned MIDs. Cybersource Business Center uses the separate Organization ID, User ID and password you set up for each store. Use it for gateway payment records, API keys and Virtual Terminal when enabled. See <Link prefetch={false} href="/developers/getting-started#portal-access">both portals and their sign in steps</Link>.</> },
-      { q: "How do I create a merchant login?", a: <>Choose Start now. Enter your email on Welcome, then choose Register to create your password. Follow the <Link href="/resources/merchant-account-setup#create-account">account setup steps with screenshots</Link>. {merchantAccountGuidance.approval}</> },
+      { q: "How do I create a merchant login?", a: <>Choose {merchantAccountGuidance.entryLabel}. Enter your email on Welcome, then choose Register to create your password. Follow the <Link href="/resources/merchant-account-setup#create-account">account setup steps with screenshots</Link>. {merchantAccountGuidance.approval}</> },
       { q: "Why can’t I enter my email on the registration page?", a: <>{merchantAccountGuidance.registrationEmail} Choose Sign in above Register New Account to return to Welcome and enter the correct email. Choose Register for a new account or Sign In for an existing account. <Link href="/resources/merchant-account-setup#registration-email">See where to enter your email</Link>.</> },
       { q: "I can’t sign in. What should I do?", a: <>{merchantAccountGuidance.registeredEmail} For other access problems, follow the account recovery instructions or contact <a href={hostedServices.payments.contactHref}>{hostedServices.payments.email}</a> for help.</> },
       { q: "Does my merchant account include a credit card account?", a: "No. A merchant account does not include a credit card account. Merchant and card services have separate account relationships." },
@@ -108,7 +108,7 @@ export default function HelpPage() {
       {topics.map(topic => <section key={topic.id} id={topic.id} className="help-guide">
         <h2>{topic.label}</h2>
         <div className="public-questions">{topic.questions.map(item => <details key={item.q}><summary>{item.q}<span aria-hidden="true">+</span></summary><p>{item.a}</p></details>)}</div>
-        {topic.id === "payments" && <PaymentPortalLink intent="sign-in" className="welcome-text-link" />}
+        {topic.id === "payments" && <PaymentPortalLink className="welcome-text-link" showArrow={false} />}
       </section>)}
     </div>
   </div></Shell>;

@@ -51,7 +51,7 @@ export function PaymentAnalyticsPage() {
     </section>
     <section id="check-records" aria-labelledby="check-records-title">
       <h2 id="check-records-title">Connect the chart to payment records</h2>
-      <p>When a chart changes unexpectedly, inspect the underlying transactions. Authorization, capture, settlement and refund records represent different stages. Adyen’s reporting documentation illustrates how different reports cover different parts of that lifecycle.</p>
+      <p>When a chart changes unexpectedly, inspect the underlying transactions. Suppose approvals rise but captured sales do not. Before calling that an improvement, check whether the same orders reached capture or remain authorized. Authorization, capture, settlement and refund records answer different questions about those orders.</p>
       <p>For merchants using Trolleys, an Etail Depot service, use the Back Office Operations Portal for merchant account activity and the store’s Cybersource Business Center for gateway records. Select the corresponding MID, DBA, currency and period. Available reports and fields depend on the account configuration.</p>
       <p>Cybersource’s Payment Batch Detail report covers sales and refunds submitted to the processor. Its standard fields include batch and request references, status and dates. It does not describe every visitor who began your website’s checkout.</p>
       <p>Match records through their documented references and check the operation and status. An analytics event or a thank-you page alone does not establish the provider’s final payment outcome. Keep unresolved transactions separate while investigating them.</p>

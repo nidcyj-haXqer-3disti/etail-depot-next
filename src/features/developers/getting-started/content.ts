@@ -1,12 +1,10 @@
+import { merchantServiceFacts, merchantServicePortals } from "../../../shared/site/product-facts.ts";
 import type { GuidanceSource } from "@/shared/site/guidance-source";
 import type { DocArticle } from "@/shared/ui/reading-guide/types";
 
 // Etail's approved-account handoff, supplied by the operator on 14 November 2026.
 // These public entry URLs contain no account identifiers or forwarded input.
-export const merchantPortals = {
-  backoffice: "https://backoffice.infinicept.com/etaildepot/login",
-  gateway: "https://ebc2.cybersource.com/ebc2/",
-} as const;
+export const merchantPortals = merchantServicePortals;
 
 export const accountDetails = [
   { title: "Store name or DBA", text: "The trading name and website domain for the approved store you are connecting." },
@@ -19,7 +17,7 @@ export const accountDetails = [
 export const connectionOptions = [
   { title: "Shopify", owner: "Store owner", text: "Use the approved payment app. The store owner connects the account and activates the provider.", label: "Shopify integration", href: "/resources/shopify-gateway-integration" },
   { title: "WooCommerce", owner: "Merchant or web team", text: "Use the Visa Acceptance Solutions plugin. This walkthrough covers WordPress.com. Confirm the hosting and plugin requirements with your web team before setup.", label: "WooCommerce integration", href: "/resources/woocommerce-gateway-integration" },
-  { title: "Custom website", owner: "Developer", text: "Connect Cybersource Unified Checkout. Your website needs a secure server to create checkout sessions and verify payment results.", label: "Checkout integration", href: "/developers/api-reference" },
+  { title: "Custom website", owner: "Developer", text: merchantServiceFacts.unifiedCheckout.statement, label: "Checkout integration", href: "/developers/api-reference" },
 ] as const;
 
 export const gettingStartedArticle: DocArticle = {
@@ -43,7 +41,7 @@ export const gettingStartedArticle: DocArticle = {
     {
       id: "portal-access",
       title: "3. Open the right portals",
-      paragraphs: ["You will use one portal to follow your merchant accounts and another to manage each store’s payment gateway."],
+      paragraphs: [merchantServiceFacts.application.statement, "Use the store’s separate Cybersource login to configure checkout and follow gateway payments."],
       outcome: "Both portals show the expected account. Resolve missing access with the implementation team before continuing.",
       aliases: ["connection-map", "verify-access"],
     },
@@ -57,7 +55,7 @@ export const gettingStartedArticle: DocArticle = {
     {
       id: "complete-payment",
       title: "5. Connect, test and confirm launch",
-      paragraphs: ["Account approval does not turn on website checkout. Testing and live launch are separate steps."],
+      paragraphs: [merchantServiceFacts.accountHandoff.statement],
       outcome: "Your team has completed the agreed checks and recorded its decision on live launch readiness.",
       aliases: ["implementation-handoff", "credentials", "completion-policy", "checkout-recovery", "checkout-validation"],
     },
@@ -77,6 +75,8 @@ export const accountAccessSource = {
   "id": "account-access",
   "title": "Account access after approval",
   "sourceFiles": [
+    "src/shared/site/product-facts.ts",
+    "src/shared/site/hosted-services.ts",
     "src/features/developers/getting-started/content.ts",
     "src/features/developers/getting-started/page-content.tsx",
     "src/features/resources/merchant-account-setup/application-guide-steps.tsx"
@@ -87,6 +87,8 @@ export const accountAccessSource = {
     "/resources/merchant-account-setup#application-submitted"
   ],
   "reviewWith": [
+    { "file": "src/features/use-cases/switch-merchant-services/content.ts", "guides": ["/use-cases/switch-merchant-services#service-section-1"] },
+    { "file": "src/features/use-cases/online-businesses/page-content.tsx", "guides": ["/use-cases/online-businesses#plan-your-store"] },
     {
       "file": "src/features/resources/help/page-content.tsx",
       "guides": [

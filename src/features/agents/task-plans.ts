@@ -43,7 +43,7 @@ const plans: Readonly<Record<string, readonly TaskPlanStep[]>> = {
     {
       id: "restore-access",
       title: "Restore the separate portal logins",
-      action: "Use your enrollment email for the Back Office Operations Portal and the store’s separate password setup instructions for its gateway login.",
+      action: "Open Back Office with your enrollment email or assigned user access. Use the store’s separate emailed setup instructions for Cybersource. Merchant Dashboard is where you follow an application.",
       owner: "Authorized merchant user",
       complete: "You can open the intended accounts. Passwords and verification codes stay in the provider screens.",
       source: { label: "Portal access", href: "/developers/getting-started#portal-access" },
@@ -290,7 +290,7 @@ const plans: Readonly<Record<string, readonly TaskPlanStep[]>> = {
     {
       id: "review-provider-fit",
       title: "Confirm what should improve",
-      action: "Identify why you want to change providers. Review the applicable fees and account terms, your website and checkout platform, and who will handle connection and support with Trolleys.",
+      action: "Identify what should improve. Compare the Trolleys fees and terms, Back Office account operations, Cybersource checkout connection and implementation support with your current arrangement.",
       owner: "Merchant and Trolleys account team",
       complete: "The comparison identifies the requirements, responsibilities and open questions before you decide whether to move.",
       source: { label: "Review the fit for your business", href: "/use-cases/switch-merchant-services#service-section-1" },
@@ -315,7 +315,7 @@ const plans: Readonly<Record<string, readonly TaskPlanStep[]>> = {
     {
       id: "verify-replacement",
       title: "Verify the replacement before closure",
-      action: "After approval, check the new checkout, records and return operations under the agreed migration plan. Retain access to previous orders and outstanding obligations.",
+      action: "After approval, use the welcome email to match the new store, MID and gateway account. Verify checkout and return operations, then match the gateway payment reference to merchant activity under that MID. Keep access to previous orders and obligations.",
       owner: "Merchant, web team and implementation team",
       complete: "The new setup is verified and the team has agreed how to handle both providers’ remaining records and obligations.",
       source: { label: "Check launch readiness", href: "/developers/testing#production-readiness" },
@@ -427,7 +427,7 @@ const plans: Readonly<Record<string, readonly TaskPlanStep[]>> = {
     {
       id: "additional-mid-handoff",
       title: "Wait for the separate account approval",
-      action: "Follow the new application’s status. After approval, match its DBA and processing MID to the gateway details before connecting its checkout.",
+      action: "Follow the new application in Merchant Dashboard. After approval, match its DBA and processing MID to the gateway details. Confirm the MID is available to the intended Back Office users before connecting checkout.",
       owner: "Merchant and implementation team",
       complete: "The additional MID and intended checkout are confirmed, with the correct gateway account pairing.",
       source: { label: "Match the store and gateway", href: "/developers/getting-started#integration-access" },
