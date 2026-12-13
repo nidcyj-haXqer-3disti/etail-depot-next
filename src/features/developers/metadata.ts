@@ -12,6 +12,10 @@ const descriptions = {
 } as const;
 const searchTitles: Partial<Record<DeveloperSlug,string>> = {
   "getting-started": "Connect Your Merchant Account to Online Checkout",
+  "api-reference": "Cybersource Unified Checkout Integration",
+  "webhooks": "Cybersource Payment Notifications and Webhooks",
+  "testing": "Cybersource Checkout Testing and Launch Checks",
+  "developer-tools": "Cybersource SDKs and Checkout Integration Tools",
 };
 export const developerPageDetails = Object.fromEntries(DEVELOPER_PAGES.map(page=>[page.href,{title:searchTitles[page.slug] ?? page.label,description:descriptions[page.slug]}])) as Record<`/developers/${DeveloperSlug}`,{title:string;description:string}>;
 export function developerMetadata(slug:DeveloperSlug){return servicePageMetadata(`/developers/${slug}`,developerPageDetails[`/developers/${slug}`]);}

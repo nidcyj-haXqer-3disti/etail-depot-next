@@ -4,7 +4,7 @@ export const paypalTrolleysFitArticle: BlogArticle = {
   "path": "/company/blog/paypal-or-trolleys-online-business",
   "title": "PayPal or Trolleys? Start with the business you are running now",
   "description": "An established store has more to protect than its checkout button. Its next payment decision should account for customers, operations and the cost of moving.",
-  "summary": "Compare PayPal and Trolleys for an established US online business by the actual checkout product, account support, operating needs and full cost of a change.",
+  "summary": "Compare PayPal with Trolleys, Etail Depot’s merchant payment service, for an established US online business. Review checkout, support and switching costs.",
   "searchTitle": "PayPal or Trolleys for an established online business?",
   "relatedPaths": [
     "/company/blog/choose-a-merchant-services-provider",

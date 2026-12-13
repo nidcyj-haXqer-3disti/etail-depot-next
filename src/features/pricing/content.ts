@@ -9,10 +9,10 @@ const pricingJourneys = [
 ] as const;
 
 export const pricingContent = {
-    label: "Pricing", title: "Credit Card Processing Fees and Pricing",
+    label: "Pricing", title: "Trolleys Credit Card Processing Fees",
     description: "Review Trolleys’ credit card processing fees, estimate the cost of domestic online payments and check additional charges, ACH pricing and platform terms.",
     heading: "Clear pricing for card processing.",
-    intro: "Compare processing costs when you change providers or add stores. Already approved? Go straight to the checkout setup guidance.",
+    intro: "Estimate your online card processing costs and review the charges that apply to your business. Compare account terms before you apply or switch providers.",
     action: { label: merchantAccountGuidance.entryLabel, href: hostedServices.payments.registrationUrl },
     secondaryAction: { label: "Discuss your processing costs", href: "/company/contact#payment-review" },
     note: merchantAccountGuidance.application,

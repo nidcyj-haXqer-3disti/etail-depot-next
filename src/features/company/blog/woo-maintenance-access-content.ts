@@ -5,7 +5,7 @@ export const wooMaintenanceAccessArticle: BlogArticle = {
   title: "Closing the WooCommerce storefront does not close every payment conversation",
   description: "Maintenance pages and hosting protections can intercept legitimate checkout and payment requests. Decide which work should continue, identify the actual block and preserve the integration’s access checks.",
   summary: "A store can stop taking new orders while earlier payments still need an outcome. Make maintenance access deliberate for shoppers, checkout requests and supported payment notifications.",
-  searchTitle: "WooCommerce Maintenance Mode, Blocked APIs and Hosting Payment Protection",
+  searchTitle: "WooCommerce Maintenance Mode and Blocked Payment Requests",
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   relatedPaths: ["/company/blog/woocommerce-payment-callbacks-https-address-change", "/company/blog/consuming-webhooks"],
   sections: [

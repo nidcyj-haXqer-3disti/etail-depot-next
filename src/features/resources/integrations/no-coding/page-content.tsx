@@ -6,11 +6,11 @@ import { ReadingGuide } from "@/shared/ui/reading-guide/reading-guide";
 import { screenshots as images } from "./assets";
 import { noCodingArticle } from "./content";
 import { GuideScreenshot } from "./guide-screenshot";
-import { noCodingJsonLd, pageDetails } from "./metadata";
+import { noCodingJsonLd } from "./metadata";
 import s from "./no-coding-guide.module.css";
 
 export function NoCodingIntegrationPage() {
-  return <ReadingGuide title={pageDetails.title} article={noCodingArticle} jsonLd={noCodingJsonLd()}
+  return <ReadingGuide title="No-code integration" article={noCodingArticle} jsonLd={noCodingJsonLd()}
     heading={<div className={s.brand}><BrandImage brand="cybersource-symbol" alt="" width={32} height={32} className={s.brandMark} /><span>Cybersource Pay by Link</span></div>}
     sectionContent={{
       "open-business-center": <div className={s.content}>

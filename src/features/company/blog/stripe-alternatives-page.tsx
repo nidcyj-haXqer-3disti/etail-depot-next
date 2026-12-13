@@ -13,7 +13,8 @@ const comparison = [
 
 export function StripeAlternativesPage() {
   return <BlogArticlePage article={stripeAlternativesArticle}>
-    <p>If you are looking for an alternative to Stripe, start with the part of your current setup that needs to change. It might be checkout, account support, reporting or the terms under which your business can accept payments. Use that need to compare providers, rather than assuming a different name means a better fit. This comparison covers Stripe and Trolleys, an Etail Depot service, for US businesses accepting payments online.</p>
+    <p>If you are looking for an alternative to Stripe, start with the part of your current setup that needs to change. It might be checkout, account support, reporting or the terms under which your business can accept payments. Use that need to compare providers, rather than assuming a different name means a better fit. This comparison covers US businesses accepting payments online.</p>
+    <p>Trolleys is Etail Depot’s merchant payment service. Trolley.com is a separate payouts and tax platform and is not covered by this comparison.</p>
     <section id="payment-workflow" aria-labelledby="payment-workflow-title">
       <h2 id="payment-workflow-title">Start with how you sell</h2>
       <p>For an order agreed by email or over the phone, a payment link may cover the payment step. A QR code gives customers another way to open that online payment page. It does not, by itself, provide an inventory system or card reader.</p>
@@ -43,8 +44,8 @@ export function StripeAlternativesPage() {
       <p>Pricing was checked on <time dateTime="2026-12-04">December 4, 2026</time>. Stripe custom agreements and other markets can differ. Your accepted Trolleys fee schedule determines your charges; check current terms with both providers before deciding.</p>
     </section>
     <section id="payouts-and-approval" aria-labelledby="payouts-and-approval-title">
-      <h2 id="payouts-and-approval-title">Check approval and payouts</h2>
-      <p>Ask each provider to confirm your business eligibility, permitted activity, first payout, ongoing payout schedule and any reserve or hold conditions. A successful payment message and money arriving in your bank are different events.</p>
+      <h2 id="payouts-and-approval-title">Check approval and merchant funding</h2>
+      <p>Here, a merchant payout is the transfer of funds from your customer payments to your business bank account. Ask each provider to confirm your business eligibility, permitted activity, first payout, ongoing payout schedule and any reserve or hold conditions. A successful payment message and money arriving in your bank are different events.</p>
       <p>Stripe distinguishes the time funds take to become available from the schedule for sending payouts; bank processing can add time. Trolleys follows the schedule and conditions for your account. Our <Link href="/services/payouts" prefetch={false}>payout explanation</Link> describes that process. Matching processing rates do not mean matching payout times.</p>
       <p>Approval by one provider does not establish eligibility with another. A new Trolleys account requires review and approval, including when a previous provider has declined or closed an account.</p>
     </section>

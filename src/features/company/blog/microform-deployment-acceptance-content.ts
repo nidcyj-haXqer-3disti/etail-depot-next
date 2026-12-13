@@ -5,7 +5,7 @@ export const microformDeploymentAcceptanceArticle: BlogArticle = {
   title: "The Microform demo has to work at the address customers use",
   description: "A local Microform success does not establish that the deployed origin, browser library and gateway environment agree. Make those dependencies part of accepting the payment connection.",
   summary: "Microform v2 uses explicit website origins and a library supplied through its session response. Verify the actual deployed arrangement without weakening browser protections or carrying local shortcuts into production.",
-  searchTitle: "Cybersource Microform Domain, Localhost and JavaScript Library Problems",
+  searchTitle: "Cybersource Microform: Domain and JavaScript Setup Problems",
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   relatedPaths: ["/company/blog/integrate-a-payment-gateway-into-a-website", "/company/blog/payment-gateway-testing"],
   sections: [

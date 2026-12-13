@@ -49,7 +49,7 @@ export function HostedPaymentsPage() {
         <li><strong>Test the whole purchase.</strong> Use the provider’s approved test setup to check successful and unsuccessful attempts, customer corrections and the payment record.</li>
         <li><strong>Check what happens afterward.</strong> Verify how your team confirms payment, fulfills the order, handles a refund and resolves an uncertain result.</li>
       </ol>
-      <p>For the portal route, follow <Link href="/company/blog/how-to-create-a-payment-link" prefetch={false}>how to create and share a payment link</Link>. For a website integration, start with <Link href="/developers/getting-started" prefetch={false}>the approved-account setup guide</Link>. Payment links and QR payments carry an additional charge per successful payment; review <Link href="/pricing" prefetch={false}>pricing and additional fees</Link> alongside your accepted fee schedule.</p>
+      <p>For the portal route, follow the <Link href="/resources/no-coding-integration" prefetch={false}>No-code integration guide</Link>. For a website integration, start with <Link href="/developers/getting-started" prefetch={false}>the approved-account setup guide</Link>. Payment links and QR payments carry an additional charge per successful payment; review <Link href="/pricing" prefetch={false}>pricing and additional fees</Link> alongside your accepted fee schedule.</p>
     </section>
   </BlogArticlePage>;
 }

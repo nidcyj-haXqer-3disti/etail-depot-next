@@ -5,7 +5,7 @@ export const wooCheckoutMaintenanceArticle: BlogArticle = {
   title: "The customized checkout belongs in your WooCommerce update budget",
   description: "A supported PHP version and a current payment plugin do not update every checkout customization. Decide who maintains the templates, plugins and purchase behavior your store depends on.",
   summary: "Treat an update as maintenance of the store you actually sell through. Preserve useful customizations, resolve specific plugin conflicts and accept the complete purchase before release.",
-  searchTitle: "WooCommerce PHP Upgrades, Outdated Templates and Gateway Plugin Conflicts",
+  searchTitle: "WooCommerce Updates: PHP, Templates and Gateway Conflicts",
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   relatedPaths: ["/company/blog/woocommerce-payment-checkout-compatibility", "/company/blog/woocommerce-staging-live-payment-settings"],
   sections: [

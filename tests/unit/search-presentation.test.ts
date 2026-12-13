@@ -43,7 +43,14 @@ describe("Search presentation matches the page purpose", () => {
   it("distinguishes documentation from service pages without changing navigation labels or URLs", () => {
     for (const page of DEVELOPER_NAVIGATION) {
       const metadata = servicePageMetadata(page.href);
-      const searchTitle = page.slug === "getting-started" ? "Connect Your Merchant Account to Online Checkout" : page.label;
+      const searchTitles = {
+        "getting-started": "Connect Your Merchant Account to Online Checkout",
+        "api-reference": "Cybersource Unified Checkout Integration",
+        "webhooks": "Cybersource Payment Notifications and Webhooks",
+        "testing": "Cybersource Checkout Testing and Launch Checks",
+        "developer-tools": "Cybersource SDKs and Checkout Integration Tools",
+      };
+      const searchTitle = searchTitles[page.slug as keyof typeof searchTitles];
       expect(metadata.title).toEqual({ absolute: `${searchTitle} | Etail Depot` });
       expect(metadata.alternates).toEqual({ canonical: `${canonicalOrigin}${page.href}` });
       expect(metadata.description).toBe(developerPageDetails[page.href].description);

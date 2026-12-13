@@ -3,17 +3,17 @@ import type { BlogArticle } from "./content";
 /** Archive G0327, reviewed against current provider documentation and the Etail offer. */
 export const stripeAlternativesArticle: BlogArticle = {
   path: "/company/blog/stripe-alternatives",
-  title: "Stripe alternatives: Stripe vs. Trolleys",
-  description: "The right payment provider needs to fit how you sell, how your website works and how you manage your account. A matching headline rate is only the beginning.",
-  summary: "Compare Stripe and Trolleys, an Etail Depot service, on checkout options, fees, payouts and support, with practical questions to ask before changing payment providers.",
-  searchTitle: "Stripe alternatives: Stripe vs. Trolleys",
+  title: "Stripe vs. Trolleys for online payments",
+  description: "Compare Stripe with Trolleys, an Etail Depot service, for accepting payments online. Look beyond the headline rate to checkout, account support and funding from your sales.",
+  summary: "Compare Stripe with Trolleys, Etail Depot’s merchant payment service, for US online businesses. Review checkout, fees, merchant funding and account support.",
+  searchTitle: "Stripe vs. Trolleys: Online Merchant Payments",
   relatedPaths: ["/company/blog/choose-a-merchant-services-provider", "/company/blog/switch-payment-processors"],
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [
     { id: "payment-workflow", title: "Start with how you sell" },
     { id: "checkout-options", title: "Compare checkout options" },
     { id: "compare-pricing", title: "Compare total costs" },
-    { id: "payouts-and-approval", title: "Check approval and payouts" },
+    { id: "payouts-and-approval", title: "Check approval and merchant funding" },
     { id: "support-and-records", title: "Ask about support and records" },
     { id: "before-switching", title: "Before you switch" },
   ],

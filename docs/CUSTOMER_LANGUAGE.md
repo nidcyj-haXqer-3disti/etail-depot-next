@@ -30,6 +30,12 @@ Use these forms naturally according to the subject:
 
 Introduce the relationship where useful, then use the shorter relevant name. Do not rotate full attributions mechanically, repeat the ownership explanation in every paragraph or imply that Trolleys supplies a proprietary gateway or unsupported integration. Existing Blog bylines remain By Etail Depot. The user authorized a naming-only review of all completed Blog articles and other public copy on 16 November 2026. Use “Trolleys merchants” or “a Trolleys merchant” for service customers, and “Trolleys account” for the merchant account. Keep Etail Depot for the company, publisher and editorial guidance. This permission does not authorize substantive rewrites of the original supplied articles, legal entity changes or new capability claims. Retired offer names stay retired.
 
+## Similar names and search intent
+
+Trolleys is Etail Depot’s merchant payment service. [Trolley.com](https://trolley.com/) is a separate payouts and tax platform. Never use singular “Trolley” as an alternative name for our service, or attach the other company’s capabilities, reviews or customer evidence to Trolleys. Where a comparison can be ambiguous, identify Etail Depot and the merchant payment purpose near the beginning and in the search description. Our merchant payouts describe funding from customer payments to the merchant’s bank account; they do not establish a global recipient-payout or tax-filing product.
+
+In search reviews, keep ambiguous similar-name queries separate from relevant merchant-payment queries. A singular “Trolley” query without clear Etail context remains ambiguous, including comparisons about payouts or tax forms. Do not count these impressions or clicks as qualified merchant interest, and do not assume that every such searcher meant the other company. Preserve raw totals and report the separated group, date range and uncertainty. Even a relevant query is search activity; a qualified enquiry requires evidence from the actual enquiry.
+
 ## Review
 
 Check headings, body text, action labels, alt text, artwork labels and metadata together. Preserve meaningful distinctions and required conditions while removing repeated or vague language. Do not claim Stripe parity, legal certification, guaranteed search ranking or measured usability from screenshots or automated checks.

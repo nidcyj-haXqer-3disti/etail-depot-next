@@ -1,6 +1,6 @@
 import { servicePageMetadata } from "@/shared/seo/metadata";
 
-export const pageDetails = { title: "Merchant Services for Software Platforms", description: "Merchant accounts, credit card processing, checkout and reporting for software platforms, with guidance on integration and merchant eligibility." } as const;
+export const pageDetails = { title: "Merchant Services for Software Platforms", description: "Connect your software to Trolleys merchant accounts, checkout and payment reporting. Plan merchant onboarding, integration access and support." } as const;
 export const metadata = servicePageMetadata("/use-cases/software-platforms", pageDetails);
 
 import { industryUseCaseNavigation } from "@/shared/site/industry-use-cases";

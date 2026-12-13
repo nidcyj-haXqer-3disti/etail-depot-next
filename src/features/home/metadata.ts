@@ -1,6 +1,6 @@
 import { publicPageMetadata } from "@/shared/seo/metadata";
 
-export const pageDetails = { title: "Merchant Services for Businesses and Platforms", description: "Merchant services for US businesses and software platforms. Credit card processing, ACH payments, online checkout and payout reporting." } as const;
+export const pageDetails = { title: "Merchant Services for Businesses and Platforms", description: "Trolleys, an Etail Depot service, provides card and ACH payments for US businesses and software platforms, with checkout and merchant account support." } as const;
 export const metadata = publicPageMetadata("/", pageDetails);
 import { publicPageJsonLd } from "@/shared/seo/structured-data-builders";
 export const pageJsonLd = () => publicPageJsonLd("/", pageDetails, pageDetails.description, undefined);

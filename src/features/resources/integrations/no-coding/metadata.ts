@@ -2,7 +2,7 @@ import { canonicalOrigin, publicPageModified, servicePageMetadata } from "@/shar
 
 const path = "/resources/no-coding-integration";
 export const pageDetails = {
-  title: "No-code integration",
+  title: "Cybersource Pay by Link: No-code Setup Guide",
   description: "Create a Cybersource payment link for your approved Trolleys merchant account. Follow screenshots to set up checkout, share a link or QR code and check a payment.",
 } as const;
 export const metadata = servicePageMetadata(path, pageDetails);
