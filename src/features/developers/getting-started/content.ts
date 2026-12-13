@@ -79,6 +79,8 @@ export const accountAccessSource = {
     "src/shared/site/hosted-services.ts",
     "src/features/developers/getting-started/content.ts",
     "src/features/developers/getting-started/page-content.tsx",
+    "src/features/developers/connection-artwork.tsx",
+    "src/features/developers/getting-started/account-map-artwork.tsx",
     "src/features/resources/merchant-account-setup/application-guide-steps.tsx"
   ],
   "guides": [

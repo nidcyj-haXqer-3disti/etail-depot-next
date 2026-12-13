@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CheckoutConnectionArtwork } from "./checkout-connection-artwork";
 import { Icon } from "@/shared/ui/icon";
 import { ReadingGuide } from "@/shared/ui/reading-guide/reading-guide";
 import { developerJsonLd } from "../metadata";
@@ -22,16 +23,7 @@ function Credentials() {
   return <>
     <p>First complete <Link prefetch={false} href="/developers/getting-started">Getting started</Link> and confirm Unified Checkout is enabled for the store. This page documents the Cybersource connection for your website. It is not an Etail API.</p>
     <Link prefetch={false} className="docs-text-link" href="/developers/developer-tools#support-handoff">Switching providers or adding a store? Prepare a brief for your web team.</Link>
-    <figure className="docs-diagram" aria-label="Four parts of a custom checkout">
-      <div className="docs-diagram-heading"><Icon name="layers" /><span>Four parts of your checkout</span></div>
-      <ol>
-        <li><span className="docs-diagram-owner">01 · Your server</span><Icon name="layers" /><strong>Session request</strong><span className="docs-diagram-record">Prepare the order and ask Cybersource to create its checkout session.</span></li>
-        <li><span className="docs-diagram-owner">02 · Your checkout page</span><Icon name="card" /><strong>Hosted payment form</strong><span className="docs-diagram-record">Display the provider’s fields and return the result to your server.</span></li>
-        <li><span className="docs-diagram-owner">03 · Your server</span><Icon name="shield" /><strong>Result handler</strong><span className="docs-diagram-record">Verify the result, match the order and save its payment state.</span></li>
-        <li><span className="docs-diagram-owner">04 · Your server</span><Icon name="document" /><strong>Notification receiver</strong><span className="docs-diagram-record">Receive the independent provider update and recover missing results.</span></li>
-      </ol>
-      <figcaption>Both result paths must resolve the same order attempt. Your application owns these components and their routes.</figcaption>
-    </figure>
+    <CheckoutConnectionArtwork />
     <p>Prepare an HTTPS staging site, protected server configuration and durable order storage. Confirm the sandbox gateway merchant ID and the supported JWT authentication method with your implementation team. Your processing MID and portal password are not substitutes.</p>
     <p>A hosted payment form still needs a secure server connection. No API integration with the Back Office Operations Portal is required for this merchant checkout.</p>
     <Detail title="Credentials, authentication and encryption">
@@ -59,7 +51,7 @@ function Session() {
       <p>This request shows the JSON fields before any required MLE encryption. Replace the origin and order values with your server’s validated data. Configure billing, fraud checks and cardholder authentication for your account.</p>
       <Code label="Server · Session request body">{JSON.stringify(sessionRequest, null, 2)}</Code>
       <p><code>completeMandate</code> is at the top level; order details and the merchant reference are inside <code>data</code>. <code>CAPTURE</code> requests authorization and capture together. It does not confirm settlement or a bank deposit.</p>
-      <p>This request offers card entry only. Offer wallets only when they are enabled and their setup is complete. <Link prefetch={false} href="/developers/getting-started#payment-methods">Check wallet setup</Link>.</p>
+      <p>This request offers card entry only. Offer wallets only when they are enabled and their setup is complete. <Link prefetch={false} href="/developers/getting-started#payment-methods">Check wallet setup</Link>. For Apple Pay, follow the <Link prefetch={false} href="/resources/apple-pay-integration#enable-checkout">session configuration steps</Link>.</p>
       <Source href={cybsReferences.sessions}>Session fields and processing options</Source>
     </Detail>
     <p>The response is a signed session JWT, also called a capture context. Verify it before using its configuration. Bind it to the saved attempt, then pass only the checkout configuration needed by that customer’s page. Load the returned <code>clientLibrary</code> with <code>clientLibraryIntegrity</code>; do not hardcode either value.</p>

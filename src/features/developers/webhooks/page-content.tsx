@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NotificationArtwork } from "./notification-artwork";
 import { Icon } from "@/shared/ui/icon";
 import { ReadingGuide } from "@/shared/ui/reading-guide/reading-guide";
 import { developerJsonLd } from "../metadata";
@@ -12,14 +13,8 @@ function Source({ href, children }: { href: string; children: React.ReactNode })
 function CheckoutEvent() {
   return <>
     <p>This guide is for a custom website using <Link prefetch={false} href="/developers/api-reference#display-checkout">Unified Checkout with <code>completeMandate</code></Link>. Cybersource sends the processing result independently of the browser callback. It is not an Etail webhook service.</p>
-    <figure className="docs-diagram" aria-label="Two result paths for one order">
-      <div className="docs-diagram-heading"><Icon name="layers" /><span>One payment, two result paths</span></div>
-      <ol>
-        <li><span className="docs-diagram-owner">Customer’s browser</span><Icon name="card" /><strong>Checkout result</strong><span className="docs-diagram-record">Returns after processing. The customer can close the page before it reaches your server.</span></li>
-        <li><span className="docs-diagram-owner">Cybersource</span><Icon name="document" /><strong>Payment notification</strong><span className="docs-diagram-record">Arrives independently at your server. Delivery can be delayed or repeated.</span></li>
-      </ol>
-      <figcaption>Verify each path using its own security contract. Both feed the same order update; neither creates another charge.</figcaption>
-    </figure>
+    <p>A webhook subscription sends events to your server. It is separate from a customer’s recurring billing subscription and from invoice reminder emails. Do not assume the Unified Checkout event covers invoicing or later recurring charges; confirm the events for the product you use.</p>
+    <NotificationArtwork />
     <dl className="docs-facts">
       <div><dt>Product</dt><dd><code>{webhookEvent.productId}</code></dd></div>
       <div><dt>Event type</dt><dd><code>uc.orders.<wbr />transactionresults</code></dd></div>

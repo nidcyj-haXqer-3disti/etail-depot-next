@@ -84,6 +84,10 @@ export function NoCodingIntegrationPage() {
         <GuideScreenshot id="transaction" image={images.transaction} title="Transaction Management → Transactions" alt="A matching USD 2.00 transaction with separate successful authorization and settlement applications. Request and merchant IDs are masked." />
         <p><strong>Read the status, not just the amount.</strong> In the <strong>Applications</strong> column, check authorization and settlement separately. A successful authorization alone does not confirm settlement or a bank deposit. Check the transaction before fulfilling the order.</p>
         <p>If a result is missing or unclear, <Link href="/company/contact#account-support" prefetch={false}>contact Trolleys support</Link> before asking the customer to pay again.</p>
+        <details className={s.optional}><summary>Need an invoice or recurring payments?</summary><div>
+          <p>A payment link is a checkout customers open to pay. Invoicing lets you request an amount from a named customer with a due date. Recurring Billing uses a separate customer subscription and payment schedule; sharing a link does not start one.</p>
+          <p>Confirm the service is enabled for your store, then use the <Link href="/developers/developer-tools#payment-requests" prefetch={false}>invoice and recurring billing guidance</Link>.</p>
+        </div></details>
         <p>For help with the Business Center screens, open <strong>Support → Help</strong> inside your account.</p>
         <div className={s.sources}><p>Sources</p><a href="https://developer.cybersource.com/docs/cybs/en-us/paybylink/developer/all/rest/paybylink/paybylink-ebc-intro.html" target="_blank" rel="noopener noreferrer">Cybersource: Pay by Link in the Business Center</a></div>
       </div>,

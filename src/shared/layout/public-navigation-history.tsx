@@ -1,13 +1,18 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
-type ReadingPosition = { key: string; url: string; x: number; y: number };
+type ReadingPosition = { key: string; url: string; x: number; y: number; openDisclosures?: string[] };
 function savedPosition(state: { publicReadingPosition?: ReadingPosition } | null) {
   const position = state?.publicReadingPosition;
   return typeof position?.key === "string" && typeof position.url === "string" && Number.isFinite(position.x) && Number.isFinite(position.y)
     ? position : null;
+}
+
+function openReadingDisclosures() {
+  return [...document.querySelectorAll<HTMLDetailsElement>("details[data-reading-disclosure][open]")]
+    .map(disclosure => disclosure.dataset.readingDisclosure!);
 }
 
 /** Keep native section links and reading positions in the client route history. */
@@ -34,6 +39,7 @@ export function PublicNavigationHistory() {
       const position = {
         key: previous?.url === window.location.href ? previous.key : crypto.randomUUID(),
         url: window.location.href, x: window.scrollX, y: window.scrollY,
+        openDisclosures: openReadingDisclosures(),
       };
       positions.current.delete(position.key);
       positions.current.set(position.key, position);
@@ -51,6 +57,19 @@ export function PublicNavigationHistory() {
       position.x = window.scrollX;
       position.y = window.scrollY;
     }
+    function trackDisclosureChoice(event: Event) {
+      if (!(event.target instanceof HTMLDetailsElement) || !event.target.hasAttribute("data-reading-disclosure")) return;
+      const position = activeEntry.current;
+      if (!position || returningTo.current || position.url !== window.location.href) return;
+      position.openDisclosures = openReadingDisclosures();
+    }
+    function rememberTraversalDeparture() {
+      const position = activeEntry.current;
+      if (!position || returningTo.current || new URL(position.url).pathname !== renderedPath.current) return;
+      // Native toggle events are queued. Capture the outgoing DOM before the
+      // router handles a fast Forward/Back action and replaces that document.
+      position.openDisclosures = openReadingDisclosures();
+    }
     function restoreSectionEntry(event: PopStateEvent) {
       registerSectionEntry();
       const saved = savedPosition(event.state);
@@ -61,19 +80,24 @@ export function PublicNavigationHistory() {
       returningTo.current = samePage ? null : position;
       activeEntry.current = samePage ? position : null;
     }
+    window.addEventListener("popstate", rememberTraversalDeparture, true);
     window.addEventListener("popstate", restoreSectionEntry);
     window.addEventListener("hashchange", registerSectionEntry);
     window.addEventListener("scroll", trackReadingPosition, { passive: true });
     document.addEventListener("click", rememberDeparture, true);
+    document.addEventListener("toggle", trackDisclosureChoice, true);
     return () => {
+      window.removeEventListener("popstate", rememberTraversalDeparture, true);
       window.removeEventListener("popstate", restoreSectionEntry);
       window.removeEventListener("hashchange", registerSectionEntry);
       window.removeEventListener("scroll", trackReadingPosition);
       document.removeEventListener("click", rememberDeparture, true);
+      document.removeEventListener("toggle", trackDisclosureChoice, true);
     };
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    // Update before paint so a quick Back action cannot see the previous route.
     renderedPath.current = pathname;
     // The root listener survives route replacement. Restore after the returning
     // page and its native disclosures have mounted, without changing first loads.
@@ -81,6 +105,11 @@ export function PublicNavigationHistory() {
     if (!position) return;
     const frame = requestAnimationFrame(() => {
       if (returningTo.current !== position || position.url !== window.location.href) return;
+      // Restore opted-in reading disclosures before their saved scroll position.
+      // No storage or URL changes are needed; this uses the existing bounded map.
+      for (const disclosure of document.querySelectorAll<HTMLDetailsElement>("details[data-reading-disclosure]")) {
+        disclosure.open = (position.openDisclosures ?? []).includes(disclosure.dataset.readingDisclosure!);
+      }
       window.scrollTo({ left: position.x, top: position.y, behavior: "instant" });
       returningTo.current = null;
       activeEntry.current = position;

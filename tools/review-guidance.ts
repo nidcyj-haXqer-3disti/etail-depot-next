@@ -22,7 +22,7 @@ export type TaskPlanSource = { sourceFiles?: readonly string[]; sourceDirectorie
 /** Page ownership for plan and optional private-skill citations. No copied instructions. */
 export const taskPlanSourceMap: Readonly<Record<string, TaskPlanSource>> = {
   "/agents": { sourceDirectories: ["src/features/agents/"] },
-  "/developers/webhooks": { sourceDirectories: ["src/features/developers/webhooks/"] },
+  "/developers/webhooks": { sourceFiles: ["src/features/developers/result-path-artwork.tsx", "src/features/developers/connection-artwork.tsx"], sourceDirectories: ["src/features/developers/webhooks/"] },
   "/company/contact": { sourceFiles: ["src/shared/site/hosted-services.ts", "src/shared/site/legal-identity.ts"], sourceDirectories: ["src/features/company/contact/"] },
   "/company/blog/add-storefront-domain-payment-account": { sourceFiles: [
     "src/features/company/blog/additional-domain-content.ts", "src/features/company/blog/additional-domain-page.tsx",
@@ -30,11 +30,12 @@ export const taskPlanSourceMap: Readonly<Record<string, TaskPlanSource>> = {
   "/company/blog/switch-payment-processors": { sourceFiles: [
     "src/features/company/blog/switching-processors-content.ts", "src/features/company/blog/switching-processors-page.tsx",
   ] },
-  "/developers/getting-started": { sourceFiles: ["src/shared/site/product-facts.ts", "src/shared/site/hosted-services.ts"], sourceDirectories: ["src/features/developers/getting-started/"] },
-  "/developers/api-reference": { sourceFiles: ["src/shared/site/product-facts.ts"], sourceDirectories: ["src/features/developers/api-reference/"] },
-  "/developers/testing": { sourceDirectories: ["src/features/developers/testing/"] },
-  "/developers/developer-tools": { sourceDirectories: ["src/features/developers/developer-tools/"] },
+  "/developers/getting-started": { sourceFiles: ["src/features/developers/connection-artwork.tsx", "src/shared/site/product-facts.ts", "src/shared/site/hosted-services.ts"], sourceDirectories: ["src/features/developers/getting-started/"] },
+  "/developers/api-reference": { sourceFiles: ["src/features/developers/result-path-artwork.tsx", "src/features/developers/connection-artwork.tsx", "src/shared/site/product-facts.ts"], sourceDirectories: ["src/features/developers/api-reference/"] },
+  "/developers/testing": { sourceFiles: ["src/features/developers/connection-artwork.tsx"], sourceDirectories: ["src/features/developers/testing/"] },
+  "/developers/developer-tools": { sourceFiles: ["src/features/developers/connection-artwork.tsx"], sourceDirectories: ["src/features/developers/developer-tools/"] },
   "/resources/merchant-account-setup": { sourceFiles: ["src/shared/site/merchant-account-guidance.ts", "src/shared/site/hosted-services.ts", "src/shared/site/product-facts.ts"], sourceDirectories: ["src/features/resources/merchant-account-setup/"] },
+  "/resources/apple-pay-integration": { sourceDirectories: ["src/features/resources/integrations/apple-pay/"] },
   "/resources/no-coding-integration": { sourceDirectories: ["src/features/resources/integrations/no-coding/"] },
   "/resources/shopify-gateway-integration": { sourceDirectories: ["src/features/resources/integrations/shopify/"] },
   "/resources/woocommerce-gateway-integration": { sourceFiles: ["src/features/resources/integrations/shopify/shopify-credentials-email-art.tsx"], sourceDirectories: ["src/features/resources/integrations/woocommerce/"] },

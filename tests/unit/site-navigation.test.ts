@@ -9,7 +9,7 @@ describe("public navigation ownership", () => {
     expect(audienceUseCaseNavigation.at(-1)?.href).toBe(path);
     expect(publicDomainForPath(path)).toBe("use-cases");
     expect(publicDomainForPath("/resources/no-coding-integration")).toBe("resources");
-    const resources = ["Merchant account setup", "No-code integration", "Shopify integration", "WooCommerce integration", "Guides", "Help center"];
+    const resources = ["Merchant account setup", "No-code integration", "Shopify integration", "WooCommerce integration", "Apple Pay integration", "Guides", "Help center"];
     expect(publicNavigationGroups.find(group => group.id === "resources")?.sections.flatMap(section => section.links.map(link => link.label))).toEqual(resources);
     expect(publicFooterGroups.find(group => group.label === "Resources")?.links.map(link => link.label)).toEqual(resources);
     const useCases = publicFooterGroups.find(group => group.label === "Use cases")!;

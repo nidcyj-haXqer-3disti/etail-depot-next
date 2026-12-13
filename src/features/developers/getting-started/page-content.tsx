@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AccountMapArtwork } from "./account-map-artwork";
 import { merchantServiceFacts } from "@/shared/site/product-facts";
 import { Icon } from "@/shared/ui/icon";
 import { ReadingGuide } from "@/shared/ui/reading-guide/reading-guide";
@@ -13,14 +14,7 @@ function PortalLink({ href, children }: { href: string; children: React.ReactNod
 
 function AccountDetails() {
   return <>
-    <figure className="docs-diagram" aria-label="Store and account map">
-      <div className="docs-diagram-heading"><Icon name="business" /><span>Your approved store</span></div>
-      <ol aria-label="Two account records for this store">
-        <li><span className="docs-diagram-owner">Merchant account</span><Icon name="layers" /><strong>Processing MID</strong><span className="docs-diagram-record">Back Office Operations Portal</span></li>
-        <li><span className="docs-diagram-owner">Payment gateway</span><Icon name="card" /><strong>Gateway Organization ID</strong><span className="docs-diagram-record">Cybersource Business Center<br />User ID for sign in</span></li>
-      </ol>
-      <figcaption>Use your welcome email to match the website and DBA to both accounts.</figcaption>
-    </figure>
+    <AccountMapArtwork />
     <dl className="docs-facts">{accountDetails.map(item => <div key={item.title}><dt>{item.title}</dt><dd>{item.text}</dd></div>)}</dl>
     <p>Use the values supplied for your store. Confirm the pairing again for each additional store. The processing MID and gateway Organization ID may be different.</p>
   </>;
@@ -73,17 +67,17 @@ function PaymentMethods() {
     <div className="docs-details"><details>
       <summary>Apple Pay: verify your checkout domain<span aria-hidden="true">+</span></summary>
       <div className={styles.wallet}>
-        <p>For a custom Unified Checkout website, the merchant and web team complete this together. For Shopify or WooCommerce, follow that integration’s wallet instructions.</p>
+        <p>For a custom Unified Checkout website, the merchant and web team complete this domain verification for production. In sandbox, follow the setup required by your Cybersource test account. For Shopify or WooCommerce, follow that integration’s wallet instructions.</p>
         <figure className="docs-diagram docs-workflow" aria-label="Apple Pay domain verification handoff">
           <div className="docs-diagram-heading"><Icon name="link" /><span>Merchant and web team, three steps</span></div>
           <ol>
             <li><span className="docs-workflow-number" aria-hidden="true">1</span><div><span className="docs-diagram-owner">Merchant · Business Center</span><strong>Download the domain file</strong><p>In Unified Checkout, choose Set Up under Apple Pay and download the domain verification file.</p></div></li>
             <li><span className="docs-workflow-number" aria-hidden="true">2</span><div><span className="docs-diagram-owner">Web team · Checkout domain</span><strong>Publish the file over HTTPS</strong><p>Place it at the exact address below and confirm it opens.</p><code>https://yourstore.com/.well-known/apple-developer-merchantid-domain-association</code></div></li>
-            <li><span className="docs-workflow-number" aria-hidden="true">3</span><div><span className="docs-diagram-owner">Merchant · Business Center</span><strong>Submit the domain for verification</strong><p>Return to Apple Pay setup, enter the merchant name and domain, and submit for verification. Repeat for each checkout domain.</p></div></li>
+            <li><span className="docs-workflow-number" aria-hidden="true">3</span><div><span className="docs-diagram-owner">Merchant · Business Center</span><strong>Submit the domain for verification</strong><p>Return to Apple Pay setup, select Verify Domain and enter the matching domain. Supply the merchant name if requested and confirm verification for each checkout domain.</p></div></li>
           </ol>
           <figcaption>This public domain verification file is not the private .p12 encryption certificate or an API secret.</figcaption>
         </figure>
-        <a className="docs-text-link" href="https://developer.cybersource.com/docs/cybs/en-us/unified-checkout/developer/all/rest/unified-checkout/uc-pay-methods-intro/uc-pay-methods-dig-wallets/uc-pay-methods-dig-wallets-applepay/uc-enable-digital-pay-applepay.html" rel="noreferrer">Cybersource Apple Pay instructions<Icon name="external" /></a>
+        <Link className="docs-text-link" href="/resources/apple-pay-integration" prefetch={false}>Follow the Apple Pay integration guide</Link>
       </div>
     </details></div>
     <p>Using Virtual Terminal only? Confirm access and approved payment types with the implementation team. Unified Checkout setup is not required for that path.</p>

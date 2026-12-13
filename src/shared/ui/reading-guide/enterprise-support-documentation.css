@@ -5,9 +5,6 @@
 .documentation-page .docs-article-heading h1{font-size:var(--public-reading-title-size);letter-spacing:-.04em}
 .documentation-page .docs-prerequisites{background:#f6f7f2;border:0;border-left:2px solid #9ab29b;border-radius:0;margin-top:28px}
 .documentation-page .docs-note{border-left-color:#9ab29b}
-.documentation-page .docs-flow{border-radius:8px;background:#eef1e8;box-shadow:none}
-.documentation-page .docs-flow-marker{border-color:#c5d3c6}
-.documentation-page .docs-flow-marker>.icon{color:#376a4f}
 .documentation-page .docs-toc{padding-left:20px;border-left:1px solid var(--public-line)}
 @media(max-width:700px){
 .documentation-page .docs-article-heading{padding-bottom:18px}

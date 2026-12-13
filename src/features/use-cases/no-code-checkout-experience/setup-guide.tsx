@@ -52,6 +52,7 @@ export function NoCodeCheckoutSetup() {
           <div className={s.stepHeading}><span className={s.stepNumber} aria-hidden="true">04</span><h3>Check the payment</h3></div>
           <div className={s.stepBody}>
             <p id="check-before-sending">Before sharing, open the link and scan the QR code. Both should show the same payment page. Check the business name, item, currency and amount.</p>
+            <p>Check the payment methods on the devices your customers use. Apple Pay availability can depend on the hosted checkout, browser, device and card. Ask Trolleys to check your hosted checkout settings if a wallet is missing.</p>
             <p id="confirm-the-payment">After a customer pays, open <strong>Transaction Management</strong>, then <strong>Transactions</strong> in Cybersource. Match the account, amount, currency and reference, then check the payment status before fulfilling the order.</p>
             <p className={s.stepHelp}>Opening the link is not proof of payment. If a payment is missing or unclear, <Link href="/company/contact#account-support" prefetch={false}>ask for help</Link> before asking the customer to pay again.</p>
           </div>

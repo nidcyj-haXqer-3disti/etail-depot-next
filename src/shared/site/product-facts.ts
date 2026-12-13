@@ -100,8 +100,8 @@ export const merchantServiceEvidence = {
   },
   gatewayAdministration: {
     basis: ["supplied-documentation", "observed-workflow"],
-    support: "The welcome instructions and recorded Business Center screens establish separate gateway access, key management, payment configuration and transaction records.",
-    boundary: "Visible settings do not establish enablement or successful processing for every payment method.",
+    support: "The welcome instructions and recorded Business Center screens establish separate gateway access, key management, payment configuration and transaction records. The house-account review also opened invoice forms, recurring plan and subscription setup, customer notification previews, Virtual Terminal and report settings.",
+    boundary: "Feature access and permissions must be confirmed for each merchant account. The billing review used discarded forms and read-only settings; invoice delivery, token creation, recurring charges and settlement were not verified. Visible settings do not establish successful processing.",
   },
   additionalDba: {
     basis: ["operator-confirmed", "observed-workflow"],

@@ -14,7 +14,11 @@ if(!target||!root||!target.closest(root))return;
 }catch(_){return}
 var hash=location.hash,moved=false,events=['pointerdown','touchstart','wheel','keydown'];
 function keep(){moved=true}
-function align(){if(!moved&&location.hash===hash&&target.isConnected)target.scrollIntoView({behavior:'instant',block:'start'})}
+function align(){
+if(moved||location.hash!==hash||!target.isConnected)return;
+for(var parent=target.parentElement;parent;parent=parent.parentElement){if(parent.tagName==='DETAILS')parent.open=true}
+target.scrollIntoView({behavior:'instant',block:'start'})
+}
 function stop(){events.forEach(function(name){removeEventListener(name,keep,true)})}
 events.forEach(function(name){addEventListener(name,keep,{capture:true,passive:true})});
 align();

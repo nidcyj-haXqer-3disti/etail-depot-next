@@ -1,0 +1,21 @@
+.origin { display: flex; justify-content: center; align-items: center; gap: 12px; padding: 16px 20px; width: fit-content; max-width: 100%; margin: 0 auto; background: #fff; border: 1px solid var(--art-line); border-radius: 9px; }
+.origin > svg { width: 24px; height: 24px; flex: none; }
+.origin span { display: block; font-size: 12px; line-height: 1.6; color: var(--art-muted); }
+.origin strong { display: block; font-size: 16px; line-height: 1.5; font-weight: 500; }
+.detail { display: block; margin-top: 6px; font-size: 12px; }
+.split { padding-top: 38px; position: relative; }
+.split::before { content: ""; position: absolute; top: 0; left: 50%; height: 19px; border-left: 1px solid #9bb295; }
+.split > li::before { content: ""; position: absolute; height: 20px; top: -21px; border-top: 1px solid #9bb295; }
+.split > li:first-child::before { left: 50%; right: -15px; border-left: 1px solid #9bb295; border-radius: 6px 0 0; }
+.split > li:last-child::before { right: 50%; left: -15px; border-right: 1px solid #9bb295; border-radius: 0 6px 0 0; }
+@container(max-width:480px) {
+.split { padding: 24px 0 0 18px; }
+.split::before { left: 0; top: 0; bottom: 0; height: auto; border-radius: 5px 0 0; }
+.split > li:first-child::before,.split > li:last-child::before { left: -19px; right: auto; top: 50%; width: 18px; height: 0; border: 0; border-top: 1px solid #9bb295; border-radius: 0; }
+.origin { margin-left: 0; }
+}
+@media(forced-colors:active) {
+.origin { background: Canvas; color: CanvasText; border-color: CanvasText; }
+.detail,.origin span { color: CanvasText; }
+.split::before,.split > li::before { border-color: CanvasText; }
+}
