@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LaunchArtwork } from "./launch-artwork";
 import { Icon } from "@/shared/ui/icon";
 import { ReadingGuide } from "@/shared/ui/reading-guide/reading-guide";
 import { developerJsonLd } from "../metadata";
@@ -12,14 +13,7 @@ function Source({ href, children }: { href: string; children: React.ReactNode })
 function TestSetup() {
   return <>
     <p>This checklist covers your merchant connection to Cybersource. There is no Etail test API. For Shopify or WooCommerce, follow the payment app’s test instructions alongside the relevant checks below.</p>
-    <figure className="docs-diagram" aria-label="Sandbox testing and live validation">
-      <div className="docs-diagram-heading"><Icon name="check" /><span>Two separate checks before launch</span></div>
-      <ol>
-        <li><span className="docs-diagram-owner">01 · Sandbox</span><Icon name="layers" /><strong>Prove the connection</strong><span className="docs-diagram-record">Use test data to check outcomes, interruptions and recovery. No money moves.</span></li>
-        <li><span className="docs-diagram-owner">02 · Agreed live checks</span><Icon name="shield" /><strong>Confirm the live store</strong><span className="docs-diagram-record">Verify the approved connection with an authorized real payment and record the launch decision.</span></li>
-      </ol>
-      <figcaption>A sandbox pass is evidence for review. It does not activate the merchant account or authorize launch.</figcaption>
-    </figure>
+    <LaunchArtwork />
     <dl className="docs-facts">
       <div><dt>Separate accounts</dt><dd>Use sandbox credentials, records and notifications. Keep live keys and customer payment details out of the test setup. If you only have live access, ask the integration team for a suitable test account.</dd></div>
       <div><dt>Correct environment</dt><dd>For the Cybersource flow in this guide, create sessions on <code>https://apitest.cybersource.com</code>. Confirm the environment before sending any request. Use the browser library returned by that test session.</dd></div>
@@ -48,11 +42,25 @@ function MethodChecks() {
     <summary>Digital wallets and other enabled methods<span aria-hidden="true">+</span></summary>
     <p>Check the offered methods on supported devices and browsers, including cancellation and the final verified result. A wallet button appearing on screen does not prove that a payment works.</p>
     <dl className="docs-facts">
-      <div><dt>Apple Pay</dt><dd>Verify the website domain and prepare an Apple sandbox tester, supported test device and test card using Apple’s instructions. Domain verification and the wallet test setup are separate. Repeat the required domain setup for the production store.</dd></div>
+      <div><dt>Apple Pay</dt><dd>Prepare the sandbox tester, supported device and test card, then check payment, cancellation and card fallback. Confirm production enrollment and domain verification separately. Follow the <Link href="/resources/apple-pay-integration#test-apple-pay" prefetch={false}>Apple Pay testing steps</Link>.</dd></div>
       <div><dt>Google Pay and Click to Pay</dt><dd>Follow the provider’s test mode and wallet or test-profile requirements for the enabled method. Standard card-entry test data is not a substitute for every wallet or authentication scenario.</dd></div>
       <div><dt>ACH and other methods</dt><dd>If enabled for this connection, use their own test values and confirm pending, failed and completed outcomes. Do not apply card authorization or settlement assumptions to another payment method.</dd></div>
     </dl>
     <div className="docs-context"><Source href={testingReferences.wallets}>Wallet setup and testing</Source><Source href={testingReferences.apple}>Apple Pay sandbox instructions</Source></div>
+  </details></div>;
+}
+
+function BillingChecks() {
+  return <div className="docs-details"><details>
+    <summary>Invoices and recurring billing, if used<span aria-hidden="true">+</span></summary>
+    <p>Agree a test environment and the checks for the enabled service. On a live account, creating an invoice can produce a payable link or send an email; activating a subscription can schedule charges. Do not use live activation just to preview the form.</p>
+    <dl className="docs-facts">
+      <div><dt>Invoice</dt><dd>Check the recipient, currency, items or amount, discounts, due date and expiration. If partial payments are offered, verify the minimum and remaining balance. Match each payment to its own transaction reference.</dd></div>
+      <div><dt>Subscription</dt><dd>Check the customer’s agreement, saved payment method, plan, start date, time zone, setup fee and ending condition. Test the agreed payment, failure, cancellation and reactivation scenarios. Confirm how missed payments are handled and that another app is not billing the same schedule.</dd></div>
+      <div><dt>Emails and records</dt><dd>Confirm customer reminders, payment emails and merchant alerts reach the intended recipients. Check the gateway result and any scheduled reports. Email delivery, payment processing and report generation are separate checks.</dd></div>
+    </dl>
+    <p>A form that opens, an email preview or a saved plan is not an executed payment test. Record any required payment or delivery check that remains untested as blocked, then complete separately authorized live checks where required.</p>
+    <Link prefetch={false} className="docs-text-link" href="/developers/developer-tools#payment-requests">Choose the portal billing tools</Link>
   </details></div>;
 }
 
@@ -61,5 +69,5 @@ export function TestingPage() {
     navigation={<DeveloperNavigation current="testing" />} contents={testingContents}
     heading={<span className="docs-audience">Cybersource Unified Checkout · Launch checklist</span>}
     sectionContent={{ "testing-and-launch-specifications": <TestSetup /> }}
-    sectionDetails={{ "acceptance-tests": <MethodChecks />, "customer-journey": <TestRecord /> }} />;
+    sectionDetails={{ "acceptance-tests": <><MethodChecks /><BillingChecks /></>, "customer-journey": <TestRecord /> }} />;
 }

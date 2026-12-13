@@ -1,5 +1,15 @@
 # Current work context
 
+## Authorized Apple Pay and checkout guidance release, 14 December 2026
+
+The operator authorized pushing and deploying the prepared Apple Pay, Developers artwork, Tools and related checkout-guidance candidate. All four required local release gates passed against the unchanged website source. Use the protected pull request process and the bound Netlify site’s manual Git build. Record the exact reviewed source, upstream checks, merge, deployment and hosted verification privately. Pricing, classic design, indexing policy, reference licensing and runtime boundaries remain unchanged. Private captures, provider records and the setup skill are excluded from publication. Local checks do not establish live wallet availability, booking email delivery or financial processing.
+
+## Apple Pay and checkout guidance preparation, 14 December 2026
+
+The current local candidate adds the Apple Pay integration resource and refines the five maintained Developers pages with explanatory artwork and expandable Tools troubleshooting. Related no-code, billing and Help guidance distinguishes portal access from account enablement and verified payment outcomes. The candidate contains 4,363 content pages and 4,347 search-eligible URLs. Existing indexing exclusions, pricing, legal/reference records and the classic design remain.
+
+The operator requested preparation for push, not publication. The feature branch is based on the published PR #90 source. All four required local release gates passed against this candidate: public verification, production SEO, Netlify packaging and package verification. The fresh run passed 1,326 unit tests, 633 browser checks and 1,990 accessibility checks; two mobile-only cases were intentionally skipped on desktop and exercised on mobile. Source, production export and package identities match. The local preview retains noindex and an empty sitemap. Detailed evidence, the proposed PR and private setup-skill review remain in ignored local storage. No push, merge or deployment is authorized by this preparation. No merchant payment runtime is added. Live wallet availability, booking email delivery and actual financial processing are not established by local website checks.
+
 ## Authorized Pricing and Agents release, 4 December 2026
 
 The operator authorized pushing and deploying the reviewed Pricing, Agents and three-journey candidate, including twenty related Blog refinements. Use the protected pull request process and the existing manual Netlify Git build. The four local release gates passed against the unchanged website source. Exact commit, upstream checks, deployment identity and hosted results will be recorded privately. Pricing, indexing policy, private material and account/runtime boundaries remain unchanged. Deferred booking email verification and the provider’s live no-code walkthrough are not part of this release.

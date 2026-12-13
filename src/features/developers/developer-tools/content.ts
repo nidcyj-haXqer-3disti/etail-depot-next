@@ -2,6 +2,11 @@ import type { DocArticle } from "@/shared/ui/reading-guide/types";
 
 export const developerToolReferences = {
   checkout: "https://docs.visaacceptance.com/experience/merchant/checkout/unified-checkout/get-started/",
+  invoicing: "https://developer.cybersource.com/docs/cybs/en-us/invoicing/developer/all/rest/invoicing/invoicing-ebc.html",
+  recurringPlans: "https://developer.cybersource.com/docs/cybs/en-us/recurring-billing/user/all/rest/recurring-billing-user/manage-plans/create-plan.html",
+  recurringSubscriptions: "https://developer.cybersource.com/docs/cybs/en-us/recurring-billing/user/all/rest/recurring-billing-user/manage-subscriptions/create-subscriptions-cust-token.html",
+  recurringRequirements: "https://developer.cybersource.com/docs/cybs/en-us/recurring-billing/user/all/na/RBSubscriptions/recur-bill-services-intro/recur-bill-services-prereqs.html",
+  reactivation: "https://developer.cybersource.com/docs/cybs/en-us/recurring-billing/user/all/rest/recurring-billing-user/manage-subscriptions/reactivate-subscription.html",
   sdks: "https://developer.cybersource.com/hello-world/rest-api-sdks.html",
   api: "https://developer.cybersource.com/api-reference-assets/index.html",
   sandbox: "https://developer.cybersource.com/hello-world.html",
@@ -9,16 +14,18 @@ export const developerToolReferences = {
   errors: "https://docs.visaacceptance.com/experience/merchant/checkout/unified-checkout/testing/error-handling/error-handling/",
   reasons: "https://docs.visaacceptance.com/experience/merchant/checkout/unified-checkout/testing/reason-codes/reason-codes/",
   troubleshooting: "https://docs.visaacceptance.com/experience/merchant/checkout/unified-checkout/troubleshooting/",
+  transactionId: "https://developer.cybersource.com/docs/cybs/en-us/api-fields/reference/all/so/api-fields/client-ref-info-transaction-id.html",
+  timeouts: "https://developer.cybersource.com/docs/cybs/en-us/payments/developer/ctv/rest/payments/payments-intro/timeouts-intro.html",
   transactions: "https://developer.cybersource.com/docs/cybs/en-us/txn-search/developer/all/rest/txn-search.html",
 } as const;
 
 export const developerToolsArticle: DocArticle = {
-  introduction: "Choose the tools for your connection, find the cause of a checkout problem and prepare a useful support request. Start with the task you need to complete.",
+  introduction: "Find a checkout problem, check the fix or choose the tools for your integration.",
   prerequisites: [],
   sections: [
+    { id: "troubleshooting", title: "Troubleshooting", paragraphs: ["Choose the problem you see. Keep the original order attempt and any provider reference while you investigate."] },
     { id: "integration-tools", title: "Documentation and SDKs" },
     { id: "sandbox-tools", title: "Sandbox tools" },
-    { id: "troubleshooting", title: "Find the problem", paragraphs: ["Start with where the flow stopped. Keep the original order attempt and any provider reference while you investigate."] },
     { id: "account-records", title: "Payment and account records" },
     { id: "payment-requests", title: "Optional portal payment tools", aliases: ["choose-request", "create-share", "request-result", "request-follow-up"],
       paragraphs: ["Portal tools are separate from a custom website integration. Ask the account team which options are enabled and who is permitted to use them."],
@@ -39,9 +46,9 @@ export const developerToolsArticle: DocArticle = {
 };
 
 export const developerToolsContents = [
+  { id: "troubleshooting", title: "Troubleshooting" },
   { id: "integration-tools", title: "Documentation and SDKs" },
   { id: "sandbox-tools", title: "Sandbox tools" },
-  { id: "troubleshooting", title: "Find the problem" },
   { id: "account-records", title: "Account records" },
   { id: "payment-requests", title: "Portal payment tools" },
   { id: "support-handoff", title: "Integration support" },

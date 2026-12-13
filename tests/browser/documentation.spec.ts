@@ -1,9 +1,10 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect,test } from "@playwright/test";
 import { publicPageModified } from "../../src/shared/site/public-page-revisions";
 import { openMainNavigation } from "./public-header";
 import { expectCompleteGuidePaint } from "./guide-rendering";
 import { DEVELOPER_NAVIGATION,DOCUMENTATION_REDIRECTS } from "../../src/shared/site/developer-paths";
-const pages=[...DEVELOPER_NAVIGATION.map(page=>({href:page.href,label:page.label,group:"Developers"})),{href:"/resources/merchant-account-setup",label:"Merchant account setup",group:"Resources"}];
+const pages=[...DEVELOPER_NAVIGATION.map(page=>({href:page.href,label:page.label,group:"Developers"})),{href:"/resources/merchant-account-setup",label:"Merchant account setup",group:"Resources"},{href:"/resources/apple-pay-integration",label:"Apple Pay integration",group:"Resources"}];
 
 test("the consolidated pages retain navigation, accessible sections and exact metadata",async({page})=>{
  for(const item of pages){
@@ -186,7 +187,10 @@ test("testing and tools work without JavaScript or an embedded provider connecti
  try{
   await plain.goto('http://127.0.0.1:3100/developers/testing');
   await expect(plain.locator('.docs-section > h2')).toHaveCount(6);
-  await expect(plain.getByRole('figure',{name:'Sandbox testing and live validation'}).locator('li')).toHaveCount(2);
+  const launch = plain.getByRole('figure',{name:'Sandbox testing and live validation'});
+  await expect(launch.getByRole('list',{name:'Launch checkpoints'}).locator('li')).toHaveCount(3);
+  await expect(launch).toContainText('Separately authorized live checks');
+  await expect(launch).toContainText('Failed or blocked? Correct the issue and retest before proceeding.');
   await expect(plain.locator('.docs-section > .docs-outcome')).toHaveCount(6);
   await expect(plain.locator('#acceptance-tests > .docs-facts')).toContainText('in either order, together and more than once');
   const record=plain.locator('#customer-journey details');
@@ -198,7 +202,8 @@ test("testing and tools work without JavaScript or an embedded provider connecti
   expect(await methods.evaluate(element => Boolean(element.compareDocumentPosition(document.querySelector('#acceptance-tests > .docs-facts')!) & Node.DOCUMENT_POSITION_PRECEDING))).toBe(true);
   await methods.locator('summary').focus();await plain.keyboard.press('Enter');
   await expect(methods).toHaveAttribute('open','');
-  await expect(methods).toContainText('Domain verification and the wallet test setup are separate.');
+  await expect(methods).toContainText('Confirm production enrollment and domain verification separately.');
+  await expect(methods.getByRole('link',{name:'Apple Pay testing steps',exact:true})).toHaveAttribute('href','/resources/apple-pay-integration#test-apple-pay');
   await plain.locator('#customer-journey').getByRole('link',{name:'Find the right records and tools',exact:true}).click();
   await expect(plain).toHaveURL(/\/developers\/developer-tools#account-records$/);
   await expect(plain.locator('#account-records > h2')).toBeInViewport();
@@ -217,7 +222,7 @@ test("testing and tools work without JavaScript or an embedded provider connecti
   await expect(lookup).toContainText('An empty search result does not establish that a payment failed');
   await expect(plain.locator('#integration-tools')).toContainText('No API integration with the Back Office Operations Portal is required for standard merchant checkout.');
   await expect(plain.locator('#sandbox-tools').getByRole('link',{name:'Open sandbox utilities',exact:true})).toHaveAttribute('href','https://developer.cybersource.com/hello-world.html');
-  const hosted=plain.locator('#payment-requests details');await hosted.locator('summary').click();
+  const hosted=plain.locator('#payment-requests details').filter({hasText:'If hosted payment requests are enabled'});await hosted.locator('summary').click();
   await expect(hosted).toContainText('A QR code opens the same hosted destination');
   await expect(plain.locator('main form,main input,main iframe,main pre')).toHaveCount(0);
   expect(vendorRequests).toEqual([]);
@@ -252,7 +257,8 @@ test("launch support retains the original attempt and a useful handoff",async({p
  await expect(page.locator('#support-handoff')).toContainText('timestamp with time zone');
  await expect(page.locator('#support-handoff')).toContainText('Remove card numbers, security codes, passwords');
  await expect(page.locator('#support-handoff').getByRole('link',{name:'Contact integration support',exact:true})).toHaveAttribute('href','/company/contact#integration');
- await expect(page.locator('#payment-requests')).toContainText('Do not assume Pay by Link or invoicing is included because you can sign in.');
+ await expect(page.locator('#payment-requests')).toContainText('Ask the account team which options are enabled and who is permitted to use them.');
+ await expect(page.locator('#payment-requests').getByRole('figure', { name: 'Ways to take payments in the Business Center' })).toContainText('Confirm the tool and payment method are enabled before using them.');
 });
 
 test("Cybersource reference is readable without JavaScript and never loads payment fields",async({browser,page})=>{
@@ -558,11 +564,22 @@ test("account guide screenshots start before layout on direct links and refresh"
    if (refresh) await page.reload({ waitUntil: "commit" });
    else await page.goto("/resources/merchant-account-setup#registration-email", { waitUntil: "commit" });
    await expect.poll(async () => {
-    const cached = await page.locator(".docs-article figure img").evaluateAll(images => images.flatMap(image =>
-     image instanceof HTMLImageElement && image.complete && image.naturalWidth === 1280
-      ? [new URL(image.currentSrc || image.src).pathname] : []));
+    const cached = await page.evaluate(() => {
+     const decoded = [...document.querySelectorAll(".docs-article figure img")].flatMap(image =>
+      image instanceof HTMLImageElement && image.complete && image.naturalWidth === 1280
+       ? [new URL(image.currentSrc || image.src).pathname] : []);
+     // WebKit can finish cached preloads before parsing the image elements.
+     const preloaded = performance.getEntriesByType("resource").flatMap(entry => {
+      const resource = entry as PerformanceResourceTiming;
+      const path = new URL(resource.name).pathname;
+      return resource.initiatorType === "link" && resource.responseEnd > 0
+       && /^\/_next\/static\/media\/(?:welcome|registration|blank-registration)\.[^/]+\.jpg$/.test(path)
+       ? [path] : [];
+     });
+     return [...decoded, ...preloaded];
+    });
     return new Set([...requestedScreenshots, ...cached]).size;
-   }, { message: "All three account screenshots must start or already be decoded before layout or hydration, including on refresh" }).toBe(3);
+   }, { message: "All three account screenshots must start or finish preloading before layout or hydration, including on refresh" }).toBe(3);
   } finally { releaseResources(); }
   await page.waitForLoadState("load");
   expect(logoRequested, "The small logo must be embedded, with no separate image request").toBe(false);
@@ -653,4 +670,194 @@ test("Resources connect application access, platform launch checks and troublesh
  await question.getByRole('link',{name:'Tools',exact:true}).click();
  await expect(page).toHaveURL(/\/developers\/developer-tools#troubleshooting$/);
  await expect(page.locator('#troubleshooting > h2')).toBeInViewport();
+});
+
+
+test("Apple Pay guide preserves the file handoff, wallet scope and readable phone layout", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.goto("/resources/apple-pay-integration#verify-domain");
+  await expect(page.locator("#verify-domain > h2")).toBeInViewport();
+  await expect(page.locator("#verify-domain")).toContainText("HTTP 200");
+  await expect(page.locator("#verify-domain")).toContainText("enter the matching domain name");
+  const domain = page.getByRole("figure", { name: "Apple Pay verification file location" });
+  await expect(domain).toContainText("https://checkout.example.com/.well-known/apple-developer-merchantid-domain-association");
+  await page.reload();
+  await expect(page.locator("#verify-domain > h2")).toBeInViewport();
+  const device = page.getByText("Prepare the Apple test device", { exact: true });
+  await device.focus(); await page.keyboard.press("Enter");
+  await expect(device.locator("..")).toHaveAttribute("open", "");
+  await expect(page.locator("#confirm-account")).toContainText("sandbox servers");
+  await expect(page.locator("#confirm-account")).toContainText("test checkout through step 5");
+  await expect(page.locator("#confirm-account")).toContainText("screenshot below shows a sandbox account");
+  await expect(page.locator("#enable-checkout")).toContainText("Test checkout");
+  await expect(page.locator("#enable-checkout")).toContainText("preserve other enabled methods");
+  await expect(page.locator("main form, main iframe, main input")).toHaveCount(0);
+  await expect(page.locator('#go-live a[href="/developers/testing#production-readiness"]')).toBeAttached();
+  await expect(page.locator("#enroll-apple-pay")).toContainText("Download the Apple Pay verification certificate here.");
+  await expect(page.locator("#enroll-apple-pay")).toContainText("Edit");
+  const screenshot = page.getByRole("link", { name: "Enlarge Apple Pay setup in Business Center", exact: true });
+  await expect(screenshot.locator("img")).toHaveAttribute("loading", "eager");
+  await expect(screenshot.locator("img")).toHaveAttribute("width", "1189");
+  await expect(screenshot.locator("img")).toHaveAttribute("height", "1179");
+  await expect.poll(() => screenshot.locator("img").evaluate(image => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth === 1189)).toBe(true);
+  await screenshot.click();
+  const dialog = page.getByRole("dialog", { name: "Apple Pay setup in Business Center", exact: true });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("button", { name: "Close", exact: true })).toBeFocused();
+  await expect.poll(() => dialog.locator("img").evaluate(image => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth === 1189)).toBe(true);
+  expect((await new AxeBuilder({ page }).include("dialog[open]").analyze()).violations).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toBeVisible();
+  await expect(screenshot).toBeFocused();
+  for (const width of [320, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+  }
+  const audit = await new AxeBuilder({ page }).include("main").analyze();
+  expect(audit.violations).toEqual([]);
+  expect(audit.incomplete.filter(({ id }) => id === "aria-prohibited-attr")).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+test("Apple Pay instructions and disclosures remain usable without JavaScript", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  try {
+    const page = await context.newPage();
+    await page.goto("/resources/apple-pay-integration");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Apple Pay integration");
+    const summary = page.getByText("Keep payment and order checks in place", { exact: true });
+    await summary.focus(); await page.keyboard.press("Enter");
+    await expect(summary.locator("..")).toHaveAttribute("open", "");
+    await expect(summary.locator("..")).toContainText("do not submit it again as a new payment");
+    const screenshot = page.getByRole("link", { name: "Enlarge Apple Pay setup in Business Center", exact: true });
+    const imageUrl = await screenshot.getAttribute("href");
+    const imageResponse = await page.request.get(imageUrl!);
+    expect(imageResponse.status()).toBe(200);
+    expect(imageResponse.headers()["content-type"]).toContain("image/jpeg");
+    await screenshot.click();
+    await expect(page).toHaveURL(url => url.pathname === imageUrl);
+    await page.goBack();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Apple Pay integration");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+    await page.getByRole("link", { name: "Review the launch handoff", exact: true }).click();
+    await expect(page).toHaveURL(/\/developers\/testing#production-readiness$/);
+    await expect(page.locator("#production-readiness > h2")).toBeInViewport();
+  } finally { await context.close(); }
+});
+
+
+test("Tools problems are easy to scan, expand and link on each viewport", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.goto("/developers/developer-tools");
+  await expect(page.locator(".docs-section").first()).toHaveAttribute("id", "troubleshooting");
+  const problems = page.locator("#troubleshooting > div > details");
+  await expect(problems).toHaveCount(7);
+  await expect(page.locator("#troubleshooting details[open]")).toHaveCount(0);
+  for (let i = 0; i < await problems.count(); i++) {
+    const problem = problems.nth(i);
+    const summary = problem.locator(":scope > summary");
+    await summary.focus(); await page.keyboard.press("Enter");
+    await expect(problem).toHaveAttribute("open", "");
+    await expect(problem.getByText("Confirm the result", { exact: true })).toBeVisible();
+    await expect(problem.getByRole("link", { name: "Link to this problem", exact: true })).toBeVisible();
+    await summary.focus(); await page.keyboard.press("Space");
+    await expect(problem).not.toHaveAttribute("open");
+  }
+  for (const width of [320, 390, 768, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+    for (const summary of await problems.locator(":scope > summary").all()) {
+      expect((await summary.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    }
+  }
+  expect((await new AxeBuilder({ page }).include("#troubleshooting").analyze()).violations).toEqual([]);
+  for (const id of ["session-rejected", "payment-form-missing", "wallet-missing", "sdk-error", "payment-result-unknown", "notification-missing"]) {
+    await page.goto(`/developers/developer-tools#${id}`);
+    const body = page.locator(`#${id}`);
+    await expect(body.locator("..")).toHaveAttribute("open", "");
+    await expect(body.locator("..").locator(":scope > summary")).toBeInViewport();
+  }
+  await page.goto("/developers/developer-tools#wallet-missing");
+  await page.locator("#wallet-missing").getByRole("link", { name: "Follow the Apple Pay setup guide", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Apple Pay integration");
+  await page.goBack();
+  await expect(page.locator("#wallet-missing").locator("..")).toHaveAttribute("open", "");
+  await page.goto("/developers/developer-tools");
+  const sessionProblem = page.locator("#session-rejected").locator("..");
+  await sessionProblem.locator(":scope > summary").click();
+  await sessionProblem.getByRole("link", { name: "Check the session request", exact: true }).click();
+  await expect(page).toHaveURL(/\/developers\/api-reference#create-session$/);
+  await page.goBack();
+  await expect(sessionProblem).toHaveAttribute("open", "");
+  await sessionProblem.locator(":scope > summary").click();
+  await expect(sessionProblem).not.toHaveAttribute("open");
+  await page.goForward();
+  await expect(page).toHaveURL(/\/developers\/api-reference#create-session$/);
+  await page.goBack();
+  await expect(sessionProblem).not.toHaveAttribute("open");
+  expect(errors).toEqual([]);
+});
+
+test("duplicate-request guidance keeps unknown payments in recovery and fits each viewport", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.goto("/developers/developer-tools#duplicate-request");
+  const section = page.locator("#duplicate-request");
+  await expect(section.locator("..")).toHaveAttribute("open", "");
+  await expect(section.locator("..").locator(":scope > summary")).toBeInViewport();
+  await expect(section).toContainText("Confirm the original result first");
+  await expect(section).toContainText("If a Payments API response");
+  const fields = section.locator("summary").filter({ hasText: "Which ID should change?" });
+  await fields.focus(); await page.keyboard.press("Enter");
+  await expect(fields.locator("..")).toHaveAttribute("open", "");
+  await expect(fields.locator("..")).toContainText("not when replaying an uncertain request");
+  await expect(fields.locator("..")).toContainText("Do not remove the field or send an empty value");
+  await expect(fields.locator("..")).toContainText("do not add a second Payments API call");
+  const checks = section.locator("summary").filter({ hasText: "Test the fix before release" });
+  await checks.click();
+  await expect(checks.locator("..")).toHaveAttribute("open", "");
+  for (const width of [320, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+  }
+  expect((await new AxeBuilder({ page }).include("#duplicate-request").analyze()).violations).toEqual([]);
+  await section.getByRole("link", { name: "Follow the payment recovery procedure", exact: true }).click();
+  await expect(page).toHaveURL(/\/developers\/api-reference#uncertain-result$/);
+  await expect(page.locator("#uncertain-result > h2")).toBeInViewport();
+  await page.goBack();
+  await expect(fields.locator("..")).toHaveAttribute("open", "");
+  await expect(checks.locator("..")).toHaveAttribute("open", "");
+  await page.reload();
+  await expect(section.locator("..")).toHaveAttribute("open", "");
+  await expect(section.locator("..").locator(":scope > summary")).toBeInViewport();
+  expect(errors).toEqual([]);
+});
+
+test("duplicate-request instructions remain accessible without JavaScript", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  try {
+    const page = await context.newPage();
+    await page.goto("/developers/developer-tools#duplicate-request");
+    const section = page.locator("#duplicate-request");
+    await expect(section.locator("..")).toHaveAttribute("open", "");
+    await page.reload();
+    const problem = section.locator("..");
+    const summary = problem.locator(":scope > summary");
+    // With scripts disabled, browsers can restore a closed details state on
+    // reload. Its native summary must remain reachable and reopen with a key.
+    await expect(summary).toBeInViewport();
+    if (await problem.getAttribute("open") === null) {
+      await summary.focus(); await page.keyboard.press("Enter");
+    }
+    await expect(problem).toHaveAttribute("open", "");
+    const checks = section.locator("summary").filter({ hasText: "Test the fix before release" });
+    await checks.focus(); await page.keyboard.press("Enter");
+    await expect(checks.locator("..")).toHaveAttribute("open", "");
+    await expect(checks.locator("..")).toContainText("Never run this replay check in live mode");
+    await section.getByRole("link", { name: "Prepare the integration support request", exact: true }).click();
+    await expect(page.locator("#support-handoff > h2")).toBeInViewport();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+  } finally { await context.close(); }
 });

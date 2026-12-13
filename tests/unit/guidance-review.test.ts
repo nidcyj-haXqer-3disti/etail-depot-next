@@ -133,7 +133,7 @@ test("all plan citations map to current page sources and report changes outside 
   const map = loadGuidanceMap(root);
   expect(map.plans).toHaveLength(27);
   expect(new Set(map.plans.flatMap(plan => plan.sourceUrls)).size).toBe(48);
-  expect(Object.keys(taskPlanSourceMap)).toHaveLength(21);
+  expect(Object.keys(taskPlanSourceMap)).toHaveLength(22);
   const file = "src/features/services/refunds/content.ts";
   const result = guidanceImpact(map,[file]);
   expect(result.workflows).toEqual([]);

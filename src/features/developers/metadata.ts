@@ -4,7 +4,7 @@ const descriptions = {
   "getting-started": "Connect your approved Trolleys merchant account to Shopify, WooCommerce or a custom website. Confirm gateway access, follow your setup guide and test before launch.",
   "api-reference": "Build a custom Cybersource checkout for your Trolleys merchant account: sessions, hosted fields, verified order results, notifications and payment recovery.",
   "webhooks": "Connect Cybersource payment notifications with your implementation team. Verify deliveries, save receipts and recover missing results without duplicate order actions.",
-  "developer-tools": "Find Cybersource SDKs and test tools, troubleshoot checkout and payment notifications, and prepare a useful Trolleys integration support request.",
+  "developer-tools": "Find Cybersource SDKs and test tools, resolve DUPLICATE_REQUEST errors, troubleshoot checkout and prepare a Trolleys integration support request.",
   "testing": "Test Cybersource checkout outcomes, wallets and recovery. Record the evidence, verify the approved live connection and prepare your team for launch.",
   "sdks": "Etail SDKs, installation instructions and code examples will be available here.",
   "changelog": "Updates to Etail APIs and developer tools will be published here.",

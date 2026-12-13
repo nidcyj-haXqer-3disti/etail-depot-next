@@ -100,6 +100,7 @@ src/features/  [BUSINESS] Content and UI owned by each business area
 │   ├── guides/
 │   ├── help/
 │   ├── integrations/
+│   │   ├── apple-pay/  Unified Checkout enrollment, domains and wallet checks
 │   │   ├── no-coding/
 │   │   │   └── assets/  Reviewed Pay by Link screenshots
 │   │   ├── shopify/
@@ -204,6 +205,7 @@ src/app/  [TECHNICAL] URL entry points that compose business features
 │   │           └── [code]/
 │   ├── help/
 │   ├── merchant-account-setup/
+│   ├── apple-pay-integration/
 │   ├── no-coding-integration/
 │   ├── shopify-gateway-integration/
 │   └── woocommerce-gateway-integration/
@@ -306,7 +308,7 @@ The navigation label, public address and source folder serve different purposes.
 | Switch merchant services | `/use-cases/switch-merchant-services` | `src/features/use-cases/switch-merchant-services/` |
 | Merchant account setup | `/resources/merchant-account-setup` | `src/features/resources/merchant-account-setup/` |
 | Developers | `/developers/getting-started`, `/developers/api-reference`, `/developers/sdks`, `/developers/webhooks`, `/developers/testing`, `/developers/developer-tools`, `/developers/changelog`, `/developers/api-status` | `src/features/developers/` |
-| Checkout integration guides | `/resources/shopify-gateway-integration`, `/resources/woocommerce-gateway-integration`, `/resources/no-coding-integration` | `src/features/resources/integrations/shopify/`, `src/features/resources/integrations/woocommerce/`, `src/features/resources/integrations/no-coding/` |
+| Checkout integration guides | `/resources/shopify-gateway-integration`, `/resources/woocommerce-gateway-integration`, `/resources/no-coding-integration`, `/resources/apple-pay-integration` | `src/features/resources/integrations/shopify/`, `src/features/resources/integrations/woocommerce/`, `src/features/resources/integrations/no-coding/`, `src/features/resources/integrations/apple-pay/` |
 | Help and guide directory | `/resources/help`, `/resources/guides` | `src/features/resources/help/`, `src/features/resources/guides/` |
 | Payment code references | `/resources/guides/iso-20022` and `/resources/guides/iso-8583`, including their generated reference addresses | `src/features/resources/references/` |
 | Blog and articles | `/company/blog` and the article URLs in [the Blog path list](../src/shared/site/blog-paths.ts). Search eligibility uses that same list and the [public inventory](../src/shared/site/public-page-inventory.ts). | `src/features/company/blog/` |

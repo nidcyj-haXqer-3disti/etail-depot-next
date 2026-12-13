@@ -1,0 +1,98 @@
+.problems {
+  margin: 24px 0;
+  border-top: 1px solid var(--docs-line);
+}
+
+.problem {
+  border-bottom: 1px solid var(--docs-line);
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 64px;
+  padding: 18px 0;
+  list-style: none;
+  cursor: pointer;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.summary code {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--docs-muted);
+}
+
+.summary > span {
+  flex: none;
+  width: 20px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.problem[open] > .summary > span {
+  transform: rotate(45deg);
+}
+
+.summary:hover h3,
+.permalink:hover {
+  color: #006d5e;
+}
+
+.summary:focus-visible,
+.permalink:focus-visible {
+  outline: 2px solid var(--docs-ink);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.body {
+  /* Keep the problem title visible when a saved link opens its contents. */
+  scroll-margin-top: 112px;
+  padding-bottom: 20px;
+  min-width: 0;
+}
+
+.body > p {
+  margin: 0 0 18px;
+  color: var(--docs-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.body > h4 {
+  margin: 24px 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.body > a {
+  margin-right: 20px;
+}
+
+.body > .permalink {
+  display: table;
+  padding-block: 12px;
+  margin-top: 12px;
+  color: var(--docs-muted);
+  font-size: 12px;
+  line-height: 20px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

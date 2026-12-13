@@ -5,6 +5,7 @@ import { CORE_PUBLIC_PATHS, isPublicContentPath } from "./public-page-inventory.
  * Every core route must be recorded explicitly; no inherited or guessed dates.
  */
 export const CORE_PAGE_MODIFIED = {
+  "/resources/apple-pay-integration": "2026-12-13",
   "/company/blog/ach-customer-selected-bank-account": "2026-12-03",
   "/company/blog/bank-verification-cost-data-permissions": "2026-12-03",
   "/company/blog/ach-microdeposit-abuse-merchant-controls": "2026-12-05",
@@ -624,8 +625,8 @@ export const CORE_PAGE_MODIFIED = {
   "/company/blog/payment-service-providers-freeze-funds-without-justification": "2026-11-17",
   "/company/blog/payment-service-providers-holding-merchant-payouts": "2026-11-17",
   "/company/blog/when-your-money-stops-moving": "2026-11-17",
-  "/use-cases/no-code-checkout-experience": "2026-12-05",
-  "/developers/getting-started": "2026-12-06",
+  "/use-cases/no-code-checkout-experience": "2026-12-13",
+  "/developers/getting-started": "2026-12-13",
   "/developers/api-reference": "2026-12-13",
   "/developers/sdks": "2026-12-01",
   "/developers/webhooks": "2026-12-13",
@@ -654,7 +655,7 @@ export const CORE_PAGE_MODIFIED = {
   "/company/security": "2026-11-05",
   "/services/payment-facilitator": "2026-11-05",
   "/company/contact": "2026-11-11",
-  "/resources/help": "2026-12-06",
+  "/resources/help": "2026-12-13",
   "/resources/guides": "2026-11-13",
   "/resources/woocommerce-gateway-integration": "2026-12-13",
   "/resources/shopify-gateway-integration": "2026-12-13",

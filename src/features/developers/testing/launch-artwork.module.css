@@ -1,0 +1,17 @@
+.checkpoints { list-style: none; padding: 0; margin: 0; }
+.checkpoints > li { position: relative; display: grid; grid-template-columns: 32px minmax(0,1fr); gap: 16px; padding-bottom: 24px; }
+.checkpoints > li:last-child { padding-bottom: 0; }
+.checkpoints > li:not(:last-child)::before { content: ""; position: absolute; top: 33px; bottom: 0; left: 15px; border-left: 1px solid #a7bd9d; }
+.marker { display: grid; place-items: center; position: relative; width: 32px; height: 32px; border: 1px solid #bbcdaf; border-radius: 50%; background: #fff; font-size: 12px; font-weight: 500; }
+.checkpoints .title { margin-top: 5px; }
+.checkpoints .description { margin-top: 5px; }
+.retest { display: flex; align-items: flex-start; gap: 10px; border-top: 1px solid #d0ddc8; padding-top: 18px; margin: 20px 0 0; font-size: 13px; line-height: 1.7; color: var(--art-muted); }
+.retest svg { width: 17px; height: 17px; flex: none; margin-top: 3px; }
+@container(max-width:480px) {
+.checkpoints > li { gap: 12px; }
+}
+@media(forced-colors:active) {
+.marker { background: Canvas; color: CanvasText; border-color: CanvasText; }
+.retest { color: CanvasText; }
+.checkpoints > li::before,.retest { border-color: CanvasText; }
+}

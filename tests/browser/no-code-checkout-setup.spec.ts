@@ -19,10 +19,15 @@ test("no-code setup is readable, accessible and does not load a payment runtime"
   await expect(setup.locator("h3")).toHaveText(["Open Pay by Link", "Create your payment link", "Share the link or QR code", "Check the payment"]);
   await expect(setup.getByRole("link", { name: "No-code integration", exact: true })).toHaveAttribute("href", "/resources/no-coding-integration");
   await expect(setup.getByRole("link", { name: /Cybersource Business Center/ })).toHaveAttribute("href", "https://businesscenter.cybersource.com");
+  await expect(page.locator("#checkout-options h3")).toHaveText(["Share a payment link.", "Send a customer an invoice.", "Collect payments on a schedule."]);
+  await expect(page.locator("#invoicing").getByRole("link", { name: "See invoice guidance", exact: true })).toHaveAttribute("href", "/developers/developer-tools#payment-requests");
+  await expect(page.locator("#recurring-billing").getByRole("link", { name: "See recurring billing guidance", exact: true })).toHaveAttribute("href", "/developers/developer-tools#payment-requests");
   await expect(page.locator("main input, main form, main iframe")).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Pay online", exact: true })).toBeDisabled();
-  await expect(page.locator("#checkout-status")).toHaveText("Preview only. Payments are not available yet.");
-  await expect(page.locator("[data-qr-placeholder]")).toContainText("QR code pending");
+  const artwork = page.locator("[data-checkout-preview]");
+  await expect(artwork.locator("button, input, form, iframe, a")).toHaveCount(0);
+  await expect(artwork.getByRole("img", { name: /^Checkout design preview/ })).toBeVisible();
+  await expect(page.locator("#checkout-status")).toHaveText("Preview only. This page does not take payments.");
+  await expect(artwork.getByLabel("Ways to open the hosted checkout")).toContainText("Payment linkQR code");
   await expect(setup).not.toContainText(/shared secret|API key|key file path|capture context/i);
   await page.reload();
   await expect(page.locator("#checkout-setup-title")).toBeInViewport();
@@ -64,7 +69,7 @@ test("no-code checkout belongs to Use cases in the text-only header and branded 
   await expect(headerLink).toHaveAttribute("href", path);
   await expect(headerLink.locator("img, svg, .inline-brand-image")).toHaveCount(0);
   const resources = navigation.locator("details").filter({ has: page.locator("summary").filter({ hasText: /^Resources$/ }) });
-  await expect(resources.locator("a")).toHaveText(["Merchant account setup", "No-code integration", "Shopify integration", "WooCommerce integration", "Guides", "Help center"]);
+  await expect(resources.locator("a")).toHaveText(["Merchant account setup", "No-code integration", "Shopify integration", "WooCommerce integration", "Apple Pay integration", "Guides", "Help center"]);
   await headerLink.click();
   await expect(page).toHaveURL(new RegExp(path + "$"));
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Accept payments with a link or QR code.");
