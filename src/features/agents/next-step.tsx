@@ -86,7 +86,7 @@ export function NextStep() {
   return <section id="next-step" className={styles.helper} aria-labelledby="next-step-title">
     <div className={styles.intro}>
       <h1 id="next-step-title">Trolleys for Agents</h1>
-      <p>Plan a provider switch, another store or checkout after approval. Get steps and source guides for your assistant or team.</p>
+      <p>Plan your next step with Trolleys, Etail Depot’s merchant payment service. Get steps and source guides for a provider switch, another store or checkout after approval.</p>
       <p className={styles.privacy}>No account details needed. Your choices stay in your browser until you copy or save your brief.</p>
     </div>
     <div className={styles.panel} data-setup-ready={ready ? "true" : "false"}>

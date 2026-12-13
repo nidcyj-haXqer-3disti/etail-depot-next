@@ -5,7 +5,7 @@ export const shopifyStorefrontHandoffArticle: BlogArticle = {
   title: "The new Shopify theme has to preserve the sale.",
   description: "A theme preview can look right while a product option, cart instruction or checkout extension no longer carries the customer’s choice into the order.",
   summary: "Judge a Shopify theme or payment change by the complete purchase it preserves, including product apps, cart drawers, accelerated routes and checkout extensions.",
-  searchTitle: "Testing Shopify themes, cart drawers and product apps before checkout changes",
+  searchTitle: "Shopify Checkout Changes: Test Themes, Cart Drawers and Apps",
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   relatedPaths: ["/company/blog/choosing-an-ecommerce-shopping-cart-for-your-store", "/company/blog/product-page-wallet-checkout-cart"],
   sections: [

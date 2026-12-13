@@ -4,7 +4,7 @@ import { publicPageJsonLd } from "@/shared/seo/structured-data-builders";
 import { publicCompanyDescription } from "@/shared/site/legal-identity";
 import { blogArticles, type BlogArticle } from "./content";
 
-export const pageDetails = { title: "Merchant payments Blog", description: "Articles from Etail Depot on accepting payments, merchant accounts, payment holds and working with a payment provider." } as const;
+export const pageDetails = { title: "Merchant payments Blog", description: "Articles from Etail Depot on choosing payment providers, managing merchant accounts, connecting checkout and handling everyday payment questions." } as const;
 export const metadata = publicPageMetadata("/company/blog", pageDetails);
 export const pageJsonLd = () => publicPageJsonLd("/company/blog", pageDetails, publicCompanyDescription, "Blog", blogArticles.length ? {
   id: "articles", name: "Etail Depot articles", items: blogArticles.map(article => ({ name: article.title, path: article.path })),

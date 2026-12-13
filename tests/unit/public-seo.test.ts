@@ -97,7 +97,7 @@ describe("reviewed public metadata", () => {
   it("keeps the reviewed Home and software platform metadata distinct", () => {
     expect(PUBLIC_PAGES["/"]).toEqual({
       title: "Merchant Services for Businesses and Platforms",
-      description: "Merchant services for US businesses and software platforms. Credit card processing, ACH payments, online checkout and payout reporting.",
+      description: "Trolleys, an Etail Depot service, provides card and ACH payments for US businesses and software platforms, with checkout and merchant account support.",
     });
     for (const changes of [{}, ...rejectedEnvironments.map(([, changes]) => changes)]) {
       stubEnvironment(changes);
@@ -105,7 +105,7 @@ describe("reviewed public metadata", () => {
       expect(metadata.robots).toEqual(pageRobots("/use-cases/software-platforms"));
       expect(metadata.alternates).toEqual({ canonical: `${canonicalOrigin}/use-cases/software-platforms` });
       expect(metadata.title).toEqual({ absolute: "Merchant Services for Software Platforms | Etail Depot" });
-      expect(metadata.description).toBe("Merchant accounts, credit card processing, checkout and reporting for software platforms, with guidance on integration and merchant eligibility.");
+      expect(metadata.description).toBe("Connect your software to Trolleys merchant accounts, checkout and payment reporting. Plan merchant onboarding, integration access and support.");
       expect(metadata.openGraph).toMatchObject({ url: `${canonicalOrigin}/use-cases/software-platforms` });
       expect(publicSitemap().some(entry => entry.url.endsWith("/use-cases/software-platforms"))).toBe(publicIndexingEnabled());
     }
@@ -210,9 +210,9 @@ describe("reviewed public metadata", () => {
     stubEnvironment();
     expect(Object.keys(PUBLIC_PAGE_MODIFIED)).toEqual(publicPaths);
     expect(PUBLIC_PAGE_MODIFIED["/resources/guides"]).toBe("2026-11-13");
-    expect(PUBLIC_PAGE_MODIFIED["/services/merchant-services"]).toBe("2026-12-05");
+    expect(PUBLIC_PAGE_MODIFIED["/services/merchant-services"]).toBe("2026-12-13");
     expect(PUBLIC_PAGE_MODIFIED["/resources/help"]).toBe("2026-12-06");
-    expect(PUBLIC_PAGE_MODIFIED["/"]).toBe("2026-12-05");
+    expect(PUBLIC_PAGE_MODIFIED["/"]).toBe("2026-12-13");
     expect(PUBLIC_PAGE_MODIFIED["/services/card-services"]).toBe("2026-11-01");
     for (const date of Object.values(PUBLIC_PAGE_MODIFIED)) {
       expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/);

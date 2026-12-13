@@ -11,7 +11,7 @@ function Source({ href, children }: { href: string; children: React.ReactNode })
 
 function IntegrationTools() {
   return <>
-    <p>These are provider resources for your merchant application. Etail does not provide a separate API or SDK for this connection. No API integration with the Back Office Operations Portal is required for standard merchant checkout.</p>
+    <p>These are Cybersource resources for your checkout integration. Etail does not provide a separate API or SDK for this connection. No API integration with the Back Office Operations Portal is required for standard merchant checkout.</p>
     <dl className="docs-facts">
       <div><dt>Build the checkout flow</dt><dd>Use the current Unified Checkout guide for the server session, browser library and payment result.<br /><Source href={developerToolReferences.checkout}>Official Unified Checkout guide</Source></dd></div>
       <div><dt>Make server requests</dt><dd>Choose the official REST SDK for your server language. Check its current release, authentication support and installation instructions. Samples are a starting point; they do not supply your complete order, recovery or security system.<br /><Source href={developerToolReferences.sdks}>Cybersource REST SDKs and samples</Source></dd></div>

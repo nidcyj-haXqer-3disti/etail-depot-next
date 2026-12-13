@@ -6,9 +6,9 @@ export const payoutsContent = {
     "kind": "payouts",
     "label": "Payouts",
     "title": "Merchant Payouts and Bank Deposits",
-    "description": "Understand what makes up your merchant payout. Follow included payments, fees, refunds and account adjustments through to the deposit in your bank.",
+    "description": "Follow funding from your customer payments to your bank with Trolleys, an Etail Depot service. Review the sales, fees and adjustments behind each merchant payout.",
     "heading": "From customer payments to your bank.",
-    "intro": "See the payments and adjustments behind each payout. Follow the amount from your account records to the deposit at your bank.",
+    "intro": "With Trolleys, an Etail Depot service, follow your customer payments through to your business bank account. See the sales, fees and adjustments behind each merchant payout.",
     "action": {
       "label": merchantAccountGuidance.entryLabel,
       "href": hostedServices.payments.registrationUrl
