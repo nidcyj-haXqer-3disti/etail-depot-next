@@ -5,9 +5,9 @@ export const chargebackArticle: BlogArticle = {
   path: "/company/blog/what-is-a-chargeback",
   title: "The sale was finished. Then came the chargeback.",
   description: "A chargeback can reverse all or part of a card payment after a sale. Understand the difference from a refund, what evidence matters and how to avoid paying twice.",
-  summary: "You shipped the order and recorded the sale. A dispute brings both back to your desk. What matters now is the claim, the records and what happens to the money.",
-  searchTitle: "What is a chargeback? Refunds, evidence and merchant response",
-  relatedPaths: ["/company/blog/credit-notes", "/company/blog/write-delivery-promise"],
+  summary: "A chargeback reverses all or part of a card payment through the card issuer. Check the deadline, match the claim to the order and look for a prior refund.",
+  searchTitle: "What is a chargeback? How merchants can respond",
+  relatedPaths: ["/company/blog/customer-communication-during-chargeback", "/company/blog/chargeback-representment"],
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [],
   sources: [

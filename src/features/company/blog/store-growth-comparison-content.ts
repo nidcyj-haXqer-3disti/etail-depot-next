@@ -7,7 +7,7 @@ export const storeGrowthComparisonArticle: BlogArticle = {
   summary: "A larger total can contain a smaller existing business. Keep store identity and reporting definitions consistent so growth leads to the right decision.",
   searchTitle: "Comparing Payment Growth Across the Same Stores and DBAs",
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
-  relatedPaths: ["/company/blog/payment-analytics", "/company/blog/merchant-id"],
+  relatedPaths: ["/company/blog/payment-analytics", "/company/blog/compare-sales-channels-payment-records"],
   sections: [
     { id: "two-results-one-total", title: "The total and the existing stores tell different stories" },
     { id: "keep-the-business-identifiable", title: "A new account number is not a new store" },

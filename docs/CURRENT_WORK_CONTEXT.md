@@ -1,5 +1,13 @@
 # Current work context
 
+## Merchant guidance and hosted checkout preparation, 14 December 2026
+
+This local candidate builds on PR #91. It updates Home, Online businesses, Switch merchant services, Disputes, the Blog index, 49 articles and 12 ISO 20022 page titles. The former payment link guide now leads to the matching article and preserves six section bookmarks.
+
+The operator also requested the No code checkout experience include the approved Cybersource payment link and matching QR code. The visitor chooses at least $1 USD on Cybersource. Etail Depot receives any completed payment. No product or automatic refund is offered. The website collects no payment details. The classic design, merchant pricing and search policy remain unchanged.
+
+Preparation is local. Publication requires separate authorization. Keep provider records and review evidence private.
+
 ## Authorized Apple Pay and checkout guidance release, 14 December 2026
 
 The operator authorized pushing and deploying the prepared Apple Pay, Developers artwork, Tools and related checkout-guidance candidate. All four required local release gates passed against the unchanged website source. Use the protected pull request process and the bound Netlify site’s manual Git build. Record the exact reviewed source, upstream checks, merge, deployment and hosted verification privately. Pricing, classic design, indexing policy, reference licensing and runtime boundaries remain unchanged. Private captures, provider records and the setup skill are excluded from publication. Local checks do not establish live wallet availability, booking email delivery or financial processing.

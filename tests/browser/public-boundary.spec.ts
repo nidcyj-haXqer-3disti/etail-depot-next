@@ -15,7 +15,7 @@ test("renamed product bookmarks retain their section and reject submitted data",
     ["/docs/merchant-onboarding", "/resources/merchant-account-setup", "#registration-email"],
     ["/resources/blog", "/company/blog", "#main-content"],
     ["/resources/no-code-checkout-experience", "/use-cases/no-code-checkout-experience", "#setup"],
-    ["/guides/how-to-create-a-payment-link", "/use-cases/no-code-checkout-experience", "#create-the-request"],
+    ["/guides/how-to-create-a-payment-link", "/company/blog/how-to-create-a-payment-link", "#create-the-request"],
     ["/guides/consuming-webhooks", "/developers/webhooks", "#event-handler"],
     ["/guides/iso-20022/payment-transaction-status/acsp", "/resources/guides/iso-20022/payment-transaction-status/acsp", "#definition"],
   ];
@@ -56,7 +56,7 @@ test("restored guide section bookmarks reach matching current content", async ({
    ["receipt", "event-handler"], ["interpret", "payment-event"],
    ["failure-example", "recovery-cases"], ["operations", "recovery-cases"],
   ] },
-  { from: "/guides/how-to-create-a-payment-link", to: "/use-cases/no-code-checkout-experience", sections: [
+  { from: "/guides/how-to-create-a-payment-link", to: "/company/blog/how-to-create-a-payment-link", sections: [
    ["prepare-the-request", "prepare-the-request"], ["create-the-request", "create-the-request"],
    ["check-before-sending", "check-before-sending"], ["share-the-link", "share-the-link"],
    ["card-payment-fees", "card-payment-fees"], ["confirm-the-payment", "confirm-the-payment"],

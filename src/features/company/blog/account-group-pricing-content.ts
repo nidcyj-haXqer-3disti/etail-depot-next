@@ -8,7 +8,7 @@ export const accountGroupPricingArticle: BlogArticle = {
   "searchTitle": "Processing discounts across multiple merchant accounts",
   "relatedPaths": [
     "/company/blog/qualifying-for-payment-processing-volume-discounts",
-    "/company/blog/merchant-id"
+    "/company/blog/new-merchant-account-funding-baseline"
   ],
   "author": {
     "name": "Etail Depot",

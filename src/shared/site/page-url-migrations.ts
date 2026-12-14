@@ -44,7 +44,7 @@ export const CORE_PAGE_MOVES: Readonly<Record<string,string>> = {
   "/platform-payment-models": "/use-cases/software-platforms/payment-models",
   "/help": "/resources/help",
   "/guides": "/resources/guides",
-  "/guides/how-to-create-a-payment-link": "/use-cases/no-code-checkout-experience",
+  "/guides/how-to-create-a-payment-link": "/company/blog/how-to-create-a-payment-link",
   "/guides/consuming-webhooks": "/developers/webhooks",
   "/company": "/company/about",
   "/contact": "/company/contact",

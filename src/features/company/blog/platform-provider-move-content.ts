@@ -8,7 +8,7 @@ export const platformProviderMoveArticle: BlogArticle = {
   "searchTitle": "When your software vendor changes payment providers",
   "relatedPaths": [
     "/company/blog/payment-processor-contract-assignment",
-    "/company/blog/payment-account-sales-handoff"
+    "/company/blog/payment-provider-exclusivity-clause"
   ],
   "author": {
     "name": "Etail Depot",

@@ -7,7 +7,7 @@ export const checkoutScriptPermissionsArticle: BlogArticle = {
   summary: "A small marketing addition can change the page where customers pay. Hosted payment fields still need a website team that understands what else runs around them.",
   searchTitle: "Checkout Script Security and Browser Extension Permissions",
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
-  relatedPaths: ["/company/blog/custom-checkout-dependencies-support-ownership", "/company/blog/checkout-browser-restrictions-payment-fields"],
+  relatedPaths: ["/company/blog/checkout-analytics-session-recording-data", "/company/blog/checkout-browser-restrictions-payment-fields"],
   sections: [
     { id: "permission-to-change-checkout", title: "A marketing request can also be a checkout change" },
     { id: "hosted-fields-and-the-page", title: "Establish what the hosted payment form protects" },

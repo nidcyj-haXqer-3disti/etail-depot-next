@@ -8,7 +8,7 @@ export const gatewayQuoteCostsArticle: BlogArticle = {
   "searchTitle": "Gateway fees and payment processor switching savings",
   "relatedPaths": [
     "/company/blog/payment-gateway-vs-payment-processor",
-    "/company/blog/interchange-plus-vs-flat-rate-pricing"
+    "/company/blog/keep-authorize-net-change-processor"
   ],
   "author": {
     "name": "Etail Depot",

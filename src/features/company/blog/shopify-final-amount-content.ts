@@ -7,7 +7,7 @@ export const shopifyFinalAmountArticle: BlogArticle = {
   summary: "A checkout can finish even when the shipping app you meant to test did not supply the rate. Trace the price components before treating a successful payment as proof that the purchase worked.",
   searchTitle: "Shopify Payment Tests for Shipping, Discounts and Tax Exemptions",
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
-  relatedPaths: ["/company/blog/checkout-review-before-seasonal-promotion", "/company/blog/payment-gateway-testing"],
+  relatedPaths: ["/company/blog/checkout-review-before-seasonal-promotion", "/company/blog/shopify-gateway-one-cent-difference"],
   sections: [
     { id: "which-shipping-rate", title: "Establish which delivery price reached checkout" },
     { id: "discount-actually-applied", title: "Follow the discount into the order" },

@@ -5,7 +5,7 @@ export const sortCodeRoutingArticle: BlogArticle = {
   path: "/company/blog/sort-code-vs-routing-number",
   title: "Sort codes vs. routing numbers: UK and US bank details",
   description: "A UK sort code has six digits. A US routing number has nine. Both help route bank payments, but they belong to different systems and are not interchangeable. Use the details supplied for the receiving account and the payment service you intend to use.",
-  summary: "Compare UK sort codes and US routing numbers, request the right international payment details and resolve forms that do not fit the recipient’s account.",
+  summary: "A UK sort code has six digits and a US routing number has nine. See which one your payment form needs and what to ask if the bank details do not fit.",
   searchTitle: "Sort codes vs. routing numbers: UK and US bank details",
   relatedPaths: ["/company/blog/routing-number", "/company/blog/ach-vs-wire-transfers"],
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },

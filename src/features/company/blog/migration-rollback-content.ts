@@ -7,7 +7,7 @@ export const migrationRollbackArticle: BlogArticle = {
   "summary": "Plan a processor migration rollback around payment state, authorized access and clear decision ownership. Restoring old software must not duplicate or lose payments already attempted.",
   "searchTitle": "Planning a payment processor migration rollback",
   "relatedPaths": [
-    "/company/blog/switch-payment-processors",
+    "/company/blog/database-restore-merchant-routing-payment-recovery",
     "/company/blog/pending-authorizations-processor-migration"
   ],
   "author": {

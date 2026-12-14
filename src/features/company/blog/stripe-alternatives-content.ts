@@ -3,10 +3,10 @@ import type { BlogArticle } from "./content";
 /** Archive G0327, reviewed against current provider documentation and the Etail offer. */
 export const stripeAlternativesArticle: BlogArticle = {
   path: "/company/blog/stripe-alternatives",
-  title: "Stripe vs. Trolleys for online payments",
-  description: "Compare Stripe with Trolleys, an Etail Depot service, for accepting payments online. Look beyond the headline rate to checkout, account support and funding from your sales.",
-  summary: "Compare Stripe with Trolleys, Etail Depot’s merchant payment service, for US online businesses. Review checkout, fees, merchant funding and account support.",
-  searchTitle: "Stripe vs. Trolleys: Online Merchant Payments",
+  title: "Switching from Stripe? Compare what changes for your store",
+  description: "Stripe and Trolleys publish the same base rate for US domestic online card payments. What would a switch change for your checkout, your bill and the person who handles a refund?",
+  summary: "Compare Stripe and Trolleys for US online sales. See how payment link fees, subscriptions, checkout setup and support affect the cost of switching.",
+  searchTitle: "Trolleys as a Stripe alternative for US online stores",
   relatedPaths: ["/company/blog/choose-a-merchant-services-provider", "/company/blog/switch-payment-processors"],
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [

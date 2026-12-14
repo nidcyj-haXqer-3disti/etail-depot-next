@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { openMainNavigation } from "./public-header";
@@ -23,11 +24,28 @@ test("no-code setup is readable, accessible and does not load a payment runtime"
   await expect(page.locator("#invoicing").getByRole("link", { name: "See invoice guidance", exact: true })).toHaveAttribute("href", "/developers/developer-tools#payment-requests");
   await expect(page.locator("#recurring-billing").getByRole("link", { name: "See recurring billing guidance", exact: true })).toHaveAttribute("href", "/developers/developer-tools#payment-requests");
   await expect(page.locator("main input, main form, main iframe")).toHaveCount(0);
-  const artwork = page.locator("[data-checkout-preview]");
-  await expect(artwork.locator("button, input, form, iframe, a")).toHaveCount(0);
-  await expect(artwork.getByRole("img", { name: /^Checkout design preview/ })).toBeVisible();
-  await expect(page.locator("#checkout-status")).toHaveText("Preview only. This page does not take payments.");
-  await expect(artwork.getByLabel("Ways to open the hosted checkout")).toContainText("Payment linkQR code");
+  const checkout = page.locator("[data-hosted-checkout]");
+  await expect(checkout).toContainText("Live checkout");
+  await expect(checkout.locator("#checkout-status")).toHaveText("Choose $1 USD or more. If you pay, Etail Depot receives a real payment for this experience. No product or automatic refund.");
+  await expect(checkout.locator("button, input, form, iframe")).toHaveCount(0);
+  await expect(checkout.getByRole("link")).toHaveCount(1);
+  await expect(checkout.locator('a[href^="tel:"]')).toHaveCount(0);
+  const link = checkout.getByRole("link", { name: "Open checkout in a new tab" });
+  await expect(link).toHaveAttribute("aria-describedby", "checkout-status");
+  await expect(link).toHaveAttribute("target", "_blank");
+  await expect(link).toHaveAttribute("rel", "noopener noreferrer nofollow");
+  await expect(link).toHaveAttribute("referrerpolicy", "no-referrer");
+  const href = await link.getAttribute("href");
+  expect(href).toMatch(/^https:\/\/businesscenter\.cybersource\.com\/ebc2\/payByLink\/pay\/[A-Za-z0-9_-]+$/);
+  // Pin the independently decoded, operator-approved pair. Do not visit the live gateway in CI.
+  expect(createHash("sha256").update(href!).digest("hex")).toBe("54020d698f7cc87471e16a74a6c1736d53409e2232a138ba4ebc48394cf10473");
+  const qr = checkout.getByRole("img", { name: "QR code for the same Etail Depot checkout" });
+  await expect(qr).toBeVisible();
+  const qrUrl = new URL((await qr.getAttribute("src"))!, page.url());
+  expect(qrUrl.origin).toBe(origin);
+  const qrResponse = await page.request.get(qrUrl.href);
+  expect(qrResponse.status()).toBe(200);
+  expect(createHash("sha256").update(await qrResponse.body()).digest("hex")).toBe("b27679d70a2e5a9db1bd975b7bf4942a082b70ac54f1cf988c7577ab6e6d8835");
   await expect(setup).not.toContainText(/shared secret|API key|key file path|capture context/i);
   await page.reload();
   await expect(page.locator("#checkout-setup-title")).toBeInViewport();
@@ -48,6 +66,19 @@ test("the website button instructions work without JavaScript at phone and deskt
     try {
       const page = await context.newPage();
       await page.goto(path + "#share-payment-link");
+      const checkout = page.locator("[data-hosted-checkout]");
+      const button = checkout.getByRole("link", { name: "Open checkout in a new tab" });
+      const qr = checkout.locator("figure img");
+      await expect(button).toBeVisible();
+      await expect(qr).toBeVisible();
+      const [buttonBox, qrBox] = await Promise.all([button.boundingBox(), qr.boundingBox()]);
+      if (!buttonBox || !qrBox) throw new Error("Missing checkout button or QR code");
+      if (width === 1440) {
+        expect(qrBox.x).toBeGreaterThan(buttonBox.x + buttonBox.width);
+      } else {
+        expect(qrBox.y).toBeGreaterThan(buttonBox.y + buttonBox.height);
+      }
+      await expect(checkout.locator("#checkout-status")).toContainText("real payment");
       const disclosure = page.locator("#share-payment-link details");
       await disclosure.locator("summary").focus();
       await page.keyboard.press("Enter");

@@ -7,7 +7,7 @@ export const shopifyCustomerAccountChangeArticle: BlogArticle = {
   summary: "Accept a customer account change through real customer tasks and their payment records, with the store’s plan, apps and provider capabilities kept explicit.",
   searchTitle: "Testing Shopify Customer Account Changes Against Payment Flows",
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
-  relatedPaths: ["/company/blog/store-credit-and-card-order-payments", "/company/blog/shopify-subscription-payment-provider"],
+  relatedPaths: ["/company/blog/shopify-draft-order-payment-test", "/company/blog/shopify-payment-app-update-merchant-action"],
   sections: [
     { id: "bring-an-existing-task", title: "Bring an existing customer task to the review" },
     { id: "check-the-entitlement", title: "A familiar screen does not establish the available payment features" },

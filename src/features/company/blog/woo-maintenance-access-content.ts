@@ -7,7 +7,7 @@ export const wooMaintenanceAccessArticle: BlogArticle = {
   summary: "A store can stop taking new orders while earlier payments still need an outcome. Make maintenance access deliberate for shoppers, checkout requests and supported payment notifications.",
   searchTitle: "WooCommerce Maintenance Mode and Blocked Payment Requests",
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
-  relatedPaths: ["/company/blog/woocommerce-payment-callbacks-https-address-change", "/company/blog/consuming-webhooks"],
+  relatedPaths: ["/company/blog/woocommerce-payment-callbacks-https-address-change", "/company/blog/woocommerce-existing-order-payment-page"],
   sections: [
     { id: "define-the-closure", title: "Decide which work the closure stops" },
     { id: "identify-the-request", title: "Find out what the blocked request needed" },

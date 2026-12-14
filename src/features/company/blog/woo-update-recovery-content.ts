@@ -7,7 +7,7 @@ export const wooUpdateRecoveryArticle: BlogArticle = {
   summary: "Restoring plugin files, restoring settings and restoring a database are different actions. Establish what each would change while preserving current orders and payment activity.",
   searchTitle: "WooCommerce Plugin Rollback, Database Changes and Payment Settings",
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
-  relatedPaths: ["/company/blog/woocommerce-staging-live-payment-settings", "/company/blog/payment-migration-rollback-decision"],
+  relatedPaths: ["/company/blog/woocommerce-staging-live-payment-settings", "/company/blog/woocommerce-hpos-payment-order-history"],
   sections: [
     { id: "establish-the-failed-change", title: "Find what the update actually changed" },
     { id: "recover-the-settings", title: "Recover the intended payment configuration" },

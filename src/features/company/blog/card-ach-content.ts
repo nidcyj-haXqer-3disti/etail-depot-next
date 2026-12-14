@@ -4,9 +4,9 @@ import type { BlogArticle } from "./content";
 export const cardAchArticle: BlogArticle = {
   path: "/company/blog/card-vs-ach-payments",
   title: "ACH vs. card payments: choosing how customers pay",
-  description: "ACH and cards can both collect a customer’s payment, but they give a business different signals along the way. Choose based on how your customers buy, when you need to fulfill the order and how your team will handle an unsuccessful payment. Compare the complete arrangement, not just the transaction rate.",
-  summary: "Compare card payments with ACH debits by customer experience, authorization, funding, costs and returns, and distinguish a customer’s ACH credit.",
-  searchTitle: "ACH vs. card payments: choosing how customers pay",
+  description: "A customer wants an order shipped today. Another pays the same invoice every month. How much time can you give a payment to clear, and what would a failed collection cost?",
+  summary: "Compare ACH debits and card payments for invoices and online orders. See what approval means, when to ship and which costs to include.",
+  searchTitle: "ACH vs. card payments: fees, timing and returns",
   relatedPaths: ["/company/blog/ach-debit", "/company/blog/card-authorization"],
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [

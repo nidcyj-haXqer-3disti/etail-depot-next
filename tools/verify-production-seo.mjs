@@ -237,7 +237,7 @@ function checkCampaignDiscovery(documents) {
   assert.equal(service.areaServed?.name, "United States");
   for (const key of ["offers", "aggregateRating", "review", "potentialAction"]) assert.equal(key in service, false);
   const hrefs = [...landingHtml.matchAll(/<a\b[^>]*>/gi)].map(match => attributes(match[0]).href);
-  for (const target of [setupPath + "#additional-mid", connectionPath + "#checkout", connectionPath + "#integration-access", "/company/contact#account-support", "https://merchantapp.io/etaildepot/UserAccount/Login"]) {
+  for (const target of [domainPath, setupPath + "#additional-mid", connectionPath + "#checkout", connectionPath + "#integration-access", "/company/contact#account-support", "https://merchantapp.io/etaildepot/UserAccount/Login"]) {
     assert.ok(hrefs.includes(target), `${landingPath}: missing native journey link ${target}.`);
   }
   assert.ok(documents.has(domainPath), "The additional-domain article must remain search eligible.");
@@ -371,7 +371,7 @@ async function verifyResponses() {
   // Reviewed HTML redirects follow destination eligibility; retired payloads stay excluded.
   for (const [oldPath, destination] of [
     ...Object.entries(ARTICLE_PAGE_MOVES),
-    ["/guides/how-to-create-a-payment-link", "/use-cases/no-code-checkout-experience"],
+    ["/guides/how-to-create-a-payment-link", "/company/blog/how-to-create-a-payment-link"],
     ["/guides/consuming-webhooks", "/developers/webhooks"],
   ]) {
     for (const suffix of ["", "/", ".html", "/index.html"]) {

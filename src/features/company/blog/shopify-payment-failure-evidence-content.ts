@@ -7,7 +7,7 @@ export const shopifyPaymentFailureEvidenceArticle: BlogArticle = {
   summary: "Find the relevant checkout or order, follow its payment reference and separate what the customer saw from what the payment service recorded.",
   searchTitle: "Shopify Order Timeline and Payment Provider Failure Investigation",
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
-  relatedPaths: ["/company/blog/payment-issue-multiple-vendors", "/company/blog/payment-without-correct-order-reference"],
+  relatedPaths: ["/company/blog/shopify-fulfillment-payment-trigger-conflict", "/company/blog/payment-without-correct-order-reference"],
   sections: [
     { id: "find-the-purchase", title: "Start where the purchase stopped" },
     { id: "shared-reference", title: "Give both systems the same reference" },

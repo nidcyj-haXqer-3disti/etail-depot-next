@@ -7,7 +7,7 @@ export const openCheckoutReleaseArticle: BlogArticle = {
   summary: "A fresh checkout test misses the customer who opened a tab before deployment. Accept the transition between versions, including purchases that cannot safely continue unchanged.",
   searchTitle: "Checkout Deployment Compatibility for Open Browser Sessions",
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
-  relatedPaths: ["/company/blog/decline-spike-after-checkout-change", "/company/blog/payment-migration-rollback-decision"],
+  relatedPaths: ["/company/blog/checkout-service-worker-payment-session-cache", "/company/blog/payment-migration-rollback-decision"],
   sections: [
     { id: "the-release-does-not-replace-every-tab", title: "Deployment does not replace the customer’s open tab" },
     { id: "choose-a-safe-transition", title: "Choose how the unfinished purchase continues" },

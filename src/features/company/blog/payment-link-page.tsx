@@ -9,7 +9,7 @@ export function PaymentLinkPage() {
     <section id="before-you-begin" aria-labelledby="before-you-begin-title">
       <h2 id="before-you-begin-title">Before you begin</h2>
       <p>First, ask the Trolleys team to confirm that Pay by Link is enabled for your merchant account. Account approval alone does not activate it. Cybersource requires Unified Checkout to be enabled as well. If the option is missing, <Link href="/company/contact#account-support" prefetch={false}>contact account support</Link> before continuing.</p>
-      <p>Agree on what the customer is buying, the total amount and currency, and when they will receive it. Make the business name, delivery or completion arrangements, and refund or cancellation terms clear.</p>
+      <p id="prepare-the-request">Agree on what the customer is buying, the total amount and currency, and when they will receive it. Make the business name, delivery or completion arrangements, and refund or cancellation terms clear.</p>
       <p>Keep an order reference with these details. It will help you connect your customer’s message, the payment and any later refund to the same purchase.</p>
     </section>
     <section id="create-the-request" aria-labelledby="create-the-request-title">
@@ -38,7 +38,7 @@ export function PaymentLinkPage() {
     </section>
     <section id="payment-link-fees" aria-labelledby="payment-link-fees-title">
       <h2 id="payment-link-fees-title">Check the fees</h2>
-      <p>Payment links and QR payments carry an additional charge per successful payment, alongside the applicable processing fees. Review <Link href="/pricing" prefetch={false}>pricing and additional fees</Link> before using them. Your accepted fee schedule determines your charges.</p>
+      <p>Payment links and QR payments carry an additional charge per successful payment, alongside the applicable processing fees. Review <Link id="card-payment-fees" href="/pricing" prefetch={false}>pricing and additional fees</Link> before using them. Your accepted fee schedule determines your charges.</p>
       <p>The payment link belongs to the merchant account that created it. Keep the completed payment reference with the purchase details and any delivery, completion or refund records so you can find them together later.</p>
     </section>
   </BlogArticlePage>;

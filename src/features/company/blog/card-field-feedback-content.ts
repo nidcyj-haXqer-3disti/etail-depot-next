@@ -7,7 +7,7 @@ export const cardFieldFeedbackArticle: BlogArticle = {
   summary: "A red field and an inactive Pay button can make an unfinished answer look like a rejected payment. Give the customer the correction the checkout actually needs.",
   searchTitle: "Card Field Validation: Useful Errors and Clear Payment Buttons",
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
-  relatedPaths: ["/company/blog/credit-card-declines", "/company/blog/checkout-phone-company-fields"],
+  relatedPaths: ["/company/blog/checkout-autofill-saved-card-fields", "/company/blog/customer-names-addresses-payment-fields"],
   sections: [
     { id: "unfinished-answer", title: "Let an unfinished answer become an answer" },
     { id: "available-correction", title: "Give the customer a correction they can make" },

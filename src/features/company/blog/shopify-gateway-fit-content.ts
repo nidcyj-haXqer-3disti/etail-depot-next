@@ -7,7 +7,7 @@ export const shopifyGatewayFitArticle: BlogArticle = {
   summary: "A provider directory helps identify candidates. The buying decision depends on the connection available to the particular Shopify store and the business behind it.",
   searchTitle: "Checking Shopify gateway compatibility before choosing Trolleys",
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
-  relatedPaths: ["/company/blog/change-processor-keep-shopping-cart", "/company/blog/shopify-payments-external-provider-costs"],
+  relatedPaths: ["/company/blog/shopify-payment-buttons-different-providers", "/company/blog/shopify-payments-external-provider-costs"],
   sections: [
     { id: "name-the-connection", title: "Start with the connection the store would actually use" },
     { id: "missing-provider", title: "A missing option needs an explanation" },

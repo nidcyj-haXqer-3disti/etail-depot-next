@@ -7,7 +7,7 @@ export const retirePaymentAccessArticle: BlogArticle = {
   "summary": "After a payment migration, separate obsolete checkout access from authorized historical operations. Retire credentials and integrations without losing required refund, reporting or dispute access.",
   "searchTitle": "Retiring payment credentials after switching processors",
   "relatedPaths": [
-    "/company/blog/payment-provider-contractor-access",
+    "/company/blog/merchant-administrator-account-recovery",
     "/company/blog/switch-payment-processors"
   ],
   "author": {

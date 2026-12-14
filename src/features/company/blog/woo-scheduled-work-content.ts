@@ -7,7 +7,7 @@ export const wooScheduledWorkArticle: BlogArticle = {
   summary: "A failed background action is not a payment verdict. Establish what the work was meant to do, what already happened and how its extension supports a safe recovery.",
   searchTitle: "Checking WooCommerce Scheduled Actions After a Gateway Update",
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
-  relatedPaths: ["/company/blog/consuming-webhooks", "/company/blog/woocommerce-staging-live-payment-settings"],
+  relatedPaths: ["/company/blog/woocommerce-payment-error-logs", "/company/blog/woocommerce-staging-live-payment-settings"],
   sections: [
     { id: "name-the-obligation", title: "Find the customer obligation behind the job" },
     { id: "read-the-delay", title: "Separate waiting work from broken work" },

@@ -5,13 +5,13 @@ import { chargebackArticle } from "./chargeback-content";
 
 export function ChargebackPage() {
   return <BlogArticlePage article={chargebackArticle}>
-    <p>Imagine a customer’s order has left the warehouse. Your team has answered a delivery question, marked the order complete and moved on. Weeks later, a dispute notice arrives. The sale you counted as finished needs someone’s attention again.</p>
-    <p>The temptation is to send the receipt and say that the customer paid. But the payment itself may not be in question. The customer might be saying that the goods never arrived, that a promised refund is missing or that they never authorized the purchase.</p>
-    <p>Those are different claims. Treating them as the same problem is where a merchant can lose time without improving the response.</p>
+    <p>Suppose a buyer writes, “I paid, but the package never arrived.” You have a receipt that proves the customer paid. It proves the one thing you both agree on.</p>
+    <p>If the buyer disputes the charge with their card issuer, the issuer can reverse all or part of the payment. That reversal is a chargeback. The receipt helps you find the order. To answer a delivery claim, you need a record of where and when the package arrived.</p>
+    <p>Start with the notice. What does the buyer dispute, when is your response due, and has someone on your team already issued a refund?</p>
 
     <section id="chargeback-or-refund" aria-labelledby="chargeback-or-refund-title">
       <h2 id="chargeback-or-refund-title"><LegacyArticleAnchors path={chargebackArticle.path} target="chargeback-or-refund" />A chargeback is not a refund</h2>
-      <p>A chargeback reverses all or part of a card transaction through the card issuer’s dispute process. The issuer is the bank or institution that issued the customer’s card. The reversal passes to the acquiring side of the payment relationship and can be deducted from your merchant account.</p>
+      <p>The card issuer is the bank or institution that issued the customer’s card. A reversal through the issuer can lead to a deduction from your merchant account.</p>
       <p>A refund starts with your business returning money through its payment service. A chargeback brings an outside process into the sale, with a stated reason, response requirements and a deadline. A customer emailing you about an order is not, by itself, a formal chargeback.</p>
       <p>A notice also does not settle every question about what happened. Where a response is permitted, you may be able to challenge the claim with relevant records. Accepting a valid dispute can be the appropriate decision too. Neither a reflexive challenge nor an immediate refund should replace checking the facts.</p>
       <p>The account impact needs its own attention. A disputed amount, a case fee and a later adjustment are different entries. Cybersource’s reporting definitions distinguish those amounts from the case reference, reason and response date. Keep the equivalent records in your own account together so the person answering the case and the person reviewing the money are discussing the same event.</p>

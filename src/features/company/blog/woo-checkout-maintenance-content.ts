@@ -7,7 +7,7 @@ export const wooCheckoutMaintenanceArticle: BlogArticle = {
   summary: "Treat an update as maintenance of the store you actually sell through. Preserve useful customizations, resolve specific plugin conflicts and accept the complete purchase before release.",
   searchTitle: "WooCommerce Updates: PHP, Templates and Gateway Conflicts",
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
-  relatedPaths: ["/company/blog/woocommerce-payment-checkout-compatibility", "/company/blog/woocommerce-staging-live-payment-settings"],
+  relatedPaths: ["/company/blog/woocommerce-payment-checkout-compatibility", "/company/blog/woocommerce-payment-agency-handover"],
   sections: [
     { id: "support-the-combination", title: "Support belongs to a particular combination" },
     { id: "keep-the-purpose", title: "Preserve the reason for the customization" },
