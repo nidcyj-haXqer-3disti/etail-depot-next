@@ -7,7 +7,7 @@ export const reportingContinuityArticle: BlogArticle = {
   "summary": "Keep payment reporting comparable across a provider change by reconciling dates, accounts, identifiers and definitions before comparing sales, refunds or fees.",
   "searchTitle": "Keeping payment reports comparable after switching providers",
   "relatedPaths": [
-    "/company/blog/transaction-details-reports",
+    "/company/blog/compare-payment-provider-reporting",
     "/company/blog/payment-reports-after-account-closure"
   ],
   "author": {

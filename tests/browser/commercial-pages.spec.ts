@@ -268,11 +268,11 @@ test("contact options remain usable without JavaScript", async ({ browser, baseU
     await expect(actions.getByRole("link", { name: "Set up checkout", exact: true })).toHaveAttribute("href", "/developers/getting-started#checkout");
     await expect(actions.getByRole("link", { name: "Sign in to Trolleys", exact: true })).toHaveAttribute("href", "https://merchantapp.io/etaildepot/UserAccount/Login");
     const setupLinks = page.locator("#plan-your-store").getByRole("link");
-    await expect(setupLinks).toHaveCount(4);
-    for (const name of ["Another website", "Different legal company"]) {
-      await expect(page.locator("#plan-your-store").getByRole("heading", { name, exact: true })).toBeVisible();
-      await expect(page.locator("#plan-your-store").getByRole("link", { name, exact: true })).toHaveCount(0);
-    }
+    await expect(setupLinks).toHaveCount(5);
+    const plan = page.locator("#plan-your-store");
+    await expect(plan.getByRole("heading", { name: "Another website", exact: true }).getByRole("link")).toHaveAttribute("href", "/company/blog/add-storefront-domain-payment-account");
+    await expect(plan.getByRole("heading", { name: "Different legal company", exact: true })).toBeVisible();
+    await expect(plan.getByRole("link", { name: "Different legal company", exact: true })).toHaveCount(0);
     await expect(page.locator("#plan-your-store").getByRole("link", { name: "Sign in to Trolleys", exact: true })).toHaveAttribute("href", "https://merchantapp.io/etaildepot/UserAccount/Login");
     for (const [name, href] of [
       ["Adding another DBA", "/resources/merchant-account-setup#additional-mid"],

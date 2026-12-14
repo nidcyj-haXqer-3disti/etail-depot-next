@@ -4,8 +4,8 @@ export const additionalDomainArticle: BlogArticle = {
   "path": "/company/blog/add-storefront-domain-payment-account",
   "title": "A second website is not just another address for the same checkout.",
   "description": "Before adding a store domain, confirm the seller, account scope, checkout settings and customer records that should connect behind it.",
-  "summary": "A copied storefront can hide a new seller, a new offer or an unregistered wallet domain.",
-  "searchTitle": "Adding a Storefront Domain to Your Merchant Account",
+  "summary": "A second website under the same company and DBA may use an existing merchant account. Check which domains, products and checkout settings are approved.",
+  "searchTitle": "Can two websites share one merchant account?",
   "relatedPaths": [
     "/company/blog/payment-provider-separate-brands",
     "/company/blog/integrate-a-payment-gateway-into-a-website"

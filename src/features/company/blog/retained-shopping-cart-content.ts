@@ -8,7 +8,7 @@ export const retainedShoppingCartArticle: BlogArticle = {
   "searchTitle": "Can you change processors without changing your shopping cart?",
   "relatedPaths": [
     "/company/blog/switch-payment-processors",
-    "/company/blog/shopify-subscription-payment-provider"
+    "/company/blog/woopayments-existing-stripe-account"
   ],
   "author": {
     "name": "Etail Depot",

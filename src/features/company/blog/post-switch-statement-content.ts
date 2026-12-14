@@ -7,7 +7,7 @@ export const postSwitchStatementArticle: BlogArticle = {
   "summary": "Verify processing savings after a switch using complete billing periods, actual card mix and accepted charges. Separate temporary migration costs from the ongoing arrangement.",
   "searchTitle": "Checking your processing statement after switching providers",
   "relatedPaths": [
-    "/company/blog/first-payment-processing-statement",
+    "/company/blog/payment-reporting-after-provider-change",
     "/company/blog/payment-processor-switching-break-even"
   ],
   "author": {

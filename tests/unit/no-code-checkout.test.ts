@@ -17,7 +17,7 @@ const production = {
 afterEach(() => vi.unstubAllEnvs());
 
 describe("no-code checkout use case", () => {
-  it("has one current page and canonical while its unfinished setup stays out of search", () => {
+  it("keeps the canonical use case outside search pending separate provider review", () => {
     expect(CORE_PUBLIC_PATHS).toHaveLength(657);
     expect(PUBLIC_CONTENT_PATHS.filter(value => value === path)).toEqual([path]);
     expect(PUBLIC_CONTENT_PATHS).not.toContain(oldPath);
@@ -53,11 +53,11 @@ describe("no-code checkout use case", () => {
     }
   });
 
-  it("keeps the draft and its redirect noindex and never reads or forwards submitted bodies", async () => {
+  it("keeps the use case and its redirect noindex and never reads or forwards submitted bodies", async () => {
     for (const route of [path, oldPath]) {
       for (const method of ["GET", "HEAD", "POST"]) {
         const request = new Request(`${canonicalOrigin}${route}?private=discard`, { method, ...(method === "POST" ? { body: "private-input-must-not-be-read" } : {}) });
-        const next = vi.fn(async () => new Response(method === "HEAD" ? null : "static draft"));
+        const next = vi.fn(async () => new Response(method === "HEAD" ? null : "static use case"));
         const response = await handlePublicRequest(request, { next, site: { id: PUBLIC_INDEXING_APPROVAL.siteId }, deploy: { context: "production" } }, production);
         expect(request.bodyUsed).toBe(false);
         expect(response.headers.get("x-robots-tag")).toBe("noindex, nofollow");

@@ -6,9 +6,9 @@ import type { CommercialPage } from "@/shared/ui/page-content-types";
 export const switchMerchantServicesContent = {
   label: "Switch merchant services",
   title: "Switch Payment Providers for Your Online Business",
-  description: "Switch from Stripe or another payment provider with a plan for costs, checkout and responsibilities. Explore Trolleys for your US online business.",
+  description: "Switch from Stripe or another payment processor to Trolleys. Compare fees, check saved cards and plan for refunds on earlier orders before moving checkout.",
   heading: "Switch payment providers. With a clear plan.",
-  intro: "Before you move payments, understand the costs, checkout changes and work involved. Trolleys, an Etail Depot service, helps your US online business review the account fit and plan the connection with your web team.",
+  intro: "Moving your US online store to Trolleys, an Etail Depot service? We’ll help you check account requirements and plan the checkout change with your web team. Keep access to your previous provider for earlier orders.",
   action: { label: merchantAccountGuidance.entryLabel, href: hostedServices.payments.registrationUrl },
   note: "New accounts require review and approval. Etail Depot is independent of Stripe.",
   art: {

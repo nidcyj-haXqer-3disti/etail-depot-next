@@ -7,7 +7,7 @@ export const wooPaymentAddressChangeArticle: BlogArticle = {
   summary: "A working new storefront does not establish that payment messages still reach the right order. Plan the handoff around actual integration addresses and purchases already in progress.",
   searchTitle: "WooCommerce Payment Callbacks After Permalink and HTTPS Changes",
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
-  relatedPaths: ["/company/blog/consuming-webhooks", "/company/blog/woocommerce-checkout-cart-session-problems"],
+  relatedPaths: ["/company/blog/consuming-webhooks", "/company/blog/woocommerce-maintenance-payment-request-access"],
   sections: [
     { id: "separate-the-addresses", title: "The storefront is only one destination" },
     { id: "secure-the-journey", title: "HTTPS needs a coherent purchase journey" },

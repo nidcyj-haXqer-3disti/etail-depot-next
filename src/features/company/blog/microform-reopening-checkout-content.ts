@@ -7,7 +7,7 @@ export const microformReopeningCheckoutArticle: BlogArticle = {
   summary: "Closing a payment panel changes what the customer can see. The application still has to account for the fields, pending work and purchase behind it.",
   searchTitle: "Microform Checkout Modals, Duplicate Fields and Restored Sessions",
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
-  relatedPaths: ["/company/blog/card-field-errors-before-payment", "/company/blog/checkout-session-expiry-recovery"],
+  relatedPaths: ["/company/blog/card-field-errors-before-payment", "/company/blog/microform-domain-library-deployment"],
   sections: [
     { id: "one-current-payment-view", title: "One opening needs one current payment view" },
     { id: "three-different-checks", title: "Ready fields and a complete order are different checks" },

@@ -7,7 +7,7 @@ export const shopifyPaymentAppUpdateArticle: BlogArticle = {
   summary: "Separate ordinary app maintenance from a notice requiring merchant action, then review the account connection, order references and supported customer routes.",
   searchTitle: "Shopify Payment App Updates and Required Merchant Reconnection",
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
-  relatedPaths: ["/company/blog/payment-gateway-testing", "/company/blog/use-multiple-payment-gateways"],
+  relatedPaths: ["/company/blog/payment-gateway-testing", "/company/blog/shopify-theme-checkout-handoff"],
   sections: [
     { id: "what-the-notice-requests", title: "Read the action the notice actually requests" },
     { id: "merchant-account-decision", title: "Keep the account decision with its owner" },

@@ -12,7 +12,7 @@ export function ApplePayPage() {
       <ul>
         <li><strong>Shopify.</strong> Use the wallet instructions for the payment provider connected to your store. Trolleys merchants can begin with the <Link href="/resources/shopify-gateway-integration" prefetch={false}>Shopify integration guide</Link>.</li>
         <li><strong>WooCommerce.</strong> Follow the instructions for the installed payment plugin and gateway account. See the <Link href="/resources/woocommerce-gateway-integration" prefetch={false}>WooCommerce integration guide</Link>.</li>
-        <li><strong>A custom website.</strong> Ask your web team to follow the chosen provider’s supported checkout integration. Etail’s <Link href="/developers/getting-started#payment-methods" prefetch={false}>developer setup instructions</Link> cover Apple Pay domain verification for Cybersource Unified Checkout.</li>
+        <li><strong>A custom website.</strong> Ask your web team to follow the chosen provider’s supported checkout integration. For Cybersource Unified Checkout, follow the steps to <Link href="/resources/apple-pay-integration#verify-domain" prefetch={false}>verify your Apple Pay domain</Link>.</li>
       </ul>
       <p>Confirm <Link href="/services/payment-methods" prefetch={false}>which payment methods are enabled</Link> for your Trolleys account. A general Apple Pay capability does not establish that a particular store is ready to use it.</p>
     </section>

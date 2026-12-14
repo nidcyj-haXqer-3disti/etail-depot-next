@@ -212,7 +212,7 @@ describe("reviewed public metadata", () => {
     expect(PUBLIC_PAGE_MODIFIED["/resources/guides"]).toBe("2026-11-13");
     expect(PUBLIC_PAGE_MODIFIED["/services/merchant-services"]).toBe("2026-12-13");
     expect(PUBLIC_PAGE_MODIFIED["/resources/help"]).toBe("2026-12-13");
-    expect(PUBLIC_PAGE_MODIFIED["/"]).toBe("2026-12-13");
+    expect(PUBLIC_PAGE_MODIFIED["/"]).toBe("2026-12-14");
     expect(PUBLIC_PAGE_MODIFIED["/services/card-services"]).toBe("2026-11-01");
     for (const date of Object.values(PUBLIC_PAGE_MODIFIED)) {
       expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/);

@@ -7,7 +7,7 @@ export const multipleProcessorsArticle: BlogArticle = {
   description: "A second payment processor can fill a coverage gap or provide an alternative for specific failures. It also adds contracts, integrations and records to manage. Start with the problem you need to solve, then check whether the extra connection is worth the work.",
   summary: "Learn when multiple payment processors make sense, what they add to daily operations and how to avoid duplicate payments when a result is uncertain.",
   searchTitle: "When to use multiple payment processors",
-  relatedPaths: ["/company/blog/choose-a-merchant-services-provider", "/company/blog/credit-card-declines"],
+  relatedPaths: ["/company/blog/choose-a-merchant-services-provider", "/company/blog/payment-orchestration-vs-payment-gateway"],
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [
     { id: "identify-gap", title: "Identify the gap a second provider would fill" },

@@ -7,7 +7,7 @@ export const shopifyRenewalFitArticle: BlogArticle = {
   "summary": "Check Shopify subscription compatibility across the app, gateway, payment method and account. General recurring-payment support does not establish that Shopify renewals will work.",
   "searchTitle": "Choosing a provider for Shopify subscription payments",
   "relatedPaths": [
-    "/company/blog/recurring-payments-vs-subscription-billing",
+    "/company/blog/shopify-customer-account-payment-continuity",
     "/company/blog/shopify-payments-external-provider-costs"
   ],
   "author": {

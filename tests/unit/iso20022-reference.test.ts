@@ -52,7 +52,8 @@ describe("ISO 20022 frozen reference collection", () => {
     for (const set of ISO20022_SETS) {
       for (const code of [undefined, ...set.codes]) {
         const identity = isoIdentity(set, code), metadata = isoMetadata(set, code);
-        expect(titles.has(identity.title)).toBe(false); titles.add(identity.title);
+        const title = identity.title.toLowerCase();
+        expect(titles.has(title), identity.path).toBe(false); titles.add(title);
         expect(identity.title.match(/Etail Depot/g)).toHaveLength(1);
         expect(metadata.robots).toEqual(privateRobots);
         expect(metadata.alternates?.canonical).toBe(canonicalOrigin + identity.path);
@@ -88,7 +89,8 @@ describe("independent ISO reading context", () => {
   it("limits commentary and revised dates to existing, individually reviewed pages", () => {
     const paths = Object.keys(ISO20022_READING_NOTES);
     expect(paths).toHaveLength(2090);
-    expect(paths.filter(path => publicPageModified(path) === "2026-11-25")).toHaveLength(2007);
+    expect(paths.filter(path => publicPageModified(path) === "2026-11-25")).toHaveLength(1995);
+    expect(paths.filter(path => publicPageModified(path) === "2026-12-14")).toHaveLength(12);
     expect(paths.filter(path => publicPageModified(path) === "2026-11-30")).toHaveLength(83);
     expect([...paths].sort()).toEqual(Object.keys(REFERENCE_PAGE_REVISIONS).filter(path => path.startsWith("/resources/guides/iso-20022/")).sort());
     for (const path of paths) {

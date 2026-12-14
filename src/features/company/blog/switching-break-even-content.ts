@@ -8,7 +8,7 @@ export const switchingBreakEvenArticle: BlogArticle = {
   "searchTitle": "When does switching payment processors pay for itself?",
   "relatedPaths": [
     "/company/blog/switch-payment-processors",
-    "/company/blog/choose-a-merchant-services-provider"
+    "/company/blog/saved-card-migration-costs"
   ],
   "author": {
     "name": "Etail Depot",

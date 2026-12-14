@@ -51,6 +51,7 @@ export const disputesContent = {
           },
           {
             "title": "Communication and refunds",
+            "href": "/company/blog/what-is-a-chargeback#avoid-a-second-return-of-funds",
             "text": "Include relevant customer correspondence and records of any funds already returned."
           }
         ]

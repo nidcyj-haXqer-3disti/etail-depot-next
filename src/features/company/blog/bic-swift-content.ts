@@ -5,7 +5,7 @@ export const bicSwiftArticle: BlogArticle = {
   path: "/company/blog/important-information-about-bic-and-swift-codes",
   title: "The SWIFT code is right. Is the account?",
   description: "A BIC or SWIFT code identifies an organization, not your supplier’s account. Understand the payment fields and verify changed instructions before sending money.",
-  summary: "A bank lookup can return the name you expected while the payment still points to the wrong recipient. The useful check goes beyond the code.",
+  summary: "A BIC, often called a SWIFT code, identifies an organization. See which details identify the recipient’s account and how to check a change in bank instructions.",
   searchTitle: "BIC and SWIFT codes: what merchants need to verify",
   relatedPaths: ["/company/blog/sort-code-vs-routing-number", "/company/blog/b2b-payment-methods"],
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },

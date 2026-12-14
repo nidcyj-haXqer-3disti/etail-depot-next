@@ -7,7 +7,7 @@ export const wooCommerceStagingIsolationArticle: BlogArticle = {
   summary: "A useful store copy reproduces the purchase without repeating its real financial and customer effects. Check the actual payment, automation and deployment boundaries.",
   searchTitle: "Cloning WooCommerce Without Live Payment Settings and Customer Effects",
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
-  relatedPaths: ["/company/blog/payment-gateway-testing", "/company/blog/choosing-an-ecommerce-shopping-cart-for-your-store"],
+  relatedPaths: ["/company/blog/payment-gateway-testing", "/company/blog/woocommerce-test-orders-customer-campaigns"],
   sections: [
     { id: "what-the-copy-can-do", title: "Decide what the copy is allowed to do" },
     { id: "staging-safeguards", title: "A staging safeguard has a specific scope" },

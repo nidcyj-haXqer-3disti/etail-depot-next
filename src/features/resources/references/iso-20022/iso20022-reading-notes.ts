@@ -11376,7 +11376,7 @@ export const ISO20022_READING_NOTES = {
   },
   "/resources/guides/iso-20022/mandate-reason/be04": {
     "displayName": "Missing Creditor Address",
-    "title": "BE04: Missing or Incorrect Creditor Address | ISO 20022 | Etail Depot",
+    "title": "BE04: Missing or Incorrect Creditor Address | Mandate reason | ISO 20022 | Etail Depot",
     "description": "BE04 covers a creditor address that is missing or incorrect. Compare debtor address and regulatory information reasons without assuming a required postal format.",
     "heading": "The definition covers an incorrect address as well as a missing one",
     "paragraphs": [
@@ -11592,7 +11592,7 @@ export const ISO20022_READING_NOTES = {
   },
   "/resources/guides/iso-20022/mandate-reason/rc01": {
     "displayName": "Incorrect bank identifier format",
-    "title": "RC01: Incorrect bank identifier format | ISO 20022 | Etail Depot",
+    "title": "RC01: Incorrect bank identifier format | Mandate reason | ISO 20022 | Etail Depot",
     "description": "RC01 identifies a bank identifier with an incorrect format. Compare account-number formatting and an agent that cannot be located in mandate processing.",
     "heading": "Check the identifier format before interpreting the bank response",
     "paragraphs": [
@@ -11736,7 +11736,7 @@ export const ISO20022_READING_NOTES = {
   },
   "/resources/guides/iso-20022/mandate-reason/sl13": {
     "displayName": "Direct debit count limit exceeded",
-    "title": "SL13: Direct debit count limit | ISO 20022 | Etail Depot",
+    "title": "SL13: Direct debit count limit | Mandate reason | ISO 20022 | Etail Depot",
     "description": "SL13 concerns a maximum number of direct debit transactions per period offered by the debtor agent. Distinguish count limits from amount limits.",
     "heading": "Count transactions separately from their amounts",
     "paragraphs": [
@@ -17110,7 +17110,7 @@ export const ISO20022_READING_NOTES = {
   },
   "/resources/guides/iso-20022/return-reason/ardt": {
     "displayName": "Original transaction already returned",
-    "title": "ARDT: Original SCT already returned | ISO 20022 | Etail Depot",
+    "title": "ARDT: Original SCT already returned | Return reason | ISO 20022 | Etail Depot",
     "description": "ARDT identifies an original SCT that has already been returned. Understand its use in exception responses without treating it as an instruction for another refund.",
     "heading": "The reason refers to an earlier return",
     "paragraphs": [
@@ -17140,7 +17140,7 @@ export const ISO20022_READING_NOTES = {
   },
   "/resources/guides/iso-20022/return-reason/be04": {
     "displayName": "Missing or incorrect creditor address",
-    "title": "BE04: Missing or incorrect creditor address | ISO 20022 | Etail Depot",
+    "title": "BE04: Missing or incorrect creditor address | Return reason | ISO 20022 | Etail Depot",
     "description": "BE04 concerns a required creditor address that is missing or incorrect. Compare debtor address, country code and regulatory identification requirements.",
     "heading": "The address can be missing or incorrect",
     "paragraphs": [
@@ -17704,7 +17704,7 @@ export const ISO20022_READING_NOTES = {
   },
   "/resources/guides/iso-20022/return-reason/rr02": {
     "displayName": "Insufficient Debtor Name or Address",
-    "title": "RR02: Debtor Name or Address Required | ISO 20022 | Etail Depot",
+    "title": "RR02: Debtor Name or Address Required | Return reason | ISO 20022 | Etail Depot",
     "description": "RR02 identifies insufficient or missing debtor name or address for regulatory requirements. Compare creditor details, address errors and debtor identification.",
     "heading": "The regulatory information concerns the debtor",
     "paragraphs": [
@@ -17728,7 +17728,7 @@ export const ISO20022_READING_NOTES = {
   },
   "/resources/guides/iso-20022/return-reason/rr03": {
     "displayName": "Insufficient Creditor Name or Address",
-    "title": "RR03: Creditor Name or Address Required | ISO 20022 | Etail Depot",
+    "title": "RR03: Creditor Name or Address Required | Return reason | ISO 20022 | Etail Depot",
     "description": "RR03 identifies insufficient or missing creditor name or address for regulatory requirements. Distinguish debtor details and creditor identification codes.",
     "heading": "The affected details belong to the creditor",
     "paragraphs": [
@@ -20324,7 +20324,7 @@ export const ISO20022_READING_NOTES = {
   },
   "/resources/guides/iso-20022/status-reason/rc01": {
     "displayName": "Incorrect Bank Identifier Format",
-    "title": "RC01: Incorrect Bank Identifier Format | ISO 20022 | Etail Depot",
+    "title": "RC01: Incorrect Bank Identifier Format | Status reason | ISO 20022 | Etail Depot",
     "description": "RC01 identifies an incorrect bank identifier format. Compare general, debtor and creditor identifier reasons without assuming national routing rules.",
     "heading": "The reported issue is format",
     "paragraphs": [
@@ -20564,7 +20564,7 @@ export const ISO20022_READING_NOTES = {
   },
   "/resources/guides/iso-20022/status-reason/rr02": {
     "displayName": "Debtor name or address required",
-    "title": "RR02: Debtor name or address required | ISO 20022 | Etail Depot",
+    "title": "RR02: Debtor name or address required | Status reason | ISO 20022 | Etail Depot",
     "description": "RR02 identifies missing or insufficient debtor name or address information needed for regulatory requirements. Keep the debtor separate from the creditor.",
     "heading": "The required information belongs to the debtor",
     "paragraphs": [
@@ -20588,7 +20588,7 @@ export const ISO20022_READING_NOTES = {
   },
   "/resources/guides/iso-20022/status-reason/rr03": {
     "displayName": "Creditor name or address required",
-    "title": "RR03: Creditor name or address required | ISO 20022 | Etail Depot",
+    "title": "RR03: Creditor name or address required | Status reason | ISO 20022 | Etail Depot",
     "description": "RR03 concerns missing or insufficient creditor name or address information needed for regulatory requirements. Compare the creditor and debtor requirements.",
     "heading": "The creditor information is the reported gap",
     "paragraphs": [
@@ -27873,7 +27873,7 @@ export const ISO20022_READING_NOTES = {
   },
   "/resources/guides/iso-20022/status-reason/sl13": {
     "displayName": "Direct Debit Transaction Count Limit Exceeded",
-    "title": "SL13: Direct Debit Count Limit | ISO 20022 | Etail Depot",
+    "title": "SL13: Direct Debit Count Limit | Status reason | ISO 20022 | Etail Depot",
     "description": "SL13 concerns a period-based limit on the number of direct debits under a debtor agent service. Compare amount limits and creditor whitelist restrictions.",
     "heading": "The restriction concerns transaction count over a period",
     "paragraphs": [
@@ -28549,7 +28549,7 @@ export const ISO20022_READING_NOTES = {
   },
   "/resources/guides/iso-20022/claim-non-receipt-rejection/ardt": {
     "displayName": "Original SCT Already Returned",
-    "title": "ARDT: Original SCT Already Returned | ISO 20022 | Etail Depot",
+    "title": "ARDT: Original SCT Already Returned | Nonreceipt claim rejection | ISO 20022 | Etail Depot",
     "description": "ARDT rejects a non-receipt claim because the original SEPA credit transfer was already returned. Compare ARJT rejection and NOOR non-receipt.",
     "heading": "A return is different from a rejection or non-receipt",
     "paragraphs": [

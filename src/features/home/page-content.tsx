@@ -52,7 +52,7 @@ export default function Page() {
         <div className={`${styles.container} ${styles.reviewGrid}`}>
           <div><p className={styles.eyebrow}>Changing providers</p><h2 id="review-title">Need a different{" "}<br /><span>provider?</span></h2></div>
           <div className={styles.reviewCopy}>
-            <p>A different provider should solve a real problem for your business. Review Trolleys’ account terms, checkout options and setup support before you move payments.</p>
+            <p>Moving your online store to Trolleys? Compare fees, check whether saved cards can move and plan how to refund earlier orders.</p>
             <Link className={styles.textLink} href="/use-cases/switch-merchant-services">Switch merchant services</Link>
           </div>
         </div>
@@ -60,7 +60,7 @@ export default function Page() {
 
       <section className={`${styles.container} ${styles.resources}`} aria-label="Developers and guides">
         <span className={styles.anchor} id="resources-title" /><span className={styles.anchor} id="questions-title" />
-        <Link className={styles.resource} href="/developers/getting-started" id="home-docs-title"><span className={styles.resourceIcon}><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m10 8-8 8 8 8m12-16 8 8-8 8M19 4l-6 24" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></span><div><h2>Developers</h2><p>Connect your store after merchant approval.</p></div></Link>
+        <Link className={styles.resource} href="/developers/getting-started" id="home-docs-title"><span className={styles.resourceIcon}><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m10 8-8 8 8 8m12-16 8 8-8 8M19 4l-6 24" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></span><div><h2>Developers</h2><p>Connect Shopify, WooCommerce or a custom site after approval.</p></div></Link>
         <Link className={styles.resource} href="/resources/guides" id="home-guides-title"><span className={styles.resourceIcon}><Icon name="document" /></span><div><h2>Payment code reference</h2><p>ISO 20022 and independent ISO 8583 references.</p></div></Link>
       </section>
     </div>

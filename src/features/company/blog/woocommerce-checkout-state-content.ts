@@ -7,7 +7,7 @@ export const wooCommerceCheckoutStateArticle: BlogArticle = {
   summary: "Establish which cart and session WooCommerce is showing, whether the selected payment method remains eligible and whether its fields can actually load.",
   searchTitle: "WooCommerce Cached Carts, Payment Scripts and Session Problems",
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
-  relatedPaths: ["/company/blog/checkout-session-expiry-recovery", "/company/blog/decline-spike-after-checkout-change"],
+  relatedPaths: ["/company/blog/checkout-session-expiry-recovery", "/company/blog/woocommerce-tax-coupon-shipping-payment-total"],
   sections: [
     { id: "current-cart", title: "Follow the cart that belongs to this visit" },
     { id: "shipping-and-method", title: "A shipping change can change the available payment" },

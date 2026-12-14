@@ -7,7 +7,7 @@ export const newAccountFundingArticle: BlogArticle = {
   summary: "The first store’s deposit history is useful experience. The next store still needs its own account terms, matched receipts and a realistic cash calendar.",
   searchTitle: "New Merchant ID Funding and Additional Store Payouts",
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
-  relatedPaths: ["/company/blog/merchant-id", "/company/blog/one-sales-report-separate-payment-funding"],
+  relatedPaths: ["/company/blog/same-store-payment-growth-comparison", "/company/blog/one-sales-report-separate-payment-funding"],
   sections: [
     { id: "what-the-new-account-inherits", title: "The new store does not inherit a deposit promise" },
     { id: "changed-sales-channel", title: "The same sales total can travel through a different calendar" },

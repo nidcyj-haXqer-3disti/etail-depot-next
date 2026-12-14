@@ -1609,6 +1609,7 @@ const reviewedFeatureSources = new Set<string>([
   "src/features/services/shared/service-detail-layout.tsx",
   "src/features/services/shared/service-detail.module.css",
   "src/features/use-cases/no-code-checkout-experience/checkout-experience.module.css",
+  "src/features/use-cases/no-code-checkout-experience/checkout-qr.png",
   "src/features/use-cases/no-code-checkout-experience/metadata.ts",
   "src/features/use-cases/no-code-checkout-experience/page-content.tsx",
   "src/features/use-cases/no-code-checkout-experience/setup-guide.tsx",

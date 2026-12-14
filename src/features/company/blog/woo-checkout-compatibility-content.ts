@@ -7,7 +7,7 @@ export const wooCheckoutCompatibilityArticle: BlogArticle = {
   summary: "A payment plugin can be installed without every checkout component being ready. Judge the proposed connection by the purchase and staff workflow it supports.",
   searchTitle: "WooCommerce Gateway Compatibility with Block and Classic Checkout",
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
-  relatedPaths: ["/company/blog/change-processor-keep-shopping-cart", "/company/blog/payment-gateway-testing"],
+  relatedPaths: ["/company/blog/change-processor-keep-shopping-cart", "/company/blog/woocommerce-custom-checkout-purchase-details"],
   sections: [
     { id: "name-the-connection", title: "Start with the exact connection" },
     { id: "choose-the-checkout", title: "Block and classic checkout are different integration choices" },

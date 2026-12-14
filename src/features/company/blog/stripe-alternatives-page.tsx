@@ -13,8 +13,8 @@ const comparison = [
 
 export function StripeAlternativesPage() {
   return <BlogArticlePage article={stripeAlternativesArticle}>
-    <p>If you are looking for an alternative to Stripe, start with the part of your current setup that needs to change. It might be checkout, account support, reporting or the terms under which your business can accept payments. Use that need to compare providers, rather than assuming a different name means a better fit. This comparison covers US businesses accepting payments online.</p>
-    <p>Trolleys is Etail Depot’s merchant payment service. Trolley.com is a separate payouts and tax platform and is not covered by this comparison.</p>
+    <p>Take the last order you refunded. Could you find the payment, issue the credit and explain the adjustment on your next payout? Now ask the same questions about the provider you’re considering. You’ll learn more from following one order than from comparing two rate cards.</p>
+    <p>With Trolleys, an Etail Depot service, you look up the payment in Cybersource and check the funding record in Back Office. If you’re comparing alternatives to Stripe, start by deciding whether that division of work fits your store. <span data-nosnippet="">Trolley.com is a different company.</span></p>
     <section id="payment-workflow" aria-labelledby="payment-workflow-title">
       <h2 id="payment-workflow-title">Start with how you sell</h2>
       <p>For an order agreed by email or over the phone, a payment link may cover the payment step. A QR code gives customers another way to open that online payment page. It does not, by itself, provide an inventory system or card reader.</p>
@@ -38,7 +38,7 @@ export function StripeAlternativesPage() {
     <section id="compare-pricing" aria-labelledby="compare-pricing-title">
       <h2 id="compare-pricing-title"><LegacyArticleAnchors path={stripeAlternativesArticle.path} target="compare-pricing" />Compare total costs</h2>
       <p>For US domestic online card payments, Stripe’s published standard rate is 2.9% + 30¢. Trolleys’ published base rate is {productFacts.payments.cardRateLabel} for US businesses accepting domestic online card payments in USD. The matching base rate does not mean that every payment or service costs the same.</p>
-      <p>At the same published base rate, the case for moving needs to come from the rest of the offer. Ask what would improve for your store, which work the move creates and who would handle the account questions that brought you here.</p>
+      <p>Put last month’s statement beside both quotes. Separate purchases made in your store from payments collected by link. Then price the same mix with each provider, including any subscription fees. A store that sends a payment link for every order can get a different answer from one that uses links twice a month.</p>
       <p>Stripe includes Payment Links and Checkout with standard payments pricing. Optional products, including Billing and Invoicing, have their own pricing. Trolleys charges an additional fee for successful payment-link and QR payments; see <Link href="/pricing#fees" prefetch={false}>Additional fees and refunds</Link> on our pricing page.</p>
       <p>Compare the charges that apply to your actual sales: international cards, currency conversion, card details entered by your staff, refunds, disputes and optional services. Use your usual order amounts and payment count. The same monthly sales total can cost more when it comes from many small payments because the fixed fee applies each time.</p>
       <p>Pricing was checked on <time dateTime="2026-12-04">December 4, 2026</time>. Stripe custom agreements and other markets can differ. Your accepted Trolleys fee schedule determines your charges; check current terms with both providers before deciding.</p>

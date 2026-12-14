@@ -8,7 +8,7 @@ export const transferProjectCostArticle: BlogArticle = {
   "searchTitle": "What does saved-card migration actually cost?",
   "relatedPaths": [
     "/company/blog/credit-card-vaulting",
-    "/company/blog/payment-processor-switching-break-even"
+    "/company/blog/payment-processor-switching-bonus-terms"
   ],
   "author": {
     "name": "Etail Depot",

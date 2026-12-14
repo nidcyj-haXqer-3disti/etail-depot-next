@@ -7,7 +7,7 @@ export const walletButtonDesignArticle: BlogArticle = {
   "summary": "Brand consistency comes from the whole purchase, not from recoloring every payment button.",
   "searchTitle": "Wallet Button Design: Branding, Contrast and Mobile Layout",
   "relatedPaths": [
-    "/company/blog/screen-reader-payment-options",
+    "/company/blog/wallet-checkout-change-cards",
     "/company/blog/checkout-button-pay-or-review"
   ],
   "author": {

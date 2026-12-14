@@ -7,7 +7,7 @@ export const cardVaultingArticle: BlogArticle = {
   description: "Credit card vaulting can simplify repeat purchases. Understand who can use saved cards, what security duties remain and what happens when you change providers.",
   summary: "A saved card makes the next purchase easier. The arrangement behind it should also give your business clear permissions, reliable records and a workable exit plan.",
   searchTitle: "Credit card vaulting: security, access and switching providers",
-  relatedPaths: ["/company/blog/card-on-file", "/company/blog/switch-payment-processors"],
+  relatedPaths: ["/company/blog/card-on-file", "/company/blog/saved-wallets-gateway-change"],
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [],
   sources: [

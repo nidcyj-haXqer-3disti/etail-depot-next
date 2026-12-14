@@ -68,11 +68,11 @@ test("nested reference payloads use the new resources route segments",()=>{
 
 test.each([
  ...Object.entries(ARTICLE_PAGE_MOVES),
- ["/guides/how-to-create-a-payment-link", "/use-cases/no-code-checkout-experience"],
+ ["/guides/how-to-create-a-payment-link", "/company/blog/how-to-create-a-payment-link"],
  ["/guides/consuming-webhooks", "/developers/webhooks"],
 ])("restores only reviewed HTML addresses for %s", async (from, destination) => {
  expect(PUBLIC_CONTENT_PATHS).toContain(destination);
- expect(INDEXABLE_PUBLIC_PATHS.includes(destination)).toBe(destination !== "/use-cases/no-code-checkout-experience");
+ expect(INDEXABLE_PUBLIC_PATHS).toContain(destination);
  expect(publicPageRedirect(destination)).toBeNull();
  expect(currentPublicHref(from + "#saved-section")).toBe(destination + "#saved-section");
  for (const suffix of ["", "/", ".html", "/index.html"]) {

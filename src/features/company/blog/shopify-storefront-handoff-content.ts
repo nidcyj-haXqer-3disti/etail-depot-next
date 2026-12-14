@@ -7,7 +7,7 @@ export const shopifyStorefrontHandoffArticle: BlogArticle = {
   summary: "Judge a Shopify theme or payment change by the complete purchase it preserves, including product apps, cart drawers, accelerated routes and checkout extensions.",
   searchTitle: "Shopify Checkout Changes: Test Themes, Cart Drawers and Apps",
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
-  relatedPaths: ["/company/blog/choosing-an-ecommerce-shopping-cart-for-your-store", "/company/blog/product-page-wallet-checkout-cart"],
+  relatedPaths: ["/company/blog/headless-shopify-payment-route", "/company/blog/product-page-wallet-checkout-cart"],
   sections: [
     { id: "what-the-theme-controls", title: "A theme change has a boundary" },
     { id: "carry-the-choice", title: "Follow the choice beyond the cart drawer" },

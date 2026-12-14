@@ -51,7 +51,7 @@ export default function OnlineBusinessesPage() {
           </div>
           <ul className="online-store-paths">
             <li>
-              <h3>Another website</h3>
+              <h3><Link prefetch={false} href="/company/blog/add-storefront-domain-payment-account">Another website</Link></h3>
               <p>Another website for the same company and DBA does not automatically need another merchant ID (MID). Confirm that the account covers the new website, products and customer terms before connecting checkout.</p>
             </li>
             <li>

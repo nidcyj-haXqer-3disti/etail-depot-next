@@ -7,7 +7,7 @@ export const websiteGatewayArticle: BlogArticle = {
   description: "Integrating a payment gateway into a website means more than adding a Pay button. Choose a supported connection and keep control of accounts, orders and maintenance.",
   summary: "Your new checkout looks finished. But can your team find a payment, issue a refund and keep the connection working without the person who built it?",
   searchTitle: "How to integrate a payment gateway into a website",
-  relatedPaths: ["/company/blog/payment-gateway-testing", "/company/blog/payment-confirmation-pages"],
+  relatedPaths: ["/company/blog/payment-gateway-testing", "/company/blog/cybersource-microform-unified-checkout-choice"],
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
   sections: [],
   sources: [

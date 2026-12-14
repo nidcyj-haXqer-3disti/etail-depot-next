@@ -7,7 +7,7 @@ export const checkoutLaunchCoverageArticle: BlogArticle = {
   summary: "Choose a checkout launch around the people who can act. Keep controlled live validation, customer exposure and unfinished payment work separate in the release decision.",
   searchTitle: "Checkout Launch Timing, Support Coverage and First Live Orders",
   author: { name: "Etail Depot", type: "Organization", url: "/company/about" },
-  relatedPaths: ["/company/blog/payment-gateway-testing", "/company/blog/daily-payment-exception-review"],
+  relatedPaths: ["/company/blog/gradual-checkout-release-payment-attempts", "/company/blog/daily-payment-exception-review"],
   sections: [
     { id: "quiet-is-not-covered", title: "A quiet hour can be an expensive hour to be alone" },
     { id: "first-orders-have-owners", title: "Watch the first orders through the work they create" },

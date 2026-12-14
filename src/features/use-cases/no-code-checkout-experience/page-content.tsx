@@ -1,10 +1,12 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Shell } from "@/shared/layout/shell";
 import { BrandImage } from "@/shared/brand/brand-image";
 import "@/shared/brand/brand-images-cybersource.css";
 import { TrolleysBrand } from "@/shared/brand/trolleys-brand";
 import { Icon } from "@/shared/ui/icon";
-import { serviceExample } from "@/shared/ui/artwork/service-example";
+import { noCodeCheckoutUrl } from "@/shared/site/hosted-services";
+import checkoutQr from "./checkout-qr.png";
 import { noCodeCheckoutJsonLd } from "./metadata";
 import { ServiceDetailHero } from "@/features/services/shared/service-detail-layout";
 import classic from "@/features/services/shared/service-detail.module.css";
@@ -12,41 +14,34 @@ import { IntegrationGuideStepState } from "@/features/resources/components/integ
 import { NoCodeCheckoutSetup } from "./setup-guide";
 import s from "./checkout-experience.module.css";
 
-// Static artwork based on the recorded hosted checkout flow, using the shared
-// presentation data. It contains no payment controls or scannable payment code.
-const previewAmount = `$${(serviceExample.amountCents / 100).toFixed(2)}`;
+function HostedCheckout() {
+  return <section className={`${classic.scene} ${s.surface}`} id="checkout-experience" aria-labelledby="checkout-experience-title" data-hosted-checkout>
+    <div className={s.identity}><TrolleysBrand compact /><span className={s.liveBadge}><span className={s.liveDot} aria-hidden="true" />Live checkout</span></div>
+    <h2 id="checkout-experience-title" className={s.title}>No code checkout experience</h2>
+    <p className={s.disclosure} id="checkout-status">Choose $1 USD or more. If you pay, Etail Depot receives a real payment for this experience. No product or automatic refund.</p>
+    <div className={s.hostedPanel}>
+      <div className={s.recipient}>
+        <span>Payment to</span>
+        <strong>Etail Depot</strong>
+        <p>Opening checkout is free. Choose your amount on Cybersource.</p>
+        <a className={classic.primary} href={noCodeCheckoutUrl} target="_blank" rel="noopener noreferrer nofollow" referrerPolicy="no-referrer" aria-describedby="checkout-status">Open checkout<span className={s.newTab}> in a new tab</span></a>
+      </div>
+      <figure className={s.scan} aria-describedby="checkout-status">
+        <Image src={checkoutQr} alt="QR code for the same Etail Depot checkout" width={180} height={180} loading="eager" unoptimized />
+        <figcaption>Scan to open on your phone</figcaption>
+      </figure>
+    </div>
+    <p className={s.protection}><span>Checkout hosted by</span><BrandImage brand="cybersource" alt="Cybersource" width={180} height={44} className={s.providerLogo} /></p>
+  </section>;
+}
+
 export function NoCodeCheckoutExperiencePage() {
   return <Shell><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: noCodeCheckoutJsonLd() }} /><div className={classic.page}>
     <ServiceDetailHero label="No code checkout experience" title="Accept payments with a link or QR code."
       intro="Send customers a payment link. They pay on a hosted checkout page, with no website or coding needed."
-      actions={<><a className={classic.primary} href="#setup">Set up your checkout</a><a className={classic.secondary} href="#checkout-experience">See the checkout</a></>}
+      actions={<><a className={classic.primary} href="#setup">Set up your checkout</a><a className={classic.secondary} href="#checkout-experience">Try the checkout</a></>}
       note="Payment links must be enabled for your merchant account."
-      artwork={<section className={`${classic.scene} ${s.surface}`} id="checkout-experience" aria-labelledby="checkout-experience-title" data-checkout-preview>
-        <div className={s.identity}><TrolleysBrand compact /><span className={s.preview}>Preview</span></div>
-        <h2 id="checkout-experience-title" className={s.title}>A checkout to share.</h2>
-        <div className={s.entryPoints} role="group" aria-label="Ways to open the hosted checkout">
-          <span><Icon name="link" />Payment link</span>
-          <span><Icon name="qr" />QR code</span>
-        </div>
-        <div className={s.handoff} aria-hidden="true"><span /></div>
-        <div className={s.panel} role="img" aria-label={`Checkout design preview for order ${serviceExample.orderReference}: ${serviceExample.description}, ${previewAmount} USD, contact and card details ready for review. This is not a live payment.`}>
-          <div aria-hidden="true">
-            <div className={s.checkoutHeading}><span><Icon name="box" /><strong>{serviceExample.business}</strong></span><Icon name="lock" /></div>
-            <div className={s.orderSummary}>
-              <span>Order {serviceExample.orderReference}</span>
-              <strong>{previewAmount}<small>{serviceExample.currency}</small></strong>
-              <p>{serviceExample.description}<span>Qty 1</span></p>
-            </div>
-            <div className={s.reviewFields}>
-              <div><span>Contact</span><strong>{serviceExample.customer}</strong></div>
-              <div><span>Payment card</span><strong>•••• 4242</strong></div>
-            </div>
-            <div className={s.payAction}><Icon name="lock" /><span>Pay {previewAmount}</span></div>
-          </div>
-        </div>
-        <p className={s.protection}><span>Checkout hosted by</span><BrandImage brand="cybersource" alt="Cybersource" width={180} height={44} className={s.providerLogo} /></p>
-        <p id="checkout-status" className={s.status}>Preview only. This page does not take payments.</p>
-      </section>}
+      artwork={<HostedCheckout />}
     />
     <section className={classic.overview} id="checkout-options" aria-labelledby="checkout-benefits-title"><div className={classic.container}>
       <div className={classic.sectionHeading}>
