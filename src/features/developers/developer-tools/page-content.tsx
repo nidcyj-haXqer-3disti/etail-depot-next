@@ -6,7 +6,7 @@ import { Icon } from "@/shared/ui/icon";
 import { ReadingGuide } from "@/shared/ui/reading-guide/reading-guide";
 import { developerJsonLd } from "../metadata";
 import { DeveloperNavigation } from "../navigation";
-import { developerToolReferences, developerToolsArticle, developerToolsContents } from "./content";
+import { assistantToolSetup, developerToolReferences, developerToolsArticle, developerToolsContents } from "./content";
 
 function Source({ href, children }: { href: string; children: React.ReactNode }) {
   return <a className="docs-text-link" href={href} rel="noreferrer">{children}<Icon name="external" /></a>;
@@ -22,6 +22,32 @@ function IntegrationTools() {
     </dl>
     <p>Using Shopify or WooCommerce? Start with the <Link prefetch={false} href="/developers/getting-started#checkout">platform setup path</Link> before selecting an SDK.</p>
     <Link prefetch={false} className="docs-text-link" href="/developers/api-reference">Follow our connection walkthrough</Link>
+  </>;
+}
+
+function AssistantTools() {
+  return <>
+    <p>The server covers the official Java, Python, PHP, Node.js and Ruby SDKs. It is a Cybersource tool that runs on your developer’s computer. Etail does not provide a separate MCP server, API or SDK.</p>
+    <div className="docs-context"><Source href={developerToolReferences.mcpSdk}>Cybersource Developer MCP SDK</Source><Source href={developerToolReferences.mcpPackage}>Package listing on PyPI</Source></div>
+    <h3>Add it to your MCP client</h3>
+    <p>The published setup runs <code>uvx</code> with the arguments <code>cybersource-developer-mcp start</code>. It needs Python 3.10 or later and the uv installer. Paste this block into your client’s MCP settings. Claude Desktop, Cline and most other MCP clients read this format.</p>
+    <figure className={styles.code}>
+      <figcaption>MCP client configuration</figcaption>
+      <pre tabIndex={0} role="region" aria-label="MCP client configuration. Scroll horizontally if needed."><code>{assistantToolSetup.config}</code></pre>
+    </figure>
+    <p>Last verified {assistantToolSetup.verified} against version {assistantToolSetup.packageVersion} of the package. Check the Cybersource page if your client uses a different settings format.</p>
+    <p>The first start downloads SDK documentation and can take a few minutes. If your client stops waiting, raise its server timeout and start it again.</p>
+    <h3>Accounts and credentials</h3>
+    <p>The configuration above contains no account keys. Keep API keys, shared secrets and certificates out of prompts and shared settings files.</p>
+    <dl className="docs-facts">
+      <div><dt>Production account</dt><dd>The production processing account that Etail sets up for you requires a live merchant ID. That merchant ID serves as both the gateway MID and the processing MID.</dd></div>
+      <div><dt>Keys</dt><dd>The Cybersource Business Center issues the API keys. An authorized user creates them in the store’s gateway account.</dd></div>
+      <div><dt>Sandbox and live</dt><dd>Sandbox and live credentials are different. A sandbox key does not work in production, and a live key does not belong in a test.</dd></div>
+    </dl>
+    <Link prefetch={false} className="docs-text-link" href="/developers/getting-started#integration-access">Confirm the store and account mapping</Link>
+    <h3>Give the assistant your setup brief</h3>
+    <p>The Cybersource tool explains the SDKs. It does not know your store, account or launch plan. The <Link prefetch={false} href="/agents">For agents</Link> page prepares a short setup brief for your web team or assistant. Ask the assistant to read that brief alongside the Cybersource tool.</p>
+    <Link prefetch={false} className="docs-text-link" href="/agents">Prepare the setup brief</Link>
   </>;
 }
 
@@ -211,5 +237,5 @@ export function DeveloperToolsPage() {
   return <ReadingGuide title="Tools" article={developerToolsArticle} jsonLd={developerJsonLd("developer-tools")}
     navigation={<DeveloperNavigation current="developer-tools" />} contents={developerToolsContents}
     heading={<span className="docs-audience">Cybersource resources · Merchant account tools</span>}
-    sectionContent={{ "integration-tools": <IntegrationTools />, "sandbox-tools": <SandboxTools />, "troubleshooting": <Troubleshooting />, "account-records": <AccountRecords />, "payment-requests": <HostedTools />, "support-handoff": <ChangeBrief /> }} />;
+    sectionContent={{ "integration-tools": <IntegrationTools />, "ai-assistant": <AssistantTools />, "sandbox-tools": <SandboxTools />, "troubleshooting": <Troubleshooting />, "account-records": <AccountRecords />, "payment-requests": <HostedTools />, "support-handoff": <ChangeBrief /> }} />;
 }

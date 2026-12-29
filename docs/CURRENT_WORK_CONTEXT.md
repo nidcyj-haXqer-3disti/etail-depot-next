@@ -1,5 +1,13 @@
 # Current work context
 
+## Local Tools AI assistant section, 30 December 2026
+
+The operator requested a short “Use with an AI assistant” section on Developers Tools. It links Cybersource’s Developer MCP SDK page and the PyPI listing, shows the published `uvx` client configuration with a last verified date, notes the live merchant ID, Business Center key issuance and the sandbox and live credential difference, and points to `/agents` for the setup brief. The `/agents` link is an explicit exception to the rule that traditional page bodies do not promote the task helper. The configuration is static text. No MCP server, API, SDK, credential handling or payment runtime is added. Pricing, the classic design, routes and indexing policy are unchanged.
+
+The command and arguments were checked against the Cybersource page, the PyPI listing and the entry point in package version 0.0.4. The server was not run in an MCP client. The statement that the live merchant ID serves as both gateway and processing MID is operator supplied; Getting started still says the processing MID and gateway Organization ID may differ.
+
+Preparation is local on a feature branch. The full release gates have not been run for this candidate. No push, merge or deployment is authorized by this step.
+
 ## Merchant guidance and hosted checkout preparation, 14 December 2026
 
 This local candidate builds on PR #91. It updates Home, Online businesses, Switch merchant services, Disputes, the Blog index, 49 articles and 12 ISO 20022 page titles. The former payment link guide now leads to the matching article and preserves six section bookmarks.

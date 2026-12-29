@@ -17,6 +17,23 @@ export const developerToolReferences = {
   transactionId: "https://developer.cybersource.com/docs/cybs/en-us/api-fields/reference/all/so/api-fields/client-ref-info-transaction-id.html",
   timeouts: "https://developer.cybersource.com/docs/cybs/en-us/payments/developer/ctv/rest/payments/payments-intro/timeouts-intro.html",
   transactions: "https://developer.cybersource.com/docs/cybs/en-us/txn-search/developer/all/rest/txn-search.html",
+  mcpSdk: "https://developer.cybersource.com/resources/developer-mcp-sdk.html",
+  mcpPackage: "https://pypi.org/project/cybersource-developer-mcp/",
+} as const;
+
+/** Published uvx setup for the Cybersource Developer MCP server.
+ * Recheck the command, package version and both listings before changing the verified date. */
+export const assistantToolSetup = {
+  verified: "29 December 2026",
+  packageVersion: "0.0.4",
+  config: `{
+  "mcpServers": {
+    "cybersource-developer-mcp": {
+      "command": "uvx",
+      "args": ["cybersource-developer-mcp", "start"]
+    }
+  }
+}`,
 } as const;
 
 export const developerToolsArticle: DocArticle = {
@@ -25,6 +42,7 @@ export const developerToolsArticle: DocArticle = {
   sections: [
     { id: "troubleshooting", title: "Troubleshooting", paragraphs: ["Choose the problem you see. Keep the original order attempt and any provider reference while you investigate."] },
     { id: "integration-tools", title: "Documentation and SDKs" },
+    { id: "ai-assistant", title: "Use with an AI assistant", paragraphs: ["Cybersource publishes a Developer MCP server. It gives an AI coding assistant current SDK documentation and code help while your developer builds the checkout integration."] },
     { id: "sandbox-tools", title: "Sandbox tools" },
     { id: "account-records", title: "Payment and account records" },
     { id: "payment-requests", title: "Optional portal payment tools", aliases: ["choose-request", "create-share", "request-result", "request-follow-up"],
@@ -48,6 +66,7 @@ export const developerToolsArticle: DocArticle = {
 export const developerToolsContents = [
   { id: "troubleshooting", title: "Troubleshooting" },
   { id: "integration-tools", title: "Documentation and SDKs" },
+  { id: "ai-assistant", title: "AI assistant" },
   { id: "sandbox-tools", title: "Sandbox tools" },
   { id: "account-records", title: "Account records" },
   { id: "payment-requests", title: "Portal payment tools" },

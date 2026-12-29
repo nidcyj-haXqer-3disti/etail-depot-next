@@ -631,7 +631,7 @@ export const CORE_PAGE_MODIFIED = {
   "/developers/sdks": "2026-12-01",
   "/developers/webhooks": "2026-12-13",
   "/developers/testing": "2026-12-13",
-  "/developers/developer-tools": "2026-12-13",
+  "/developers/developer-tools": "2026-12-30",
   "/developers/changelog": "2026-12-01",
   "/developers/api-status": "2026-12-01",
   "/resources/merchant-account-setup": "2026-12-01",

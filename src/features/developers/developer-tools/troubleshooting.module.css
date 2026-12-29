@@ -96,3 +96,8 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+.code {margin:22px 0 10px;border:1px solid var(--docs-line);border-radius:6px;overflow:hidden}
+.code figcaption {padding:10px 16px;background:var(--docs-tint);color:var(--docs-ink);font-size:12px;font-weight:600}
+.code pre {margin:0;padding:16px;overflow-x:auto;background:#f7f8f6;color:#233d36;font-size:12px;line-height:1.75}
+.code pre:focus-visible {outline-offset:-3px}
+.code code {font-size:inherit;white-space:pre;background:none;padding:0}

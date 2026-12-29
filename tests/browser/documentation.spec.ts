@@ -108,7 +108,7 @@ test("existing guidance stays distinct from unavailable Etail APIs",async({page}
   else await expect(page.locator('#integration-tools')).toContainText('Etail does not provide a separate API or SDK');
   await expect(page.locator('.docs-article')).not.toContainText(/ORD-1048|tx_demo|sk_test|transientToken|example API|mocked/i);
   await expect(page.locator('main form,main iframe')).toHaveCount(0);
-  await expect(page.locator('.docs-article pre')).toHaveCount(slug==="api-reference"?3:0);
+  await expect(page.locator('.docs-article pre')).toHaveCount(slug==="api-reference"?3:slug==="developer-tools"?1:0);
  }
  for(const slug of ['sdks','changelog','api-status']){
   await page.goto('/developers/'+slug);
@@ -207,7 +207,19 @@ test("testing and tools work without JavaScript or an embedded provider connecti
   await plain.locator('#customer-journey').getByRole('link',{name:'Find the right records and tools',exact:true}).click();
   await expect(plain).toHaveURL(/\/developers\/developer-tools#account-records$/);
   await expect(plain.locator('#account-records > h2')).toBeInViewport();
-  await expect(plain.locator('.docs-section > h2')).toHaveCount(6);
+  await expect(plain.locator('.docs-section > h2')).toHaveCount(7);
+  const assistant=plain.locator('#ai-assistant');
+  await expect(assistant.locator(':scope > h2')).toHaveText('Use with an AI assistant');
+  await expect(assistant.getByRole('link',{name:'Cybersource Developer MCP SDK',exact:true})).toHaveAttribute('href','https://developer.cybersource.com/resources/developer-mcp-sdk.html');
+  await expect(assistant.getByRole('link',{name:'Package listing on PyPI',exact:true})).toHaveAttribute('href','https://pypi.org/project/cybersource-developer-mcp/');
+  const assistantConfig=JSON.parse(await assistant.locator('pre').innerText());
+  expect(assistantConfig.mcpServers['cybersource-developer-mcp']).toEqual({command:'uvx',args:['cybersource-developer-mcp','start']});
+  await expect(assistant).toContainText(/Last verified \d{1,2} [A-Z][a-z]+ \d{4} against version \d+\.\d+\.\d+ of the package\./);
+  await expect(assistant).toContainText('Etail does not provide a separate MCP server, API or SDK.');
+  await expect(assistant).toContainText('That merchant ID serves as both the gateway MID and the processing MID.');
+  await expect(assistant).toContainText('The Cybersource Business Center issues the API keys.');
+  await expect(assistant).toContainText('Sandbox and live credentials are different.');
+  await expect(assistant.getByRole('link',{name:'Prepare the setup brief',exact:true})).toHaveAttribute('href','/agents');
   const troubleshooting=plain.locator('#troubleshooting details').filter({hasText:'The SDK reports an error'});
   await troubleshooting.locator('summary').focus();await plain.keyboard.press('Enter');
   await expect(troubleshooting).toHaveAttribute('open','');
@@ -224,7 +236,8 @@ test("testing and tools work without JavaScript or an embedded provider connecti
   await expect(plain.locator('#sandbox-tools').getByRole('link',{name:'Open sandbox utilities',exact:true})).toHaveAttribute('href','https://developer.cybersource.com/hello-world.html');
   const hosted=plain.locator('#payment-requests details').filter({hasText:'If hosted payment requests are enabled'});await hosted.locator('summary').click();
   await expect(hosted).toContainText('A QR code opens the same hosted destination');
-  await expect(plain.locator('main form,main input,main iframe,main pre')).toHaveCount(0);
+  await expect(plain.locator('main form,main input,main iframe')).toHaveCount(0);
+  await expect(plain.locator('main pre')).toHaveCount(1);
   expect(vendorRequests).toEqual([]);
   expect(await plain.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
  }finally{await context.close();}
